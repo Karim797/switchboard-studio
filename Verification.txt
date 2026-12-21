@@ -1,0 +1,33 @@
+RC12 | Selected local results from python verify.py
+Chromium, controlled inputs. No live model, physical device or carrier tests.
+Additional interface check at 360, 768 and 1366 CSS pixels. No horizontal page overflow.
+
+Checking -m unittest
+Ran 42 tests in 2.737s
+OK
+68 / 68 p50/p95 ms 0.0239085 0.21711165000000002
+Checking fresh_cases.py
+40 40
+Checking local_load.py
+Checking reconnect_check.py
+360 solo, rhythm and paired disconnect recovery passed without storage
+1280 solo, rhythm and paired disconnect recovery passed without storage
+Previous local save preserved before Continue
+Checking precision_browser.py
+360 pending choice, cancel and confirm passed
+1280 pending choice, cancel and confirm passed
+Checking echo_browser.py
+Two-way echo, retry, handover, solo restoration passed
+Checking browser_check.py
+Independent contexts, clipboard, rollback, dawn OK
+Checking pair_browser.py
+Checking invite_browser.py
+Guest link and disconnect recovery OK
+Checking knock_check.py
+Knock challenge and restore 360 pass
+Knock challenge and restore 1280 pass
+Checking journey.py
+360 journey passed
+768 journey passed
+1366 journey passed
+Switchboard local checks passed. Carrier testing is separate.

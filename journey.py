@@ -1,0 +1,22 @@
+import os
+from playwright.sync_api import sync_playwright
+with sync_playwright() as w:
+ b=w.chromium.launch(executable_path=os.getenv('CHROME_BIN'),args=['--no-sandbox'])
+ for width in [360,768,1366]:
+  p=b.new_page(viewport=dict(width=width,height=900))
+  p.set_default_timeout(4500)
+  p.goto('http://127.0.0.1:8588/')
+  p.wait_for_timeout(350)
+  if os.getenv('CAPTURE_RC12') and width==1366:p.screenshot(path='Studio.png')
+
+  for k in '102030':p.click('[data-digit="'+k+'"]');p.wait_for_timeout(130)
+  saved=p.inner_text('#code')
+  for c in ['Red','Blue','Green']:
+   p.click('#signals button:text("'+c+'")')
+   p.wait_for_function("c=>document.querySelector('#prediction').textContent.includes('The '+c+' track')",arg=c.lower())
+   assert saved==p.inner_text('#code')
+  assert p.is_enabled('[data-digit="4"]')
+  if os.getenv("CAPTURE_RC12"):p.locator('#book').screenshot(path='Replay12-'+str(width)+'.png')
+  assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+  print(width,'journey passed')
+  p.close()

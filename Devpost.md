@@ -1,0 +1,19 @@
+# The Last Switchboard
+
+Can you save a train using only a phone call? Ask Ada to trace a track, hear which witness contradicts it and decide whether to pull the switch.
+
+## Why a phone
+
+On a noisy line, a question can sound dangerously close to an instruction. In this railway mystery the caller needs to think aloud. Three witnesses each hold part of a route. A sound identifies a landmark and a ledger connects that landmark to a track.
+
+## A decision you can hear
+
+After calling all three lines and rewinding, ask “What if we take red?” Ada traces red back to the landmark and its sound. She compares that sound with May’s testimony and leaves the switch alone. An explicit color commits a choice. A correction such as “red, I mean blue” requires confirmation.
+
+## Under the hood
+
+Twilio ConversationRelay carries speech and keypad turns to a Python WebSocket service. Character dialogue uses local retrieval. A separate game engine handles evidence, route checks and outcomes. Route rehearsal reads the existing puzzle state. The practice browser displays the same response in the notebook.
+
+## What we checked
+
+Local tests cover 108 puzzle layouts, eight witness subsets and three candidate colors. They check the ticket before and after each rehearsal and guard against premature clues. Carrier latency and speech recognition require a separate live call.

@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Switchboard • Blackwater</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top left,#203b36,#0d1e20 70%);color:#f4ebd3;font:16px/1.5 system-ui;min-height:100vh}
+main{width:min(980px,92%);margin:auto;padding:34px 0}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+small,label,time{font: bold 12px monospace;letter-spacing:2px;color:#edbd73}h1{font:normal clamp(38px,6vw,74px)/1.05 Georgia;margin:30px 0 12px}p{color:#bccdc6;margin:8px 0 24px}
+section{display:grid;grid-template-columns:1.25fr 1fr;gap:20px}article,aside{border:1px solid #51635c;border-radius:18px;padding:24px;background:#13292b}
+aside{background:#efe4c9;color:#263637;transform:rotate(.6deg);align-self:start}aside small{color:#88532f}
+h2{font:normal 32px Georgia;margin:8px 0 20px}aside div{border-top:1px solid #c0b599;padding:16px 0;font:18px/1.45 Georgia}
+b{display:block;letter-spacing:2px;font: bold 12px monospace;color:#86552d;margin-bottom:7px}
+#reply{font:23px/1.37 Georgia;min-height:152px;margin:16px 0}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+button,input{border:1px solid #566d68;background:#203b3b;color:inherit;font:inherit;padding:11px;border-radius:10px;cursor:pointer}
+button:hover,button:focus-visible{background:#365653}button:disabled{opacity:.55}button em{display:block;font:20px Georgia;color:#ecc288}button{font-size:14px}
+#rewind{grid-column:1/-1;color:#172c2c;background:#e8b772;font-weight:700}form{display:flex;gap:8px;margin-top:14px}input{min-width:0;width:100%;cursor:text;background:#0e2022}
+#status{color:#a2e3c4}footer{font-size:13px;color:#afc4bd;margin-top:20px}#history{max-height:225px;overflow:auto;font-size:14px}#history p{margin:12px 0}summary{cursor:pointer}
+@media(max-width:730px){section{grid-template-columns:1fr}article,aside{padding:17px}main{padding:18px 0}#reply{min-height:0}button{padding:10px 6px}}
+#steps{display:flex;gap:8px;margin:18px 0}#steps span{flex:1;border-top:3px solid #56726a;padding-top:6px;font:14px monospace;color:#bccdc6}
+#steps .current{color:#f3c278;border-color:#f3c278}#steps .done{color:#a2e3c4;border-color:#a2e3c4}
+#result{font:italic 25px Georgia;color:#edbd73;margin-top:14px}#mic{color:#a2e3c4}#tip{display:block;margin:10px 0;color:#bed2ca;font-size:14px}
+#save{padding:16px 20px;border:1px dashed #9d9779;border-radius:14px;margin-bottom:18px}
+#code{font:20px monospace;letter-spacing:2px}#resume{margin-top:10px;color:#edbd73;width:100%}
+#saved{margin-top:10px}#speaker{color:#edbd73}#pad button small{display:block;font:12px system-ui;letter-spacing:0;color:#afc4bd}
+
+body{background:radial-gradient(ellipse at 50% 0,#203d48,#09161f 80%);color:#fff0d5;font-family:Arial,sans-serif}
+main{max-width:1020px;padding:18px 0}
+header{font:12px monospace;letter-spacing:1px;padding-bottom:10px;border-bottom:1px solid #bd9963}
+#status:before{content:"● ";color:#8ce2b2}
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:21px 0 17px;border-bottom:1px solid #947347}
+.hero svg{position:absolute;right:0;bottom:0;height:100%;z-index:-1}
+h1{font:normal clamp(36px,5vw,60px)/1.05 Georgia,serif;letter-spacing:-2px;margin:0 0 10px;text-shadow:0 2px 12px #09161f}
+h1 i{color:#ffcf88}.hero p{margin:0;color:#d6e3de;font:16px Georgia,serif}
+#steps{margin:14px 0;gap:5px}#steps span{font:12px monospace;letter-spacing:1.6px;text-transform:uppercase;border-width:2px}
+section{grid-template-columns:minmax(0,1.44fr) minmax(0,1fr);gap:18px}
+article,#save{background:linear-gradient(145deg,#1e3843,#10232e);border:1px solid #957a53;border-radius:9px;box-shadow:inset 0 0 0 4px #10232e,0 10px 25px #0003;padding:18px 21px}
+article{align-self:start}
+#reply{font:21px/1.35 Georgia,serif;min-height:114px;margin:13px 0;color:#fff2d9}
+#result:empty{display:none}#result{margin:0 0 14px}
+time{font: bold 17px monospace;letter-spacing:1px;color:#ffce80}
+button,input{border-radius:5px;border-color:#526975;background:#11252e;font:14px Arial,sans-serif}
+button{background:linear-gradient(#34515d,#223c48);box-shadow:0 3px 0 #08151e,inset 0 1px #ffffff19}
+button:hover,button:focus-visible{background:#40616b;outline:2px solid #ffcc7f}
+button:active{transform:translateY(2px)}#sound{padding:8px 11px;color:#a9ead6}
+nav{gap:9px}
+#pad button{display:grid;grid-template-columns:30px 1fr;align-items:center;text-align:left;column-gap:10px;padding:9px 12px;min-height:47px;font-weight:bold}
+#pad button em{grid-row:1/3;height:29px;width:29px;text-align:center;border-radius:50%;border:1px solid #ac9166;background:#0d202a;font:17px/27px Georgia,serif;color:#ffdc9f}
+#pad button small{color:#c6e3df;font:13px Arial}
+#pad [data-digit="4"]{border-left:4px solid #fd8272}
+#pad [data-digit="5"]{border-left:4px solid #78c6ff}
+#pad [data-digit="6"]{border-left:4px solid #8bd49a}
+#pad #rewind{display:flex;justify-content:center;background:linear-gradient(#ffd795,#dca65b);color:#18242a;letter-spacing:.3px}
+#pad #rewind em{color:#fff3cf;background:#24333b}
+#pad #rewind:hover{background:#ffe0a8}
+section>div{display:flex;flex-direction:column;min-width:0}
+aside{order:-1;width:100%;border-radius:4px;transform:none;background:linear-gradient(115deg,#fff2d4,#e7d5b1);border:0;border-top:5px double #ae784e;padding:20px 23px 13px;box-shadow:0 8px 16px #0004}
+aside div{padding:13px 0;font:17px/1.32 Georgia,serif;border-color:#bda980}
+aside small{float:right;border:1px solid #954226;padding:4px;color:#954226;transform:rotate(-4deg);letter-spacing:1px}
+h2{font:italic 28px Georgia,serif;margin:0 0 15px}
+aside b{font: bold 11px monospace;letter-spacing:1.3px;color:#84452a}
+#save{margin:15px 0 0;border-style:dashed;padding:16px}
+#code{color:#ffdb9b;font-size:18px}footer{margin-top:13px;color:#bdcdd2}
+@media(max-width:940px){.hero svg{right:-60px;opacity:.58}.hero p{max-width:54%}#pad button{padding:8px 5px;column-gap:4px}article,aside{padding:14px}h2{font-size:23px}}
+@media(max-width:760px){section{grid-template-columns:1fr}main{width:94%;padding-top:12px}.hero{padding:12px 0 76px}.hero svg{height:80px;right:0;opacity:1}.hero p{max-width:100%;font-size:14px}header small,header{font-size:10px;letter-spacing:.4px}#reply{font-size:18px;min-height:0}.row{gap:6px}#speaker{font-size:11px;letter-spacing:.5px}time{font-size:14px}#sound{font-size:12px;padding:9px 6px}#steps span{letter-spacing:.5px}nav{gap:7px}#pad button{display:flex;flex-direction:column;gap:3px;font-size:13px;justify-content:center}#pad #rewind{flex-direction:row;gap:10px}#pad button em{width:25px;height:25px;line-height:23px;font-size:15px}h1{letter-spacing:-1px}}
+article{min-width:0}
+#next{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#b0e3d9;font:14px/1.4 Arial;margin:10px 0 12px}
+#notes{color:#ffcf88;white-space:nowrap;text-underline-offset:3px}
+#pad button.ready{border-color:#ffcc85;box-shadow:inset 0 -3px #edb15d,0 3px #08151e}
+#pad button.used{border-color:#87bcab}
+#pad button.used small{color:#bcf9d7}
+#pad button:disabled{opacity:.58;cursor:default}
+#pad button:disabled:hover{outline:0}
+#pad #rewind:not(.ready){background:#1d3542;color:#ffdeaa;border-color:#836f54}
+#pad #rewind:not(.ready):hover{background:#304959}
+#pad button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ffcf88;outline-offset:2px}
+#notes, #back{display:none}
+#resume{margin:0 0 14px;border-color:#aecaaf}
+#history p{overflow-wrap:anywhere}
+@media(max-width:760px){
+#notes,#back{display:inline-block}
+#back{color:#653e20;font:15px Arial;padding:10px 0}
+input{font-size:16px}#pad button{min-width:0;padding:8px 2px}
+#pad button em{flex-shrink:0}#next{font-size:13px}
+#pad #rewind{min-height:45px}
+#pad button small{font-size:11px}
+#speaker{max-width:42%}section{gap:12px}
+}
+@media(max-width:380px){#pad button{font-size:12px}.hero svg{max-width:100%}article{padding:10px}#code{font-size:16px}form{gap:4px}form button{padding:8px 6px}}
+
+#wire{border:1px solid #527569;background:#0d2026;border-radius:8px;padding:12px;margin:10px 0}
+#wire[hidden],#share[hidden]{display:none}
+#wire button{padding:7px 9px;font-size:13px}
+#stave{display:flex;text-transform:uppercase;color:#b6e9da;font:12px monospace;text-align:center;margin:6px 0 12px}
+#stave div{flex:1}#stave svg{display:block;width:100%}
+#stave circle[fill="#ffd086"]{filter:drop-shadow(0 0 5px #eb9c35)}
+#answer{color:#ffcf88;text-transform:uppercase;font:14px monospace;margin:8px 0}
+body[data-wire=dawn]{background:radial-gradient(ellipse at 75% 0,#975330,#293c47 45%,#0c1c24 90%)}
+body[data-wire=dawn] .hero svg{filter:sepia(.5) brightness(1.27)}
+@media(max-width:450px){#stave{font-size:10px}}
+#partners[hidden],#restore[hidden],#recap[hidden],#daily[hidden],#nudge[hidden],#resume[hidden]{display:none!important}#duet{background:#f6e9ca;color:#243136;padding:24px;border-radius:12px;border-top:5px solid #d89947}#duet h2{font:32px Georgia;margin:.55em 0}#duet small{color:#655341}#duet p{color:#2e3c37;line-height:1.55}#duet #pairTime{color:#13554e}#pairNumber{letter-spacing:.16em;font:700 26px monospace}#duet button{background:#19343a;color:white;padding:12px;border-radius:8px}#partners{display:flex;gap:8px;padding:6px 0}#partners button{flex:1;border:1px solid #69908d;padding:11px;color:#c2f3ea}body.paired #save, body.paired #book,body.paired #notes,body.paired #result,body.paired #console footer{display:none!important}body.paired #pad button{display:flex;align-items:center;justify-content:center;gap:7px}#pad button:focus-visible,button:focus-visible{outline:3px solid #eead4d}#pairTime{font:700 14px monospace}body.paired #cue{white-space:normal}#duet[hidden],#copyCode[hidden]{display:none!important}</style>
+<style>body{background:radial-gradient(ellipse at top,#243a50,transparent 65%),#080f1b}main{padding-top:12px}.hero{background:linear-gradient(110deg,#131d2c,#223b4c 60%,#87624c);padding:23px 20px;border-radius:14px;margin:12px 0;border:1px solid #9d8052}.hero h1{font-size:clamp(36px,4.5vw,56px);margin:0 0 6px}.hero svg{height:auto;width:53%}.hero p{max-width:53%}#guide{background:none;border:none;color:#ffda9c;text-decoration:underline;text-underline-offset:4px;margin-top:10px;padding:4px 0;font-size:14px}#manual{background:#faf0d7;color:#2e2219;width:min(410px,90vw);padding:24px;border-radius:12px;border:2px solid #ba935b;font:18px/1.45 Georgia}#manual::backdrop{background:#040c18cc}#manual button{width:100%}#console{background:#101f2e;border:1px solid #466074;border-radius:14px}#pad button{background:linear-gradient(#293f53,#192c3e);box-shadow:0 3px #070f18;border-radius:9px}#pad button:hover{border-color:#ffc577}#pad button em{background:#ffdb99;color:#182435}#book{border-radius:12px} @media(max-width:800px){.hero{padding:15px}.hero svg{opacity:.62;right:0}.hero p{max-width:65%}}@media(max-width:560px){.hero svg{display:block;width:56%;opacity:.9}.hero h1{font-size:8vw}.hero p{font-size:14px;max-width:70%}}</style><style>#book #junction{display:block;background:#172935;color:#fff0ce;border-radius:10px;margin:16px 0 0;padding:15px;box-shadow:inset 0 0 0 2px #af925c}#junction #signals{display:flex;gap:6px;padding:0;border:0}#junction b{color:#ffd68c;font:700 12px monospace;letter-spacing:1.3px}#junction p{font:15px/1.35 Georgia;margin:9px 0;color:#fff3d9}#junction button{flex:1;font-size:14px;border-top:3px solid #fa927b;padding:9px 3px;color:white}#junction button:nth-child(2){border-color:#68cbff}#junction button:last-child{border-color:#89eab6}#junction button:disabled{opacity:.6}#prediction:empty{display:none}</style><main>
+<header><small>BLACKWATER • 1936 / PRACTICE</small><span id="status">Connecting…</span></header>
+<div class="hero"><h1>The Last <i>Switchboard</i></h1>
+<p>One minute. Three lines. Bring May’s train home before midnight.</p><button id="guide">How to play ↗</button>
+<svg viewBox="0 0 430 120" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="sky"><stop stop-color="#162e39" stop-opacity="0"/><stop offset="1" stop-color="#44636c"/></linearGradient>
+<path id="fir" d="M0 0l-6 15h3l-7 13h5l-8 15H13L5 28h5L3 15h3Z"/></defs>
+<path fill="url(#sky)" d="M0 0h430v120H0z"/><circle cx="106" cy="15" r="0.45" fill="#ffecc0"/><circle cx="348" cy="28" r="0.45" fill="#ffecc0"/><circle cx="394" cy="7" r="1" fill="#ffecc0"/><circle cx="368" cy="22" r="0.45" fill="#ffecc0"/><circle cx="153" cy="17" r="0.45" fill="#ffecc0"/><circle cx="198" cy="38" r="0.45" fill="#ffecc0"/><circle cx="317" cy="43" r="1" fill="#ffecc0"/><circle cx="255" cy="45" r="0.45" fill="#ffecc0"/><circle cx="330" cy="1" r="1" fill="#ffecc0"/><circle cx="170" cy="19" r="0.8" fill="#ffecc0"/><circle cx="132" cy="11" r="0.45" fill="#ffecc0"/><circle cx="333" cy="33" r="1" fill="#ffecc0"/><circle cx="324" cy="3" r="1" fill="#ffecc0"/><circle cx="202" cy="39" r="0.8" fill="#ffecc0"/><circle cx="167" cy="11" r="0.8" fill="#ffecc0"/><circle cx="194" cy="49" r="1" fill="#ffecc0"/><circle cx="298" cy="9" r="0.8" fill="#ffecc0"/><circle cx="173" cy="42" r="1" fill="#ffecc0"/><circle cx="129" cy="27" r="0.45" fill="#ffecc0"/><circle cx="210" cy="34" r="0.45" fill="#ffecc0"/><circle cx="249" cy="16" r="1" fill="#ffecc0"/><circle cx="180" cy="33" r="0.8" fill="#ffecc0"/><circle cx="238" cy="42" r="0.45" fill="#ffecc0"/><circle cx="192" cy="36" r="0.8" fill="#ffecc0"/><circle cx="238" cy="37" r="0.45" fill="#ffecc0"/><circle cx="187" cy="36" r="1" fill="#ffecc0"/><circle cx="322" cy="34" r="1" fill="#ffecc0"/><circle cx="256" cy="48" r="1" fill="#ffecc0"/><circle cx="305" cy="27" r="0.45" fill="#ffecc0"/><circle cx="81" cy="28" r="0.8" fill="#ffecc0"/><circle cx="85" cy="27" r="0.8" fill="#ffecc0"/><circle cx="64" cy="53" r="0.45" fill="#ffecc0"/><circle cx="297" cy="15" r="0.8" fill="#ffecc0"/><circle cx="38" cy="6" r="0.8" fill="#ffecc0"/><circle cx="134" cy="10" r="0.45" fill="#ffecc0"/><circle cx="314" cy="24" r="0.8" fill="#ffecc0"/><circle cx="126" cy="21" r="0.8" fill="#ffecc0"/><circle cx="357" cy="12" r="0.8" fill="#ffecc0"/><circle cx="53" cy="4" r="1" fill="#ffecc0"/><circle cx="103" cy="50" r="1" fill="#ffecc0"/><circle cx="413" cy="12" r="1" fill="#ffecc0"/><circle cx="390" cy="6" r="0.45" fill="#ffecc0"/><circle cx="134" cy="26" r="0.45" fill="#ffecc0"/><circle cx="110" cy="37" r="0.8" fill="#ffecc0"/><circle cx="57" cy="54" r="0.45" fill="#ffecc0"/><circle cx="290" cy="45" r="1" fill="#ffecc0"/><circle cx="104" cy="37" r="0.8" fill="#ffecc0"/><circle cx="385" cy="47" r="0.8" fill="#ffecc0"/><circle cx="278" cy="46" r="0.45" fill="#ffecc0"/><circle cx="364" cy="45" r="0.8" fill="#ffecc0"/><circle cx="91" cy="52" r="1" fill="#ffecc0"/><circle cx="167" cy="7" r="0.45" fill="#ffecc0"/><circle cx="130" cy="32" r="0.8" fill="#ffecc0"/><circle cx="359" cy="4" r="0.8" fill="#ffecc0"/><circle cx="84" cy="10" r="1" fill="#ffecc0"/><circle cx="389" cy="38" r="0.8" fill="#ffecc0"/><circle cx="393" cy="17" r="0.45" fill="#ffecc0"/><circle cx="56" cy="4" r="0.45" fill="#ffecc0"/><circle cx="215" cy="43" r="0.45" fill="#ffecc0"/><circle cx="145" cy="34" r="0.8" fill="#ffecc0"/><circle cx="284" cy="4" r="0.45" fill="#ffecc0"/><circle cx="46" cy="17" r="0.45" fill="#ffecc0"/><circle cx="332" cy="30" r="1" fill="#ffecc0"/><circle cx="141" cy="25" r="0.8" fill="#ffecc0"/><circle cx="95" cy="47" r="1" fill="#ffecc0"/><circle cx="305" cy="51" r="41" fill="#ffdc99"/>
+<path fill="#2b4853" d="M42 95L155 39l44 24 45-26 62 38 73-47 51 29v57H42Z"/>
+<path fill="#172e39" d="M18 106L135 60l64 19 53-14 52 19 126-38v65H18z"/>
+<g fill="#0b1c27"><use href="#fir" transform="translate(98 57.699999999999996) scale(1.1)"/><use href="#fir" transform="translate(120 36.2) scale(1.6)"/><use href="#fir" transform="translate(137 62) scale(1)"/><use href="#fir" transform="translate(374 40.5) scale(1.5)"/><use href="#fir" transform="translate(397 19) scale(2)"/><use href="#fir" transform="translate(421 44.800000000000004) scale(1.4)"/></g>
+<path fill="#9eb0aa" opacity=".55" d="M174 73q0-17 32-17q14-13 45-8q28-22 77-17q-26 15-56 17q-13 15-50 13q-19 3-48 12"/>
+<g fill="#081720" stroke="#d6ac73" stroke-width="1.3"><path d="M151 99l9-10h5V80h6l-3-10h13l-2 10h21v-8h-4v-4h31v4h-3v27Z"/>
+<path d="M229 99V76h164v23Z"/><path d="M224 74h173M274 76v23m54-23v23"/>
+<circle cx="174" cy="98" r="6"/><circle cx="190" cy="98" r="6"/><circle cx="211" cy="98" r="6"/><circle cx="241" cy="98" r="6"/><circle cx="265" cy="98" r="6"/><circle cx="290" cy="98" r="6"/><circle cx="319" cy="98" r="6"/><circle cx="346" cy="98" r="6"/><circle cx="378" cy="98" r="6"/></g><path stroke="#ffcc79" stroke-width="6" stroke-dasharray="9 5" d="M235 84H388M204 78h14"/>
+<path fill="#ffde91" opacity=".42" d="M164 86L54 99v-23Z"/><circle fill="#ffefbb" cx="164" cy="86" r="3"/>
+<path stroke="#dda660" d="M33 105H430M62 109H430"/><path stroke="#091821" stroke-width="8" stroke-dasharray="13 6" d="M70 115H430"/></svg></div><div id="steps"><span>01 Listen</span><span>02 Route</span><span>03 Echo</span></div>
+<section><article id="console" tabindex="-1"><button id="resume" hidden>Continue saved game</button><div id="result"></div>
+<div class="row"><small id="speaker">ADA • OPERATOR</small><time id="clock">11:59 PM</time><button id="sound">Enable voice</button></div>
+<div id="reply" aria-live="polite">Connecting to the station…</div>
+<div id="readback" hidden><small>CHECK THE SWITCH · NO CHANGE YET</small><div class="row"><button id="acceptChange">Confirm</button><button id="rejectChange">Cancel</button></div></div>
+<div id="wire" hidden><small id="movement"></small><div id="stave"></div><div id="answer"></div><div class="row"><button id="listen">♫ Play signal</button><button id="share">Pass the line ↗</button></div></div>
+<div id="next"><span id="cue"></span><a id="notes" href="#book">Notes ↓</a></div><nav id="pad" aria-label="Telephone keypad"></nav>
+<button id="openKnock" type="button">♫ Secret knock · 20 seconds</button><button id="hostEcho">Echo lines · Send a rhythm to a friend ↗</button><div id="echoBar" hidden></div><div id="partners" class="row"><button id="hostPair" type="button">Play together · Host</button><button id="joinPair" type="button">Join with code</button></div><div id="tip" role="status"></div><form><button id="mic" type="button" hidden>Speak</button><input id="words" maxlength="450" placeholder="Type a command…" aria-label="Message to the current speaker" required><button>Send</button></form>
+<footer><button type="button" id="recap">Read my notes</button> <button id="daily" type="button">Daily mystery</button> <button type="button" id="nudge">Nudge</button><br>Say “finish that” after interrupting. Test a clue with “My theory is bell at the mill”.</footer>
+</article>
+<div><div id="duet" hidden><small>TWIN LINES / LIVE</small><h2 id="duetTitle"></h2><strong id="pairNumber"></strong><p id="pairHelp"></p><button id="copyCode">Copy invite link</button><a id="secondLine" target="_blank" rel="noopener noreferrer" hidden>Try both roles · open second tab ↗</a><p id="pairTime"></p><small>Your solo ticket is paused.</small></div><div id="save">
+<div class="row"><small>RETURN TICKET</small><strong id="code">—</strong></div>
+<form id="restore"><input type="text" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" aria-label="Ten-digit return ticket" placeholder="10-digit ticket" required><button>Restore</button></form>
+
+<footer id="saved">Keep the code to play on another device. On the phone, press # then enter the digits.</footer>
+</div><aside id="book" tabindex="-1"><small id="loop">LOOP 01</small><h2>Caller’s notebook</h2>
+<div><b>01 / CARRIAGE · SOUND</b><span>Waiting for May…</span></div>
+<div><b>02 / TOWER · LANDMARK</b><span>Signal key missing</span></div>
+<div><b>03 / LEDGER · TRACK</b><span>Route book closed</span></div>
+<section id="junction" aria-label="Route rehearsal"><b>ROUTE REHEARSAL</b><p id="routeTip"></p><div id="signals"><button>Red</button><button>Blue</button><button>Green</button></div><p id="prediction" role="status"></p></section><a id="back" href="#console">Back to the phone ↑</a></aside><footer><details><summary>Call transcript</summary><div id="history"></div></details></footer></div></section>
+<footer>Practice line • Browser speech recognition may send audio to your browser provider • The clock advances on rewind. Press 9 for a fresh mystery.</footer>
+</main>
+<dialog id="lostLine" aria-labelledby="lostTitle"><small>BLACKWATER · CONNECTION</small><h2 id="lostTitle">The line went quiet</h2><p id="lostNote" role="status"></p><p>Reconnect to your solo story. Shared rooms and unfinished rhythms need a fresh start. Pending choices are never replayed.</p><button id="retryLine" type="button">Reconnect</button></dialog>
+<dialog id="knockBox" aria-labelledby="knockHeading">
+<small>BLACKWATER  /  SECRET KNOCK</small>
+<h2 id="knockHeading">Three windows answer</h2>
+<p id="knockText" role="status"></p>
+<div id="signals"></div>
+<div id="capture"><button id="tapKey">Tap five times</button><button id="tryKey">Try a sample rhythm</button></div>
+<div id="choose" hidden><button>1</button><button>2</button><button>3</button></div>
+<div id="knockTools"><button id="hear">Replay</button><button id="resetKnock">New knock</button><button id="leaveKnock">Return</button></div>
+</dialog>
+<style>
+#lostLine{width:min(92vw,440px);padding:26px;background:#102833;border:1px solid #cdab75;border-radius:15px;color:#ffeacc}#lostLine::backdrop{background:#04141be6}#lostLine h2{font:32px Georgia;margin:14px 0}#lostLine p{color:#deedec;line-height:1.5}#lostLine #lostNote{font:16px monospace;color:#ffdc98}#lostLine button{width:100%;padding:14px;background:#ffda93;color:#12212d}
+#knockBox{color:#f9ebcf;background:radial-gradient(ellipse at top,#234553,#071923);border:1px solid #bd9254;border-radius:16px;width:min(94vw,570px);padding:clamp(16px,4vw,32px)}
+#knockBox::backdrop{background:#04141bef}#knockBox h2{font:normal clamp(26px,4vw,40px) Georgia;margin:10px 0}#knockBox small{color:#ffca7c;letter-spacing:2px}#knockText{color:#cfe2df;min-height:3em;font:17px/1.4 Georgia}
+#knockBox [hidden]{display:none!important}#knockBox button{border:1px solid #57727b;padding:13px 9px;min-height:48px;flex:1}#tapKey{width:100%;min-height:110px!important;background:#ffd089!important;color:#14212c;font:24px Georgia;touch-action:manipulation}#tryKey{width:100%;margin-top:10px}
+#choose,#knockTools{display:flex;gap:8px;margin-top:16px}#choose button{background:#ecbc75;color:#112531;font:bold 21px monospace}
+#signals>div{display:flex;align-items:center;gap:12px;min-height:49px;border-bottom:1px solid #4d676c;color:#c7dbd9;font:14px monospace}#signals span{width:46px}#signals b{display:block;position:relative;flex:1;height:2px;background:#46626c}#signals i{position:absolute;top:-7px;width:16px;height:16px;border-radius:50%;background:#b8dace;transform:translateX(-50%)}#signals>div:first-child i{background:#ffcb77}#signals i.flash{box-shadow:0 0 18px 6px #ffd68c;background:white}#openKnock{width:100%;margin:10px 0;background:#f1c885;color:#10242b;font-weight:700;padding:11px}
+</style>
+<style>
+#secondLine{display:block;margin:18px 0;color:#154a4e;font-weight:bold}#secondLine[hidden]{display:none!important}#readback[hidden]{display:none!important}#readback{background:#0e2229;padding:14px;border:1px solid #e0bb75;border-radius:10px;margin:12px 0}#readback .row{margin-top:12px}#readback button{flex:1;padding:12px}#acceptChange{background:#ffda93;color:#12212d}
+#hostEcho{display:block;width:100%;margin:10px 0;background:#1d4547;border-color:#6dbbb1;color:#dcfff2;padding:12px}#hostEcho[hidden],#echoBar[hidden]{display:none!important}
+#echoBar{background:#10232a;border:1px solid #44625f;color:#ffe3a0;padding:16px;margin:12px 0;font:13px monospace;letter-spacing:1px;border-radius:10px}
+#echoBar div{position:relative;height:2px;background:#547677;margin:24px 0 10px}#echoBar i{position:absolute;top:-7px;width:16px;height:16px;transform:translateX(-50%);border-radius:50%;background:#ace3ce}#echoBar .lit{background:#ffcf82;box-shadow:0 0 20px #ffce77}
+</style><script>
+const el=id=>document.getElementById(id);
+const practiceUrl=(location.protocol==='https:'?'wss://':'ws://')+location.host+'/practice';
+let ws=new WebSocket(practiceUrl);
+let voice=false;
+let speaker='Ada',language='en-US',firstFrame=true;
+const storageKey='blackwater.ticket.v1';
+let savedCode;
+try {savedCode=localStorage.getItem(storageKey)} catch {}
+function restoreTicket(code){
+ if(!/^[0-9]{10}$/.test(code))return;el('console').focus();
+ send(code);
+}
+el('restore').onsubmit=event=>{
+ event.preventDefault();
+ restoreTicket(el('restore').querySelector('input').value);
+};
+el('resume').onclick=()=>restoreTicket(savedCode);
+function speak(){
+ if(!voice)return;
+ speechSynthesis.cancel();
+ const line=new SpeechSynthesisUtterance(el('reply').textContent);
+ line.lang=language;
+ const voices=speechSynthesis.getVoices();
+ const match=voices.find(item=>item.lang.replace('_','-')===language);
+ if(match)line.voice=match;
+ const settings={Ada:[.96,1],May:[1.05,1.23],Ellis:[.91,.76],Iris:[.89,1.08]};
+ [line.rate,line.pitch]=settings[speaker];
+ speechSynthesis.speak(line);
+}
+el('sound').disabled=!('speechSynthesis' in window);
+el('sound').onclick=()=>{
+ voice=!voice;el('sound').textContent=voice?'Mute voice':'Enable voice';
+ if(voice)speak();else speechSynthesis.cancel();
+};
+const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+const mic = el('mic');
+if (Recognition) {
+ const recognition = new Recognition();
+ recognition.lang='en-US';
+ mic.hidden=false;
+ mic.onclick=()=>{
+  if(voice) speechSynthesis.cancel();
+  mic.disabled=true;
+  el('tip').textContent='Listening…';
+  try{recognition.start()}catch{mic.disabled=false;el('tip').textContent='Try speaking again or use the keys.'}
+ };
+ recognition.onresult=event=>{
+  el('tip').textContent='';
+  send(event.results[0][0].transcript);
+ };
+ recognition.onerror=()=>{el('tip').textContent='Mic unavailable. Type a command or use the keypad.'};
+ recognition.onend=()=>{if(el("tip").textContent==="Listening…")el("tip").textContent="No speech heard. Try again.";mic.disabled=ws.readyState!==1};
+}
+let audio;
+function chime(won){
+ if(!voice || !audio)return;
+ const tones=won?[392,494,587,784]:[523,392];
+ tones.forEach((frequency,index)=>{
+  const start=audio.currentTime+index*.12;
+  const tone=audio.createOscillator(),gain=audio.createGain();
+  tone.frequency.value=frequency;
+  gain.gain.setValueAtTime(.06,start);
+  gain.gain.exponentialRampToValueAtTime(.0001,start+.55);
+  tone.connect(gain).connect(audio.destination);
+  tone.start(start);tone.stop(start+.56);
+ });
+}
+el('sound').addEventListener('click',()=>{
+ if(voice && window.AudioContext) audio ??=new AudioContext();
+});
+function log(text){
+ const p=document.createElement('p');p.textContent=text;el('history').prepend(p);
+}
+el("daily").onclick=()=>{if(confirm("Start today’s shared puzzle? Save your current ticket first."))send("start daily mystery")};
+el("nudge").onclick=()=>send("nudge");
+el("recap").onclick=()=>send("read my notes");
+function send(text,key=false){
+ if(ws.readyState!==1||el('lostLine').open)return;
+ if(voice)speechSynthesis.cancel();
+ log('You · '+text);
+ const frame=key?{type:'dtmf',digit:text}:{type:'prompt',voicePrompt:text,last:true};
+ if(text==='1'&&(el('knockBox').open||!el('echoBar').hidden))frame.tapMs=performance.now();
+ ws.send(JSON.stringify(frame));
+}
+const normal=['Carriage','Tower','Ledger','Red','Blue','Green','Repeat','Hint','New game','Rewind the clock'];
+function layout(phase,clues,plugged){
+ const count=Object.keys(clues).length;
+ const oldFocus=document.activeElement?.dataset?.digit;
+ const cue=phase==='ending'?'The line is quiet. Play again for a new route.':phase==='echo'?'Recall May’s sound. Zero leaves Ada behind.':phase==='route'?'Match sound → landmark → track.':plugged?'Rewind to call another line.':count?'Choose a line you haven’t heard.':'Call May first. Listen for one sound.';
+ el('cue').textContent=cue;
+ el('notes').textContent='Notes '+count+'/3 ↓';
+ const labels=[...normal];
+ if(phase==='echo'){
+  labels.splice(0,6,'Whistle','Bell','Drum','','','');
+  labels[9]='Let Ada stay';
+ }
+ el('pad').replaceChildren();
+ labels.forEach((name,i)=>{
+ if(!name || (phase==='ending' && ![6,8].includes(i)))return;
+ const btn=document.createElement('button'),digit=String((i+1)%10);
+ const n=document.createElement('em');n.textContent=digit;
+ if(i===9)btn.id='rewind';
+ btn.dataset.digit=digit;btn.append(n,name);
+ if(i<3 && phase!=='echo'){
+  const person=document.createElement('small');
+  person.textContent=['May','Ellis','Iris'][i];
+  btn.append(person);
+ }
+ if(phase==='listen'||phase==='route'){
+  if(i<3 && clues[['carriage','tower','ledger'][i]]){
+   btn.classList.add('used');btn.querySelector('small').prepend('✓ ');
+  }
+  if((i<3 && plugged)||(i>=3 && i<=5 && phase!=='route'))btn.disabled=true;
+  if((i===9 && plugged)||(i<3 && !plugged && !btn.classList.contains('used'))||(i>=3 && i<=5 && phase==='route'))btn.classList.add('ready');
+ }
+ btn.onclick=()=>{if(digit==='9' && phase!=='ending' && count && !confirm('Start over and replace your saved ticket?'))return;send(digit,true)};el('pad').append(btn);
+});
+ if(oldFocus){
+  const target=el('pad').querySelector('[data-digit="'+oldFocus+'"]:enabled')||el('pad').querySelector('.ready,button:enabled');
+  target?.focus({preventScroll:true});
+ }
+}
+document.addEventListener('keydown' ,event=>{
+ if(el('lostLine').open||event.ctrlKey||event.altKey||event.metaKey||event.target.tagName==='INPUT' || event.repeat || !/^[0-9]$/.test(event.key))return;
+ document.querySelector('[data-digit="'+event.key+'"]')?.click();
+});
+document.querySelector('form').onsubmit=e=>{e.preventDefault();send(el('words').value);el('words').value=''};
+const incoming=location.hash.match(/^#wire=(\d{10})$/)?.[1];
+let handed=false, previousWire=null, shareTicket;
+function ring(notes){
+ if(!window.AudioContext)return;
+ audio??=new AudioContext();
+ audio.resume();
+ notes.forEach((note,i)=>{
+  if(!note)return;
+  const t=audio.currentTime+i*.36;
+  for(const [ratio,volume] of [[1,.13],[2.01,.035],[3.98,.012]]){
+   const osc=audio.createOscillator(),g=audio.createGain();
+   osc.frequency.value={low:293.66,middle:369.99,high:440}[note]*ratio;
+   g.gain.setValueAtTime(.0001,t);
+   g.gain.exponentialRampToValueAtTime(volume,t+.012);
+   g.gain.exponentialRampToValueAtTime(.0001,t+.88);
+   osc.connect(g).connect(audio.destination);osc.start(t);osc.stop(t+.9);
+  }
+ });
+}
+el('listen').onclick=()=>ring(previousWire.score);
+el('share').onclick=async()=>{
+ const url=location.origin+location.pathname+'#wire='+shareTicket;
+ try{await navigator.clipboard.writeText(url);el('share').textContent='Link copied ✓'}
+ catch{prompt('Copy this return link',url)}
+};
+function renderWire(data){
+ const w=data.wire,m=w.mode,done=m==='dawn';
+ document.body.dataset.wire=m;
+ el('wire').hidden=!m;
+ el('share').hidden=m!=='receive';
+ el('share').textContent='Pass the line ↗';
+ el('listen').disabled=!w.score.some(Boolean);
+ if(m==='receive')shareTicket=data.ticket;
+ if(m){
+  el('movement').textContent={compose:'I   /   TRANSMIT',receive:'II   /   INTERCEPT',answer:'III   /   REVERSE',dawn:'IV   /   DAYBREAK'}[m];
+  el('stave').innerHTML=[0,1,2].map(i=>{
+    const note=w.score[i],y={high:13,middle:29,low:45}[note]||29;
+    return '<div><svg viewBox="0 0 100 58" aria-hidden="true"><path d="M0 13H100M0 29H100M0 45H100" stroke="#49716a"/><circle cx="50" cy="'+y+'" r="7" fill="'+(note?'#ffd086':'#122028')+'" stroke="'+(note?'#ffdc93':'#61867d')+'"/></svg>'+['MAY','ELLIS','IRIS'][i]+' · '+(note||'—')+'</div>'
+  }).join('');
+  el('answer').textContent=m==='answer'?'RETURN   /   '+[0,1,2].map(i=>w.answer[i]||'○').join('  ·  '):done?'12:02   /   BOTH SISTERS HOME':'';
+  if(voice && previousWire && m==='receive' && previousWire.mode===m)
+    ring(w.score.filter((n,i)=>n&&!previousWire.score[i]));
+  if(done && voice && previousWire?.mode!=='dawn')ring(w.score);
+ }
+ previousWire=w;
+ if(!m&&!w.invite)return;
+ const pad=el('pad');
+ pad.replaceChildren();
+ const labels=w.invite?{4:'Fourth line',7:'Repeat',9:'New game'}:done?{7:'Replay',9:'New game'}:
+ m==='receive'?{1:'May',2:'Ellis',3:'Iris',7:'Repeat',8:'Help',9:'New game'}:
+ {1:'Low',2:'Middle',3:'High',7:'Repeat',8:'Help',9:'New game',0:'Clear notes'};
+ for(const k of ['1','2','3','4','7','8','9','0']){
+  if(!labels[k])continue;
+  const b=document.createElement('button');
+  b.dataset.digit=k;b.innerHTML='<em>'+k+'</em>'+labels[k];
+  if(+k<=4 && k!=='0' && !(m==='receive'&&w.score[k-1]))b.className='ready';
+  if(k==='0')b.id='rewind';
+  b.onclick=()=>{
+    if(k==='9'&&!confirm('Leave the fourth line and start over?'))return;
+    if((m==='compose'||m==='answer')&&+k>=1&&+k<=3)ring([['low','middle','high'][k-1]]);
+    send(k,true);
+  };
+  pad.append(b);
+ }
+ el('cue').textContent=w.invite?'A new socket is glowing. Open line four.':{compose:'Pick any three notes. Repeats are allowed.',receive:'Pass a snapshot to a friend or call all three witnesses.',answer:'Play Iris → Ellis → May.',dawn:'The switchboard is silent. Listen to your tune again.'}[m];
+ el('status').textContent=done?'Daybreak':w.invite?'Incoming signal':'Line 04 · '+m;
+ el('clock').textContent=done?'12:02 AM':m==='receive'?'11:58 PM':'12:00 AM';
+ if(m)el('result').textContent=done?'The fourth line · '+data.loop+' loops':'The fourth line';
+}
+
+el('hostPair').onclick=()=>send('twin lines');
+el('joinPair').onclick=()=>{unlockKnock();send('join line')};
+let pairTimer,inviteCode='',returningInvite=false;
+const incomingPair=location.hash.match(/^#duet=([1-9][0-9]{5})$/)?.[1];
+el('copyCode').onclick=async()=>{
+ try{await navigator.clipboard.writeText(location.origin+location.pathname+'#duet='+inviteCode);el('copyCode').textContent='Link copied'}
+ catch{el('copyCode').textContent='Share the six digits above'}
+};
+el('acceptChange').onclick=()=>send('confirm');
+el('rejectChange').onclick=()=>send('cancel');
+el('hostEcho').onclick=()=>{unlockKnock();send('echo lines')};
+function showEcho(data){
+ el('hostEcho').hidden=!!data.pair;
+ const bar=el('echoBar');bar.hidden=!data.echo;
+ if(!data.echo)return;
+ const phase=data.step;
+ el('duet').querySelector('small').textContent='ECHO LINES / LIVE';
+ el('duetTitle').textContent=phase<0?'Invite a second caller':phase===4?'Both signals matched':data.options.includes('1')?'Your turn':'Partner’s turn';
+ el('pairHelp').textContent=phase<0?'Open the invite on another device. No voices cross these lines.':'Only short and long gaps cross the line. Your friend never hears your voice.';
+ document.querySelectorAll('#steps span').forEach((n,j)=>{
+  n.textContent=['01 Send','02 Return','03 Home'][j];
+  const at=phase<0?-1:Math.floor(phase/2);n.className=j<at?'done':j===at?'current':''
+ });
+ bar.replaceChildren();
+ const marks=data.marks;
+ if(!marks.length){bar.textContent=phase===4?'✓   BOTH ECHOES RECEIVED':phase<0?'WAITING FOR A FRIEND':data.options.includes('1')?'TAPS   '+data.taps+' / 5':'LISTENING FOR A SIGNAL';return}
+ const label=document.createElement('span');label.textContent=data.taps?'TAPS   '+data.taps+' / 5':'REPEAT THE RHYTHM  ·  7 TO HEAR IT';bar.append(label);
+ const rail=document.createElement('div');bar.append(rail);
+ rail.setAttribute('role','img');rail.setAttribute('aria-label',marks.slice(1).map((m,j)=>m-marks[j]>330?'long':'short').join(', '));
+ marks.forEach((t,i)=>{
+  const dot=document.createElement('i');dot.style.left=(4+t/marks[4]*92)+'%';rail.append(dot);
+  if(data.taps)return;
+  beatTimer.push(setTimeout(()=>dot.classList.add('lit'),250+t),setTimeout(()=>dot.classList.remove('lit'),410+t));
+  if(beatContext?.state==='running'){
+   const src=beatContext.createOscillator(),g=beatContext.createGain(),at=beatContext.currentTime+.25+t/1000;
+   src.frequency.value=525;src.type='triangle';g.gain.setValueAtTime(.001,at);g.gain.exponentialRampToValueAtTime(.35,at+.006);g.gain.exponentialRampToValueAtTime(.001,at+.16);src.connect(g).connect(beatContext.destination);src.start(at);src.stop(at+.18);sources.push(src)
+  }
+ })
+}
+
+function showDuet(data){
+ clearInterval(pairTimer);
+ document.body.classList.toggle('paired',!!data.pair);
+ el('duet').hidden=!data.pair;
+ el('secondLine').hidden=!data.joinCode;
+ if(data.joinCode)el('secondLine').href=location.pathname+'#duet='+data.joinCode;
+ else el('secondLine').removeAttribute('href');
+ document.querySelectorAll('#steps span').forEach((node,i)=>{
+ node.textContent=(data.pair?['01 Sound','02 Place','03 Route']:['01 Listen','02 Route','03 Echo'])[i];
+ if(data.pair)node.className=i<data.step?'done':i===data.step?'current':''
+ });
+ if(!data.pair)return;
+ inviteCode=data.joinCode;
+ el('duet').querySelector('small').textContent='TWIN LINES / LIVE';
+ const waiting=data.entered!==null,done=data.step===3;
+ el('duetTitle').textContent=waiting?'Join a friend':inviteCode?'Share this code':done?'Both lines are safe':data.options.length===2?'Partner’s turn':'Your turn';
+ el('pairNumber').textContent=inviteCode||(waiting?'●'.repeat(data.entered)+'○'.repeat(6-data.entered):'');
+ el('copyCode').hidden=!inviteCode;el('copyCode').textContent='Copy invite link';
+ el('pairHelp').textContent=inviteCode?'Your friend can open the link or enter these digits on another call. Stay connected.':waiting?'Type the six digits or use the keypad.':done?'Leave to return to your original ticket.':'Only puzzle signals cross the line. Your partner never receives your voice.';
+ const end=performance.now()+data.remaining*1000;
+ function countdown(){const sec=Math.max(0,Math.ceil((end-performance.now())/1000));el('pairTime').textContent=waiting||done?'':Math.floor(sec/60)+'m '+sec%60+'s left'}
+ countdown();pairTimer=setInterval(countdown,1000)
+}
+let beatContext,beatTimer=[],sources=[],beats=[],beatState='idle';
+function silenceKnock(){beatTimer.forEach(clearTimeout);beatTimer=[];for(const src of sources)try{src.stop()}catch{}sources=[]}
+function unlockKnock(){if(window.AudioContext){beatContext??=new AudioContext();beatContext.resume().catch(()=>{})}}
+function listenBeats(){
+ silenceKnock();
+ let delay=.22;
+ [...el('signals').children].forEach((row,i)=>{
+  for(const [index,t] of beats[i].marks.entries()){
+   const offset=delay+t/1000;
+   const dot=row.querySelectorAll('i')[index];
+   beatTimer.push(setTimeout(()=>dot.classList.add('flash'),offset*1000),setTimeout(()=>dot.classList.remove('flash'),offset*1000+160));
+   if(beatContext){
+    const at=beatContext.currentTime+offset,src=beatContext.createOscillator(),amp=beatContext.createGain();
+    src.frequency.value=beats[i].pitch?660:440;src.type='triangle';amp.gain.setValueAtTime(.001,at);amp.gain.exponentialRampToValueAtTime(.34,at+.004);amp.gain.exponentialRampToValueAtTime(.001,at+.16);
+    src.connect(amp).connect(beatContext.destination);src.start(at);src.stop(at+.18);sources.push(src)
+   }
+  }
+  delay+=beats[i].marks.at(-1)/1000+.7
+ })
+}
+function beatAction(text){unlockKnock();silenceKnock();send(text)}
+function paintKnock(data){
+ if(!el('knockBox').open)el('knockBox').showModal();
+ beatState=data.beat;el('knockText').textContent=data.reply||'Keep tapping…';
+ el('knockHeading').textContent={tap:'Teach May your knock',choose:'Which window is May?',won:'May made it home'}[beatState];
+ el('capture').hidden=beatState!=='tap';el('choose').hidden=beatState!=='choose';
+ el('tapKey').textContent=data.count?'Tap · '+data.count+' / 5':'Tap five times';
+ if(beatState==='tap'||data.sounds.length){
+  beats=data.sounds;el('signals').replaceChildren();
+  for(const entry of beats){
+   const row=document.createElement('div'),label=document.createElement('span'),bar=document.createElement('b');
+   label.textContent=entry.label;row.append(label,bar);
+   for(const mark of entry.marks){const dot=document.createElement('i');dot.style.left=(3+mark/2100*92)+'%';bar.append(dot)}
+   bar.setAttribute('aria-label',entry.marks.slice(1).map((t,i)=>t-entry.marks[i]>330?'long':'short').join(', '));el('signals').append(row)
+  }
+  listenBeats()
+ }
+ el('hear').hidden=!beats.length
+}
+el('openKnock').onclick=()=>beatAction('secret knock');
+el('tapKey').onclick=()=>beatAction('1');
+el('tryKey').onclick=()=>beatAction('short short long short');
+el('hear').onclick=()=>{unlockKnock();listenBeats()};
+el('resetKnock').onclick=()=>beatAction('new knock');
+el('leaveKnock').onclick=()=>beatAction('leave');
+el('knockBox').oncancel=e=>{e.preventDefault();beatAction('leave')};
+[...el('choose').children].forEach((b,i)=>b.onclick=()=>beatAction(String(i+1)));
+el('knockBox').onkeydown=e=>{e.stopPropagation();if(!e.repeat&&/^[012379]$/.test(e.key)){e.preventDefault();beatAction(e.key)}};
+
+const lamps=[...document.querySelectorAll('#signals button')];
+lamps.forEach(b=>b.onclick=()=>send('what if '+b.textContent.toLowerCase()));
+function receive(e){
+ if(e.target!==ws)return;
+ const data=JSON.parse(e.data);
+ const restoring=restoreSent;
+ if(waitingWelcome){
+  waitingWelcome=false;
+  if(retryTicket){
+   restoreSent=true;
+   ws.send(JSON.stringify({type:'prompt',voicePrompt:retryTicket,last:true}));
+   return
+  }
+ }
+ clearTimeout(connectTimer);
+ if(restoreSent){
+  restoreSent=false;firstFrame=false;returningInvite=false;
+  el('tip').textContent=data.ticket===retryTicket?'Solo ticket restored.':'The saved ticket could not be restored.';
+  retryTicket=''
+ }
+ if(lost.open)lost.close();
+ el('readback').hidden=!data.proposed;
+ if(data.proposed)el('acceptChange').textContent='Confirm '+data.proposed;
+ if(data.beat){paintKnock(data);return}
+ if(el('knockBox').open){silenceKnock();el('knockBox').close()}
+ el('openKnock').hidden=!!data.pair;
+ if(firstFrame&&incomingPair&&!handed){
+  handed=true;history.replaceState(null,'',location.pathname+location.search);
+  returningInvite=true;el('code').textContent=data.ticket;firstFrame=false;send('join line');send(incomingPair);return
+ }
+ showDuet(data);silenceKnock();showEcho(data);
+ for(const id of ['partners','daily','nudge','recap','restore','resume'])if(el(id)&&(id!=="resume"||data.pair))el(id).hidden=!!data.pair;
+ if(data.pair){
+  lamps.forEach(b=>b.disabled=true);el('prediction').textContent='';el('routeTip').textContent='Solo game paused.';
+  el('clock').textContent='11:59 PM';speaker=data.speaker;language=data.language;
+  el('speaker').textContent=speaker.toUpperCase()+' · TWIN LINES';
+  el('status').textContent='Twin lines';
+  el('reply').textContent=data.reply;el('wire').hidden=true;el('pad').replaceChildren();
+  el('cue').textContent=data.options.length>6?'Enter six digits · * cancels':'7 repeat · 0 leave · Solo game paused';
+  for(const key of data.options){
+   const btn=document.createElement('button');btn.dataset.digit=key;btn.textContent=key+(data.labels[key]?' · '+data.labels[key]:'');
+   btn.onclick=()=>{if(data.echo)unlockKnock();send(key,true)};el('pad').append(btn)
+  }
+  if(data.echo){
+   el('status').textContent='Echo lines';
+   el('speaker').textContent=speaker.toUpperCase()+' · ECHO LINES';
+   if(data.taps)el('reply').textContent='Keep tapping · '+data.taps+' of 5';
+   if(data.marks.length||data.taps)return
+  }
+  if(data.reply!=='Digit entered.')speak();return
+ }
+ if(firstFrame && incoming && !handed){
+  handed=true;history.replaceState(null,'',location.pathname+location.search);
+  restoreTicket(incoming);return;
+ }
+ speaker=data.speaker;
+ language=data.language;
+ el('speaker').textContent=(speaker+' • '+data.role).toUpperCase();
+ el('code').textContent=data.ticket;
+ if(restoring){el('resume').hidden=!(savedCode&&savedCode!==data.ticket&&keepPrevious)}else if(returningInvite){returningInvite=false;el('resume').hidden=!savedCode}else if(firstFrame && !handed){
+  el('resume').hidden=!savedCode;
+ }else if(!data.reply.startsWith("That ticket")){
+  if(data.reply.startsWith('Blackwater station,') || /^The fourth line[.]/.test(data.reply))el('history').replaceChildren();
+  el('resume').hidden=true;
+  try{if(firstFrame && handed && savedCode){el("resume").hidden=false;el("resume").textContent="Return to my previous game"}else localStorage.setItem(storageKey,data.ticket)}catch{}
+ }
+ firstFrame=false;
+ el('reply').textContent=data.reply;el('loop').textContent='LOOP '+String(data.loop).padStart(2,'0');
+ const stage=['listen','route','echo','ending'].indexOf(data.phase);
+ document.querySelectorAll('#steps span').forEach((item,i)=>item.className=i<stage?'done':i===stage?'current':'');
+ el('junction').hidden=false;
+ const canCheck=data.phase==='route';
+ lamps.forEach(b=>b.disabled=!canCheck);
+ el('routeTip').textContent=canCheck?'Trace a track without moving the switch.':data.phase==='listen'?Object.keys(data.clues).length+' / 3 witnesses · Collect all clues and rewind to test a route.':'Track locked · Follow Ada’s next cue.';
+ el('prediction').textContent=canCheck&&data.reply.includes('No switch moved')?data.reply:'';
+ layout(data.phase,data.clues,data.plugged);
+ el('result').textContent=data.ending?data.ending+' · '+data.loop+' loops · '+data.mistakes+' misses':'';
+ el('clock').textContent=data.ending==='The thirteenth chime'?'12:01 AM':'11:59 PM';
+ if(!data.wire.mode && (data.won || data.reply.startsWith('Blackwater.')))chime(data.won);
+ el('status').textContent=data.won?'May is home':data.phase==='echo'?'One last choice':data.phase==='route'?'Choose the track':data.plugged?'Connected · '+data.plugged:'Line open';
+ document.querySelectorAll('aside span').forEach((s,i)=>s.textContent=data.clues[['carriage','tower','ledger'][i]]||'Awaiting connection…');
+ renderWire(data);
+ log(speaker+' · '+data.reply);speak();
+};
+let keepPrevious=false,retryTicket='',waitingWelcome=false,restoreSent=false,connectTimer;
+const lost=el('lostLine'),retry=el('retryLine');
+lost.oncancel=e=>e.preventDefault();
+function disconnected(){
+ clearTimeout(connectTimer);
+ if(!waitingWelcome&&!restoreSent){
+  keepPrevious=!el('resume').hidden||returningInvite;
+  const current=el('code').textContent.trim();
+  retryTicket=/^\d{10}$/.test(current)?current:'';
+ }
+ waitingWelcome=restoreSent=false;
+ el('secondLine').hidden=true;el('secondLine').removeAttribute('href');
+ silenceKnock();el('knockBox').close();clearInterval(pairTimer);
+ if(voice)speechSynthesis.cancel();
+ el('copyCode').hidden=true;el('pairNumber').textContent='';el('pairTime').textContent='';
+ el('status').textContent='Line closed';el('readback').hidden=true;
+ el('lostNote').textContent=retryTicket?'Last confirmed solo ticket · '+retryTicket:'No confirmed ticket on this line yet.';
+ retry.disabled=false;retry.textContent=retryTicket?'Restore this ticket':'Connect again';
+ if(!lost.open)lost.showModal();
+}
+function watchConnection(){
+ clearTimeout(connectTimer);
+ const line=ws;
+ connectTimer=setTimeout(()=>{if(line===ws&&line.readyState<2)line.close()},10000)
+}
+retry.onclick=()=>{
+ if(retry.disabled)return;
+ retry.disabled=true;retry.textContent='Reconnecting…';waitingWelcome=true;
+ try{
+  ws=new WebSocket(practiceUrl);
+  ws.onmessage=receive;ws.onclose=disconnected;watchConnection()
+ }catch{disconnected()}
+};
+ws.onmessage=receive;ws.onclose=disconnected;watchConnection();
+</script></html>
+<dialog id="manual" aria-labelledby="instructions"><strong id="instructions">Blackwater · Night shift</strong><p>① Press 1 to call May. Listen for a sound, then check the notebook.</p><p>② Call 2 and 3 for the landmark and track. Use 7 to repeat a clue or 8 for a hint.</p><p>③ Follow the route prompt. Use the notebook to check the clues before you choose a line.</p><button id="dismissGuide">Back to the switchboard</button></dialog><script>
+ {const m=document.querySelector('#manual');document.querySelector('#guide').onclick=()=>m.showModal();document.querySelector('#dismissGuide').onclick=()=>m.close();m.addEventListener('keydown',e=>e.stopPropagation())}
+ </script>
