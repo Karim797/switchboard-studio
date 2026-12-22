@@ -1,8 +1,8 @@
 # The Last Switchboard · live recording plan
 
-0:00–0:15  On a live call after the three witnesses, ask about a sound other than the real one. For example, “What if May heard a bell instead?” Let Ada trace both paths.
+0:00–0:15  Start the real call with “Pin bell, mill, red.” Ask May for her sound. Listen for Ada’s verdict.
 
-0:15–0:55  Call May and ask “Could it be red?” Rewind, call Ellis and Iris with a rewind after each. Ask the same question again. Show the change from possible to proven or ruled out.
+0:15–0:55  Rewind and call Ellis, then Iris. Ask “My prediction” and explain how the evidence changed. Revise the theory if needed.
 
 0:55–1:30  Ask “Compare red and blue.” Let Ada explain both tracks. If neither matches, test green. Show the highlighted map separately in browser practice.
 

@@ -1,11 +1,11 @@
-RC19 | Local verification · verify.py
+RC20 | Local verification · verify.py
 Chromium, controlled inputs. No live model, physical device or carrier tests.
 Additional interface check at 360, 768 and 1366 CSS pixels. No horizontal page overflow.
 
 Checking -m unittest
-Ran 47 tests in 2.871s
+Ran 49 tests in 7.196s
 OK
-68 / 68 p50/p95 ms 0.0273445 0.21557315
+68 / 68 p50/p95 ms 0.0373815 0.47795825000000003
 Checking fresh_cases.py
 40 40
 Checking local_load.py

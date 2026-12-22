@@ -140,3 +140,39 @@ def deduction19(game,words):
         remaining=keep
     status='Proven.' if len(remaining)==len(live) else 'Possible, not proven.'
     return f'{status} {len(remaining)} of {len(live)} stories fit that claim.'+next_line
+
+# The watch lives in a single call. Evidence alone decides which links fail.
+def watch20(clues,guess):
+    if not guess:return None
+    rows=consistent19(clues)
+    if not rows:return None
+    # Each link can be tested independently once its witness is known.
+    # Ellis and Iris can contradict a pair even if each value is possible alone.
+    failures=[]
+    for i,line in enumerate(LINES):
+        if line not in clues:continue
+        idx=(0,) if i==0 else (i-1,i)
+        if not any(all(r[j]==guess[j] for j in idx) for r in consistent19({line:clues[line]})):
+            failures.append(('May','Ellis','Iris')[i])
+    fits=sum(r==guess for r in rows)
+    state='Contradicted' if not fits else 'Proven' if fits==len(rows) else 'Open'
+    repairs=min(sum(x!=y for x,y in zip(guess,r)) for r in rows)
+    return dict(chain=guess,state=state,matches=fits,total=len(rows),failures=failures,changes=repairs)
+
+def watch_words20(w):
+    if not w:return 'No theory pinned. Say, pin bell, mill, red.'
+    if w['failures']:
+        count=w['changes']
+        return 'Theory broken by '+', '.join(w['failures'])+f'. Change at least {count} '+('detail.' if count==1 else 'details.')
+    if w['state']=='Proven':return 'All three witnesses confirm your theory. The switch is still yours.'
+    return f"Still possible. {w['matches']} of {w['total']} stories fit."
+
+def pin20(text):
+    words=re.findall('[a-z]+',text.lower())
+    if not words or words[0] not in ('pin','track','remember'):return
+    if words[0]!='pin' and words[1:3]!=['my','theory']:return
+    groups=[SOUNDS,PLACES,COLORS]
+    terms=[[w for w in words if w in g] for g in groups]
+    allowed=set(SOUNDS+PLACES+COLORS+'pin track remember my theory the a at on to is takes and'.split())
+    if any(len(t)!=1 for t in terms) or set(words)-allowed:return ()
+    return tuple(t[0] for t in terms)

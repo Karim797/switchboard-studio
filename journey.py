@@ -9,6 +9,9 @@ with sync_playwright() as w:
   p.wait_for_timeout(350)
   if os.getenv('CAPTURE_RC12') and width==1366:p.screenshot(path='Studio.png')
 
+  p.click('#watch20 summary');p.click('#pin20')
+  p.wait_for_selector('#board20 strong')
+  assert '4 of 108' in p.inner_text('#board20')
   for i,k in enumerate('102030'):
    btn=p.locator('#move16[data-move="'+k+'"]')
    btn.wait_for()
@@ -20,6 +23,10 @@ with sync_playwright() as w:
     p.click('#world19')
    if i==1 and os.getenv('CAPTURE_RC16'):p.locator('#console').screenshot(path='Spotlight-'+str(width)+'.png')
    btn.click()
+  p.wait_for_selector('#move16[data-move="compare"]')
+  assert 'Waiting' not in p.inner_text('#board20')
+  if os.getenv('CAPTURE_RC20'):p.locator('#watch20').screenshot(path='Demo20-'+str(width)+'.png')
+  p.click('#clear20');p.wait_for_selector('#clear20',state='hidden')
   p.click('#move16[data-move="compare"]')
   assert p.evaluate("document.activeElement.closest('#pairs13')!==null")
   saved=p.inner_text('#code')

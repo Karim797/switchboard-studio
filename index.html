@@ -116,6 +116,15 @@ body[data-wire=dawn] .hero svg{filter:sepia(.5) brightness(1.27)}
 #try19{display:flex;gap:7px}
 #try19 button{flex:1;padding:10px 0}
 #verdict19{display:block;margin-top:12px}
+#watch20{border:1px solid #977851;background:linear-gradient(120deg,#102e36,#122332);padding:13px;margin:8px 0;border-radius:12px;color:#ffe6b4;font:15px/1.45 system-ui}
+#watch20 summary{cursor:pointer;font-weight:650}#watch20 p{margin:9px 0;color:#d2e3df}
+#pick20{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+#pick20 select{min-width:0;background:#081e29;border:1px solid #407480;color:white;border-radius:7px;padding:10px 0;font-size:14px}
+#watch20 button{margin:10px 0;padding:10px;font-weight:650}#pin20{background:#ffdb9b;color:#122433}
+#board20 strong{display:block;text-transform:uppercase;letter-spacing:.07em;margin:5px 0}
+#board20 div{padding:7px 0;color:#b3f6d1;border-top:1px solid #36545a}
+#board20 div[data-fail=true]{color:#ffae93}
+#watch20 small{letter-spacing:0;color:#b1c7c8}
 </style>
 <style>body{background:radial-gradient(ellipse at top,#243a50,transparent 65%),#080f1b}main{padding-top:12px}.hero{background:linear-gradient(110deg,#131d2c,#223b4c 60%,#87624c);padding:23px 20px;border-radius:14px;margin:12px 0;border:1px solid #9d8052}.hero h1{font-size:clamp(36px,4.5vw,56px);margin:0 0 6px}.hero svg{height:auto;width:53%}.hero p{max-width:53%}#guide{background:none;border:none;color:#ffda9c;text-decoration:underline;text-underline-offset:4px;margin-top:10px;padding:4px 0;font-size:14px}#manual{background:#faf0d7;color:#2e2219;width:min(410px,90vw);padding:24px;border-radius:12px;border:2px solid #ba935b;font:18px/1.45 Georgia}#manual::backdrop{background:#040c18cc}#manual button{width:100%}#console{background:#101f2e;border:1px solid #466074;border-radius:14px}#pad button{background:linear-gradient(#293f53,#192c3e);box-shadow:0 3px #070f18;border-radius:9px}#pad button:hover{border-color:#ffc577}#pad button em{background:#ffdb99;color:#182435}#book{border-radius:12px} @media(max-width:800px){.hero{padding:15px}.hero svg{opacity:.62;right:0}.hero p{max-width:65%}}@media(max-width:560px){.hero svg{display:block;width:56%;opacity:.9}.hero h1{font-size:8vw}.hero p{font-size:14px;max-width:70%}}</style><style>#book #junction{display:block;background:#172935;color:#fff0ce;border-radius:10px;margin:16px 0 0;padding:15px;box-shadow:inset 0 0 0 2px #af925c}#junction #signals{display:flex;gap:6px;padding:0;border:0}#junction b{color:#ffd68c;font:700 12px monospace;letter-spacing:1.3px}#junction p{font:15px/1.35 Georgia;margin:9px 0;color:#fff3d9}#junction button{flex:1;font-size:14px;border-top:3px solid #fa927b;padding:9px 3px;color:white}#junction button:nth-child(2){border-color:#68cbff}#junction button:last-child{border-color:#89eab6}#junction button:disabled{opacity:.6}#prediction:empty{display:none}</style><style>
 #book #atlas[hidden]{display:none!important}#book #atlas:not([hidden]){display:block;background:#102534;color:#ffefca;border:1px solid #a48959;border-radius:12px;padding:15px;margin:14px 0}
@@ -151,6 +160,11 @@ body[data-wire=dawn] .hero svg{filter:sepia(.5) brightness(1.27)}
 <div class="row"><small id="speaker">ADA • OPERATOR</small><time id="clock">11:59 PM</time><button id="sound">Enable voice</button></div>
 <div id="reply" aria-live="polite">Connecting to the station…</div>
 <div id="pilot16" hidden><small id="count16"></small><button id="move16"></button></div>
+<details id="watch20" hidden><summary>Pin a prediction · follow the evidence</summary>
+<p>Give Ada a theory. Each witness tests a link.</p>
+<div id="pick20"><select aria-label="Sound"><option>Bell</option><option>Whistle</option><option>Drum</option></select><select aria-label="Place"><option>Mill</option><option>Pier</option><option>Orchard</option></select><select aria-label="Track"><option>Red</option><option>Green</option><option>Blue</option></select></div>
+<button id="pin20">Pin this theory</button> <button id="clear20" hidden>Clear</button>
+<div id="board20" aria-live="polite"></div><small>This call only · Say “pin bell, mill, red”</small></details>
 <details id="proof19" hidden><summary id="world19"></summary>
 <p>Ask “Could it be a bell at the mill?” or test one track. Only heard testimony counts.</p>
 <div id="try19"><button>Red</button><button>Blue</button><button>Green</button></div>
@@ -345,7 +359,7 @@ function layout(phase,clues,plugged){
  }
 }
 document.addEventListener('keydown' ,event=>{
- if(document.querySelector('dialog[open]')||event.ctrlKey||event.altKey||event.metaKey||event.target.tagName==='INPUT' || event.repeat || !/^[0-9]$/.test(event.key))return;
+ if(document.querySelector('dialog[open]')||event.ctrlKey||event.altKey||event.metaKey||['INPUT','SELECT'].includes(event.target.tagName) || event.repeat || !/^[0-9]$/.test(event.key))return;
  document.querySelector('[data-digit="'+event.key+'"]')?.click();
 });
 document.querySelector('form').onsubmit=e=>{e.preventDefault();send(el('words').value);el('words').value=''};
@@ -589,6 +603,23 @@ function guideMove(data){
  el('pilot16').hidden=false
 }
 for(const b of el('try19').children)b.onclick=()=>send('Could it be '+b.textContent);
+el('pin20').onclick=()=>send('pin '+[...el('pick20').children].map(s=>s.value).join(' '));
+el('clear20').onclick=()=>send('clear theory');
+function paintWatch20(data){
+ const box=el('watch20'),panel=el('board20'),w=data.watch;
+ box.hidden=!data.worlds||!!data.pair||!!data.beat;
+ panel.replaceChildren();el('clear20').hidden=!w;
+ if(!w){box.querySelector('summary').textContent='Pin a prediction · follow the evidence';return}
+ const head=document.createElement('strong');head.textContent=w.state+' · '+w.chain.join(' → ');panel.append(head);
+ box.querySelector('summary').textContent='Pinned theory · '+w.state;
+ ['May','Ellis','Iris'].forEach((name,i)=>{
+  const heard=data.clues[['carriage','tower','ledger'][i]],fail=w.failures.includes(name),line=document.createElement('div');
+  line.dataset.fail=String(fail);
+  line.textContent=name+' / '+['Sound','Sound → place','Place → track'][i]+' · '+(!heard?'Waiting':fail?'Conflict':'Agrees');
+  panel.append(line)
+ });
+ const detail=document.createElement('p');detail.textContent=w.changes?'Minimum edits to fit the evidence · '+w.changes:w.matches+' of '+w.total+' remaining stories fit.';panel.append(detail)
+}
 function receive(e){
  if(e.target!==ws)return;
  const data=JSON.parse(e.data);
@@ -611,6 +642,7 @@ function receive(e){
  el('readback').hidden=!data.proposed;
  if(data.proposed)el('hold14').textContent='Proposed · '+data.proposed.toUpperCase()+'  /  Waiting for your decision';
  if(data.proposed)el('acceptChange').textContent='Confirm '+data.proposed;
+ paintWatch20(data);
  el('proof19').hidden=!data.worlds||!!data.pair||!!data.beat;
  if(data.worlds){
   el('world19').textContent='Test a theory · '+data.worlds+(data.worlds===1?' story left':' stories left');

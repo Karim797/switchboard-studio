@@ -1,6 +1,6 @@
 from knock import Knock,PATTERNS,offsets,tone
 from twin import Pair
-from dispatch import consistent19, deduction19, alternate_call, route_board, compare_tracks, rehearsed_route, daily, resume_text, nudge, theory
+from dispatch import watch20, watch_words20, pin20, consistent19, deduction19, alternate_call, route_board, compare_tracks, rehearsed_route, daily, resume_text, nudge, theory
 import wire
 import asyncio
 import hmac
@@ -108,13 +108,14 @@ async def handle(ws, phone, key=None, previous=None):
     digits = None
     history = dict(last=(recap(game) if previous else OPENING, ""), cut=None, level=0, stage=None)
 
+    watched=None
     async def deliver(reply, line=""):
         history["last"]=(reply,line)
         name, role, language = CAST[line][:3]
         if phone:
             await ws.send_json({"type":"text", "token":reply, "lang":language, "last":True})
         else:
-            await ws.send_json(dict(worlds=len(consistent19(game.clues)) if game.phase in ('listen','route') and game.signal is None else None,routes=route_board(game),wire=wire.view(game), reply=reply, loop=game.loop, clues=game.clues, won=game.won,
+            await ws.send_json(dict(watch=watch20(game.clues,watched) if game.phase in ('listen','route') and game.signal is None else None,worlds=len(consistent19(game.clues)) if game.phase in ('listen','route') and game.signal is None else None,routes=route_board(game),wire=wire.view(game), reply=reply, loop=game.loop, clues=game.clues, won=game.won,
                                     plugged=game.plugged, phase=game.phase, speaker=name, role=role,
                                     language=language, ticket=encode(game), proposed=pending_choice,
                                     ending=game.ending, mistakes=game.mistakes))
@@ -162,8 +163,19 @@ async def handle(ws, phone, key=None, previous=None):
     watcher=asyncio.create_task(updates())
     pending_choice=None
     async def respond(text, keypad,tap_at=None):
-        nonlocal digits, game, key, pending_choice
+        nonlocal digits, game, key, pending_choice, watched
         command = text.lower().strip(" .!?")
+        if not keypad and digits is None and pair.room is None and pair.entry is None and knock.mode=='idle' and game.phase in ('listen','route') and game.signal is None:
+            proposal=pin20(command)
+            if proposal is not None or command in ('check my prediction','my prediction','clear theory','unpin'):
+                suffix=f' Still waiting. Confirm {pending_choice} or cancel.' if pending_choice else ''
+                if command in ('clear theory','unpin'):
+                    watched=None
+                    return await deliver('Theory cleared. No switch moved.'+suffix)
+                if proposal==():return await deliver('Give one sound, one place and one track. Say pin bell, mill, red.'+suffix)
+                if proposal:watched=proposal
+                prefix=('Watching '+', '.join(watched)+'. ') if watched else ''
+                return await deliver(prefix+watch_words20(watch20(game.clues,watched))+suffix)
         proposed,pending_choice=pending_choice,None
         if proposed and not keypad:
             # Reviewing evidence must never execute or discard a pending correction.
@@ -232,7 +244,7 @@ async def handle(ws, phone, key=None, previous=None):
         if command in ("daily mystery","today's mystery","daily challenge","start daily mystery"):
             if (game.clues or game.won) and command!="start daily mystery":
                 return await deliver("Press star to save first. Say start daily mystery to replace this game.")
-            game=daily()
+            game=daily();watched=None
             history.update(cut=None,stage=None)
             remember(key,game)
             return await deliver("Today's train. Every caller gets the same puzzle until midnight UTC. "+OPENING)
@@ -265,7 +277,7 @@ async def handle(ws, phone, key=None, previous=None):
             return await deliver("Your ticket. " + ", ".join(code) + ". Press hash to enter it on another call.")
         if re.fullmatch("[0-9]{10}", command):
             try:
-                game = decode(command)
+                game = decode(command);watched=None
             except ValueError:
                 return await deliver("That ticket didn't scan. Check all ten digits and try again.")
             history.update(cut=None,stage=None)
@@ -285,7 +297,11 @@ async def handle(ws, phone, key=None, previous=None):
             fact = crosscheck(game, text)
             action, aside = ("talk", fact) if fact else await interpret(text, game.phase, game.plugged)
         before=encode(game)
+        old_clues=set(game.clues)
         reply = game.advance(action, aside)
+        if action=='restart' or game.phase not in ('listen','route'):watched=None
+        if watched and set(game.clues)-old_clues:
+            reply+=' '+watch_words20(watch20(game.clues,watched))
         if before!=encode(game) or action=="restart":
             history.update(cut=None,stage=None)
         if action == "restart" and key is not None:

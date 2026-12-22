@@ -1,6 +1,10 @@
 # The Last Switchboard
 
-Can you save a train using only a phone call? Ask Ada to trace a track, hear which witness contradicts it and decide whether to pull the switch.
+A midnight train is about to vanish. Give Ada your prediction before she hears the witnesses. Each statement changes what she can prove. The final switch is yours.
+
+## A theory on the line
+
+Open **Pin a prediction** or say “Pin bell, mill, red.” Call May, Ellis and Iris using 1, 2 and 3, pressing 0 between calls. Ask “My prediction” after a witness. Pin a revision or say “Clear theory.” Only an explicit track choice should move the switch.
 
 ## Could it be red?
 
