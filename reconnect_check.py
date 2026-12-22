@@ -16,6 +16,12 @@ with sync_playwright() as w:
    p.evaluate('ws.close()')
    p.wait_for_selector('#retryLine')
    assert ticket in p.inner_text('#lostNote')
+   assert p.locator('#cached15 p').count()==1
+   if mode=='solo':
+    if os.getenv('CAPTURE_RC15'):p.locator('#lostLine').screenshot(path='Final-'+str(width)+'.png')
+    with p.expect_download() as download:p.click('#save15')
+    text=download.value.path().read_text()
+    assert ticket in text and 'May' in text and 'Ellis' not in text and 'Iris' not in text
    if mode=='solo' and width==1280 and os.getenv('PROOF'):p.screenshot(path='Reconnect.png')
    p.click('#retryLine')
    p.wait_for_selector('#lostLine',state='hidden')

@@ -110,7 +110,7 @@ body[data-wire=dawn] .hero svg{filter:sepia(.5) brightness(1.27)}
 #book:has(#atlas:not([hidden])){display:flex;flex-direction:column}
 #book #atlas{order:-1}
 #book:has(#atlas:not([hidden])) #loop{display:none}
-</style><style>#console #readback{border:1px solid #f0c083;border-radius:14px;padding:15px;background:linear-gradient(125deg,#243d47,#122332)}#readback #explain14{display:block;width:100%;margin:12px 0;background:#274953;color:#d3fbf6;border:1px solid #7bbbba;padding:12px}#hold14{font:15px/1.4 Georgia;color:#ffe4a9;margin:12px 0}#readback #acceptChange{background:#ffdb99;color:#1b2730}#readback .row button{flex:1;min-width:0}</style><main>
+</style><style>#console #readback{border:1px solid #f0c083;border-radius:14px;padding:15px;background:linear-gradient(125deg,#243d47,#122332)}#readback #explain14{display:block;width:100%;margin:12px 0;background:#274953;color:#d3fbf6;border:1px solid #7bbbba;padding:12px}#hold14{font:15px/1.4 Georgia;color:#ffe4a9;margin:12px 0}#readback #acceptChange{background:#ffdb99;color:#1b2730}#readback .row button{flex:1;min-width:0}</style><style>#lostLine{max-height:92dvh;overflow:auto}#offline15{margin:14px 0;background:#193847;border-radius:12px;padding:14px;border:1px solid #496475}#cached15 p{font:16px/1.4 Georgia;border-top:1px solid #345364;padding-top:9px;margin:9px 0;color:#fff5df}#offline15 small{color:#ffdc99}#offline15 #save15{width:100%;background:#214a50;color:white;margin:6px 0 0}#lostLine #retryLine{position:sticky;bottom:0;width:100%;background:#ffde9b;color:#132536}</style><main>
 <header><small>BLACKWATER • 1936 / PRACTICE</small><span id="status">Connecting…</span></header>
 <div class="hero"><h1>The Last <i>Switchboard</i></h1>
 <p>One minute. Three lines. Bring May’s train home before midnight.</p><button id="guide">How to play ↗</button>
@@ -155,7 +155,7 @@ body[data-wire=dawn] .hero svg{filter:sepia(.5) brightness(1.27)}
 <section id="junction" aria-label="Route rehearsal"><b>ROUTE REHEARSAL</b><p id="routeTip"></p><div id="signals"><button>Red</button><button>Blue</button><button>Green</button></div><p id="prediction" role="status"></p></section><a id="back" href="#console">Back to the phone ↑</a></aside><footer><details><summary>Call transcript</summary><div id="history"></div></details></footer></div></section>
 <footer>Practice line • Browser speech recognition may send audio to your browser provider • The clock advances on rewind. Press 9 for a fresh mystery.</footer>
 </main>
-<dialog id="lostLine" aria-labelledby="lostTitle"><small>BLACKWATER · CONNECTION</small><h2 id="lostTitle">The line went quiet</h2><p id="lostNote" role="status"></p><p>Reconnect to your solo story. Shared rooms and unfinished rhythms need a fresh start. Pending choices are never replayed.</p><button id="retryLine" type="button">Reconnect</button></dialog>
+<dialog id="lostLine" aria-labelledby="lostTitle"><small>BLACKWATER · CONNECTION</small><h2 id="lostTitle">The line went quiet</h2><p id="lostNote" role="status"></p><p>Reconnect to your solo story. Shared rooms and unfinished rhythms need a fresh start. Pending choices are never replayed.</p><div id="offline15" hidden><small>LAST CONFIRMED EVIDENCE</small><div id="cached15"></div><button type="button" id="save15">Save recovery note ↓</button></div><button id="retryLine" type="button">Reconnect</button></dialog>
 <dialog id="knockBox" aria-labelledby="knockHeading">
 <small>BLACKWATER  /  SECRET KNOCK</small>
 <h2 id="knockHeading">Three windows answer</h2>
@@ -517,7 +517,7 @@ function receive(e){
  if(waitingWelcome){
   waitingWelcome=false;
   if(retryTicket){
-   restoreSent=true;
+   restoreSent=true;watchConnection();
    ws.send(JSON.stringify({type:'prompt',voicePrompt:retryTicket,last:true}));
    return
   }
@@ -569,6 +569,7 @@ function receive(e){
  language=data.language;
  el('speaker').textContent=(speaker+' • '+data.role).toUpperCase();
  el('code').textContent=data.ticket;
+ lastEvidence={ticket:data.ticket,notes:['carriage','tower','ledger'].map(k=>data.clues[k]).filter(Boolean)};
  if(restoring){el('resume').hidden=!(savedCode&&savedCode!==data.ticket&&keepPrevious)}else if(returningInvite){returningInvite=false;el('resume').hidden=!savedCode}else if(firstFrame && !handed){
   el('resume').hidden=!savedCode;
  }else if(!data.reply.startsWith("That ticket")){
@@ -594,6 +595,12 @@ function receive(e){
  renderWire(data);
  log(speaker+' · '+data.reply);speak();
 };
+let lastEvidence=null;
+el('save15').onclick=()=>{
+ if(!retryTicket||retryTicket!==lastEvidence?.ticket)return;
+ const blob=new Blob([['Blackwater · Solo recovery', 'Return ticket '+retryTicket,'Restore this ticket in practice or press # and enter its digits on the phone.',...lastEvidence.notes].join('\n\n')],{type:'text/plain'});
+ const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='blackwater-recovery.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)
+};
 let keepPrevious=false,retryTicket='',waitingWelcome=false,restoreSent=false,connectTimer;
 const lost=el('lostLine'),retry=el('retryLine');
 lost.oncancel=e=>e.preventDefault();
@@ -612,6 +619,13 @@ function disconnected(){
  el('status').textContent='Line closed';el('readback').hidden=true;
  el('lostNote').textContent=retryTicket?'Last confirmed solo ticket · '+retryTicket:'No confirmed ticket on this line yet.';
  retry.disabled=false;retry.textContent=retryTicket?'Restore this ticket':'Connect again';
+ el('offline15').hidden=!retryTicket||retryTicket!==lastEvidence?.ticket;
+ el('cached15').replaceChildren();
+ if(!el('offline15').hidden){
+  for(const text of lastEvidence.notes){
+   const note=document.createElement('p');note.textContent=text;el('cached15').append(note)
+  }
+ }
  if(!lost.open)lost.showModal();
 }
 function watchConnection(){

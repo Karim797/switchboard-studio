@@ -2,6 +2,10 @@
 
 Can you save a train using only a phone call? Ask Ada to trace a track, hear which witness contradicts it and decide whether to pull the switch.
 
+## Keep your clues when the line drops
+
+If the practice connection drops, save a text note with your last confirmed solo ticket and the witnesses you heard. Reconnect or use the ticket on another device. A pending correction, a shared room and an unfinished rhythm are excluded. Keep the recovery note private.
+
 ## Ask before committing
 
 Correct a color or a sound, then ask “Why?” Ada checks the evidence and keeps the correction pending. Say “confirm” or “cancel” when ready. A disconnect discards the proposal.
