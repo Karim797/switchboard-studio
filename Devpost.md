@@ -2,6 +2,10 @@
 
 Can you save a train using only a phone call? Ask Ada to trace a track, hear which witness contradicts it and decide whether to pull the switch.
 
+## Record the practice session
+
+Select Hide codes for recording before capturing the browser window. It hides the return ticket, invite digits, transcript and sharing controls until you reveal them or reload. Keep audio, URLs, downloads and typed inputs out of the recording.
+
 ## Follow the witnesses
 
 In solo browser practice, use Call May and Rewind. The guide offers the next unheard witness and opens route comparison once all three clues are in. You still decide which track to take.

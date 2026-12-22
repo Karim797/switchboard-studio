@@ -1,6 +1,12 @@
 # The Last Switchboard · Twin Lines
 
-## RC16 · Follow the witnesses
+## RC17 · Record the practice session
+
+Select Hide codes for recording before capturing the browser window. It hides the return ticket, invite digits, transcript and sharing controls until you reveal them or reload. Keep audio, URLs, downloads and typed inputs out of the recording.
+
+![RC17 example](Display-360.png)
+
+## Follow the witnesses
 
 In solo browser practice, use Call May and Rewind. The guide offers the next unheard witness and opens route comparison once all three clues are in. You still decide which track to take.
 

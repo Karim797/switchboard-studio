@@ -17,6 +17,11 @@ with sync_playwright() as w:
   p.click('#move16[data-move="compare"]')
   assert p.evaluate("document.activeElement.closest('#pairs13')!==null")
   saved=p.inner_text('#code')
+  p.click('#mask17')
+  assert p.is_visible('#masked17') and p.is_hidden('#code') and p.is_hidden('#restore') and saved not in p.inner_text('body')
+  if os.getenv('CAPTURE_RC17'):p.locator('#ticket17').screenshot(path='Display-'+str(width)+'.png')
+  p.click('#mask17')
+  assert p.is_visible('#code') and p.inner_text('#code')==saved
   p.click('#pairs13 button:first-child')
   p.wait_for_function("document.querySelector('#dispatch13').textContent.includes('Blue passes')")
   assert saved==p.inner_text('#code') and p.locator('#atlas svg path').count()==3

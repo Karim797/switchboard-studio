@@ -13,6 +13,12 @@ with sync_playwright() as w:
   for mode in ['solo','knock','pair']:
    if mode=='knock':p.click('#openKnock');p.wait_for_selector('#tapKey')
    if mode=='pair':p.click('#hostPair');p.wait_for_selector('#copyCode')
+   if mode=='pair':
+    p.click('#mask17')
+    assert '[code hidden]' in p.inner_text('#reply') and p.is_hidden('#pairNumber')
+    assert p.is_hidden('#copyCode') and p.is_hidden('#secondLine')
+    p.click('#mask17')
+    assert '[code hidden]' not in p.inner_text('#reply')
    p.evaluate('ws.close()')
    p.wait_for_selector('#retryLine')
    assert ticket in p.inner_text('#lostNote')
