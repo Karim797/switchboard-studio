@@ -9,6 +9,14 @@ with sync_playwright() as w:
   p.wait_for_timeout(350)
   if os.getenv('CAPTURE_RC12') and width==1366:p.screenshot(path='Studio.png')
 
+  p.goto('http://127.0.0.1:8588/?try#case=silver-moon')
+  p.wait_for_function("document.body.innerText.toLowerCase().includes('case silver moon')")
+  p.click('#move16[data-move="1"]')
+  p.click('#challenge23 summary')
+  assert p.input_value('#link23')=='http://127.0.0.1:8588/#case=silver-moon'
+  assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+  p.evaluate('localStorage.clear()')
+  p.goto('http://127.0.0.1:8588/?fresh')
   p.click('#watch20 summary');p.click('#pin20')
   p.wait_for_selector('#board20 strong')
   assert '4 of 108' in p.inner_text('#board20')

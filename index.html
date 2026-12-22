@@ -160,6 +160,10 @@ body[data-wire=dawn] .hero svg{filter:sepia(.5) brightness(1.27)}
 <path fill="#ffde91" opacity=".42" d="M164 86L54 99v-23Z"/><circle fill="#ffefbb" cx="164" cy="86" r="3"/>
 <path stroke="#dda660" d="M33 105H430M62 109H430"/><path stroke="#091821" stroke-width="8" stroke-dasharray="13 6" d="M70 115H430"/></svg></div><div id="steps"><span>01 Listen</span><span>02 Route</span><span>03 Echo</span></div>
 <section><article id="console" tabindex="-1"><button id="resume" hidden>Continue saved game</button><div id="result"></div>
+<details id="challenge23" hidden><summary>Challenge a friend · same train</summary>
+<p id="invite23"></p><button id="copy23">Copy fresh puzzle link</button>
+<input id="link23" aria-label="Fresh puzzle link" readonly hidden>
+<small>Starts with zero clues. No return ticket or player details included.</small></details>
 <div class="row"><small id="speaker">ADA • OPERATOR</small><time id="clock">11:59 PM</time><button id="sound">Enable voice</button></div>
 <div id="reply" aria-live="polite">Connecting to the station…</div>
 <div id="pilot16" hidden><small id="count16"></small><button id="move16"></button></div>
@@ -366,6 +370,12 @@ document.addEventListener('keydown' ,event=>{
  document.querySelector('[data-digit="'+event.key+'"]')?.click();
 });
 document.querySelector('form').onsubmit=e=>{e.preventDefault();send(el('words').value);el('words').value=''};
+const puzzle23=location.hash.match(/^#case=([a-z]{3,12})-([a-z]{3,12})$/)?.slice(1).join(' ');
+el('copy23').onclick=async()=>{
+ const box=el('link23');
+ try{await navigator.clipboard.writeText(box.value);el('copy23').textContent='Link copied ✓'}
+ catch{box.hidden=false;box.focus();box.select()}
+};
 const incoming=location.hash.match(/^#wire=(\d{10})$/)?.[1];
 let handed=false, previousWire=null, shareTicket;
 function ring(notes){
@@ -639,6 +649,13 @@ function paintWatch20(data){
 function receive(e){
  if(e.target!==ws)return;
  const data=JSON.parse(e.data);
+ el('challenge23').hidden=!data.challenge;
+ if(data.challenge){
+  el('invite23').textContent='Can you save May without a miss? Say “Play case '+data.challenge+'” on the phone or send this link.';
+  el('link23').value=location.origin+location.pathname+'#case='+data.challenge.replace(' ','-');
+  el('copy23').textContent='Copy fresh puzzle link';
+  el('link23').hidden=true
+ }else{el('challenge23').open=false;el('link23').value=''}
  const restoring=restoreSent;
  if(waitingWelcome){
   waitingWelcome=false;
@@ -693,6 +710,10 @@ function receive(e){
    if(data.marks.length||data.taps)return
   }
   if(data.reply!=='Digit entered.')speak();return
+ }
+ if(firstFrame && puzzle23 && !handed){
+  handed=true;history.replaceState(null,'',location.pathname+location.search);
+  send('play case '+puzzle23);return
  }
  if(firstFrame && incoming && !handed){
   handed=true;history.replaceState(null,'',location.pathname+location.search);

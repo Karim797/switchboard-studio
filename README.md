@@ -1,5 +1,9 @@
 # The Last Switchboard · Twin Lines
 
+## One mystery, two words
+
+Say “Play case Scarlet Garden” to start a fresh puzzle. Ask “Share case” for a two-word invitation. A friend can call and solve the same mystery with no inherited clues. Practice also offers a fresh puzzle link after the first witness. The 108 public names identify layouts only. They are not private save codes. Use “Start case Scarlet Garden” to explicitly replace progress. Run python rehearsal.py to check the recording sequence and python case_benchmark.py for a local lookup comparison.
+
 ## Fix one word mid-call
 
 Say “Pin bell, mill, red”, then “Change place to pier”. The sound and track stay pinned. Say “Undo edit” to restore the last version. An ambiguous edit asks for clarification. These commands never throw the switch.

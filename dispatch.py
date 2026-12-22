@@ -109,8 +109,16 @@ def make_cases():
                 yield (world.evidence(),(SOUNDS[t],places[t],world.solution))
 CASES19=tuple(make_cases())
 
+# Index only built-in evidence. Keep ordering and duplicate solutions intact.
+from itertools import combinations
+_CASE_INDEX={}
+for _facts,_answer in CASES19:
+    for _size in range(len(_facts)+1):
+        for _subset in combinations(_facts.items(),_size):
+            _CASE_INDEX.setdefault(frozenset(_subset),[]).append(_answer)
+
 def consistent19(clues):
-    return [facts for testimony,facts in CASES19 if all(testimony.get(k)==v for k,v in clues.items())]
+    return list(_CASE_INDEX.get(frozenset(clues.items()),()))
 
 def deduction19(game,words):
     words=' '.join(re.findall('[a-z]+',words.lower()))
@@ -208,3 +216,16 @@ def revision22(guess,words):
     i=['sound','place','track'].index(m[1])
     if m[2] not in (SOUNDS,PLACES,COLORS)[i]:return ()
     return (*guess[:i],m[2],*guess[i+1:])
+
+# A public puzzle identifier, never a checkpoint or a bearer credential.
+FIRST23='silver amber quiet lucky velvet frozen copper golden scarlet midnight winter distant'.split()
+LAST23='moon star lantern bridge river cloud harbor garden castle'.split()
+def case_name(game):
+    n=list(permutations(COLORS)).index(tuple(game.routes))*18+list(permutations(PLACES)).index(tuple(game.landmarks))*3+game.target
+    return FIRST23[n//9]+' '+LAST23[n%9]
+
+def open_case(name):
+    a,b=name.split()
+    n=FIRST23.index(a)*9+LAST23.index(b)
+    return Story(routes=list(list(permutations(COLORS))[n//18]),
+                 landmarks=list(list(permutations(PLACES))[n//3%6]),target=n%3)

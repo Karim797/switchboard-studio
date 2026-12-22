@@ -1,11 +1,17 @@
-# The Last Switchboard · live recording plan
+# The Last Switchboard · Scarlet Garden
 
-0:00–0:15  Pin bell, mill, red. Ask Ellis to check it after his testimony. Say “Change place to pier” and undo the edit.
+Aim for 2 minutes 20 seconds. Record real phone audio. Hide caller IDs, credentials, return tickets and dashboard details. If you show a practice screen, label it separately. Use a fresh call and test the microphone first.
 
-0:15–0:55  Rewind and call Ellis, then Iris. Ask “My prediction” and explain how the evidence changed. Revise the theory if needed.
+0:00–0:09  Open on the actual exchange “Challenge Ellis.” Let him contradict the location. Cut to the title and one question. “Can you save a train by changing one word?”
 
-0:55–1:30  Ask “Compare red and blue.” Let Ada explain both tracks. If neither matches, test green. Show the highlighted map separately in browser practice.
+0:09–0:30  Replay the start. Say “Play case Scarlet Garden”, then “Pin bell, mill, green.” If resuming an existing call, save your progress before explicitly replacing it with “Start case Scarlet Garden”.
 
-1:30–2:02  Say “Red, I mean blue” or another correction matching this puzzle. Ask “Why?” Listen, then confirm the right track or cancel. Answer the final sound question.
+0:30–1:05  Say “May”, “Rewind”, “Ellis”, “Challenge Ellis”. Let the bell and pier clue land. Say “Change place to pier.” The switch is still untouched.
 
-2:02–2:30  Before capture, hide codes and mute the practice window. Use Call May, point out Rewind, then disconnect after one witness. Show the saved clue and reconnect. Mask the ticket and never display real credentials.
+1:05–1:35  Say “Rewind”, “Iris”, “Rewind”, “My prediction”. Show that the third statement confirms the revised chain. Optional separate take for an interruption and “Finish that”.
+
+1:35–1:55  Say “Green”. Wait for the second ticket. Say “Bell”. Leave a short pause for Ada’s ending.
+
+1:55–2:20  Say “Share case”. Cut to another fresh session starting the same case without your clues. Close with “Two words. Same train. Your turn.”
+
+Keep the take honest. The phone uses Twilio ConversationRelay. The optional practice overlay is a separate session. Run python rehearsal.py to validate the typed sequence before calling. Timings are editing targets only.

@@ -1,6 +1,6 @@
 from knock import Knock,PATTERNS,offsets,tone
 from twin import Pair
-from dispatch import revision22, question21, watch20, watch_words20, pin20, consistent19, deduction19, alternate_call, route_board, compare_tracks, rehearsed_route, daily, resume_text, nudge, theory
+from dispatch import case_name,open_case,revision22, question21, watch20, watch_words20, pin20, consistent19, deduction19, alternate_call, route_board, compare_tracks, rehearsed_route, daily, resume_text, nudge, theory
 import wire
 import asyncio
 import hmac
@@ -116,7 +116,7 @@ async def handle(ws, phone, key=None, previous=None):
         if phone:
             await ws.send_json({"type":"text", "token":reply, "lang":language, "last":True})
         else:
-            await ws.send_json(dict(watch=watch20(game.clues,watched) if game.phase in ('listen','route') and game.signal is None else None,worlds=len(consistent19(game.clues)) if game.phase in ('listen','route') and game.signal is None else None,routes=route_board(game),wire=wire.view(game), reply=reply, loop=game.loop, clues=game.clues, won=game.won,
+            await ws.send_json(dict(challenge=case_name(game) if game.signal is None and (game.clues or game.won) else None,watch=watch20(game.clues,watched) if game.phase in ('listen','route') and game.signal is None else None,worlds=len(consistent19(game.clues)) if game.phase in ('listen','route') and game.signal is None else None,routes=route_board(game),wire=wire.view(game), reply=reply, loop=game.loop, clues=game.clues, won=game.won,
                                     plugged=game.plugged, phase=game.phase, speaker=name, role=role,
                                     language=language, ticket=encode(game), proposed=pending_choice,
                                     ending=game.ending, mistakes=game.mistakes))
@@ -257,6 +257,20 @@ async def handle(ws, phone, key=None, previous=None):
             pending=history["cut"] or history["last"]
             history["cut"]=None
             return await deliver(*pending)
+        if command in ('share case','challenge a friend','share my case') and game.signal is None:
+            return await deliver('Tell a friend to say, play case '+case_name(game)+'. Same train, no clues. Can they save us without a miss?')
+        if command.startswith(('play case','start case')) and game.signal is None:
+            try:
+                fresh=open_case(command[10:].strip())
+            except ValueError:
+                return await deliver('I missed the case name. Try play case silver moon. Your game is unchanged.')
+            if (game.clues or game.won or watched) and not command.startswith('start case'):
+                return await deliver('To replace this game say start case '+case_name(fresh)+'.')
+            game=fresh
+            watched=previous22=None
+            history.update(cut=None,stage=None,level=0)
+            remember(key,game)
+            return await deliver('Case '+case_name(game)+'. One train, three witnesses. Can you save May without a miss? Say May or press one.')
         if command in ("daily mystery","today's mystery","daily challenge","start daily mystery"):
             if (game.clues or game.won) and command!="start daily mystery":
                 return await deliver("Press star to save first. Say start daily mystery to replace this game.")
@@ -324,6 +338,8 @@ async def handle(ws, phone, key=None, previous=None):
             saved(calls.forget,key)
         else:
             remember(key, game)
+        if phone and game.won and game.signal is None and action not in ('repeat','talk'):
+            reply+=' Challenge a friend. Tell them to say, play case '+case_name(game)+'.'
         await deliver(reply, game.narrator or game.plugged)
 
     try:

@@ -28,6 +28,7 @@ py=sys.executable
 with ExitStack() as stack:
     run(py,'-m','unittest')
     run(py,'fresh_cases.py')
+    run(py,'case_benchmark.py')
     for port in (8588,8135):serve(port,'-m','uvicorn','app:app','--host','127.0.0.1','--port',str(port),'--no-access-log')
     for case in ['local_load','reconnect_check','precision_browser','echo_browser','browser_check','pair_browser','invite_browser','knock_check']:run(py,case+'.py')
     run(py,'journey.py')
