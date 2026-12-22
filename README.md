@@ -1,6 +1,12 @@
 # The Last Switchboard · Twin Lines
 
-## RC15 · Keep your clues when the line drops
+## RC16 · Follow the witnesses
+
+In solo browser practice, use Call May and Rewind. The guide offers the next unheard witness and opens route comparison once all three clues are in. You still decide which track to take.
+
+![RC16 example](Spotlight-360.png)
+
+## Keep your clues when the line drops
 
 If the practice connection drops, save a text note with your last confirmed solo ticket and the witnesses you heard. Reconnect or use the ticket on another device. A pending correction, a shared room and an unfinished rhythm are excluded. Keep the recovery note private.
 

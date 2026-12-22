@@ -1,11 +1,11 @@
-RC15 | Local verification · verify.py plus isolated reruns after parallel browser stalls
+RC16 | Local verification · verify.py
 Chromium, controlled inputs. No live model, physical device or carrier tests.
 Additional interface check at 360, 768 and 1366 CSS pixels. No horizontal page overflow.
 
 Checking -m unittest
-Ran 44 tests in 3.680s
+Ran 44 tests in 5.935s
 OK
-68 / 68 p50/p95 ms 0.0283705 0.15423555
+68 / 68 p50/p95 ms 0.019047 0.17178575
 Checking fresh_cases.py
 40 40
 Checking local_load.py
@@ -20,13 +20,14 @@ Checking echo_browser.py
 Two-way echo, retry, handover, solo restoration passed
 Checking browser_check.py
 Independent contexts, clipboard, rollback, dawn OK
-Checking pair_browser
-Checking invite_browser
+Checking pair_browser.py
+Checking invite_browser.py
 Guest link and disconnect recovery OK
-Checking knock_check
+Checking knock_check.py
 Knock challenge and restore 360 pass
 Knock challenge and restore 1280 pass
-Checking journey
+Checking journey.py
 360 journey passed
 768 journey passed
 1366 journey passed
+Switchboard local checks passed. Carrier testing is separate.

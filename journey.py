@@ -9,7 +9,13 @@ with sync_playwright() as w:
   p.wait_for_timeout(350)
   if os.getenv('CAPTURE_RC12') and width==1366:p.screenshot(path='Studio.png')
 
-  for k in '102030':p.click('[data-digit="'+k+'"]');p.wait_for_timeout(130)
+  for i,k in enumerate('102030'):
+   btn=p.locator('#move16[data-move="'+k+'"]')
+   btn.wait_for()
+   if i==1 and os.getenv('CAPTURE_RC16'):p.locator('#console').screenshot(path='Spotlight-'+str(width)+'.png')
+   btn.click()
+  p.click('#move16[data-move="compare"]')
+  assert p.evaluate("document.activeElement.closest('#pairs13')!==null")
   saved=p.inner_text('#code')
   p.click('#pairs13 button:first-child')
   p.wait_for_function("document.querySelector('#dispatch13').textContent.includes('Blue passes')")

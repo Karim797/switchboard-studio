@@ -8,4 +8,4 @@
 
 1:30–2:02  Say “Red, I mean blue” or another correction matching this puzzle. Ask “Why?” Listen, then confirm the right track or cancel. Answer the final sound question.
 
-2:02–2:30  In browser practice, disconnect after one witness. Show the saved clue and reconnect. Mask the ticket and never display real credentials.
+2:02–2:30  In browser practice, use Call May, point out Rewind, then disconnect after one witness. Show the saved clue and reconnect. Mask the ticket and never display real credentials.

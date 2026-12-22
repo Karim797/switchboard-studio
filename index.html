@@ -96,7 +96,10 @@ input{font-size:16px}#pad button{min-width:0;padding:8px 2px}
 body[data-wire=dawn]{background:radial-gradient(ellipse at 75% 0,#975330,#293c47 45%,#0c1c24 90%)}
 body[data-wire=dawn] .hero svg{filter:sepia(.5) brightness(1.27)}
 @media(max-width:450px){#stave{font-size:10px}}
-#partners[hidden],#restore[hidden],#recap[hidden],#daily[hidden],#nudge[hidden],#resume[hidden]{display:none!important}#duet{background:#f6e9ca;color:#243136;padding:24px;border-radius:12px;border-top:5px solid #d89947}#duet h2{font:32px Georgia;margin:.55em 0}#duet small{color:#655341}#duet p{color:#2e3c37;line-height:1.55}#duet #pairTime{color:#13554e}#pairNumber{letter-spacing:.16em;font:700 26px monospace}#duet button{background:#19343a;color:white;padding:12px;border-radius:8px}#partners{display:flex;gap:8px;padding:6px 0}#partners button{flex:1;border:1px solid #69908d;padding:11px;color:#c2f3ea}body.paired #save, body.paired #book,body.paired #notes,body.paired #result,body.paired #console footer{display:none!important}body.paired #pad button{display:flex;align-items:center;justify-content:center;gap:7px}#pad button:focus-visible,button:focus-visible{outline:3px solid #eead4d}#pairTime{font:700 14px monospace}body.paired #cue{white-space:normal}#duet[hidden],#copyCode[hidden]{display:none!important}</style>
+#partners[hidden],#restore[hidden],#recap[hidden],#daily[hidden],#nudge[hidden],#resume[hidden]{display:none!important}#duet{background:#f6e9ca;color:#243136;padding:24px;border-radius:12px;border-top:5px solid #d89947}#duet h2{font:32px Georgia;margin:.55em 0}#duet small{color:#655341}#duet p{color:#2e3c37;line-height:1.55}#duet #pairTime{color:#13554e}#pairNumber{letter-spacing:.16em;font:700 26px monospace}#duet button{background:#19343a;color:white;padding:12px;border-radius:8px}#partners{display:flex;gap:8px;padding:6px 0}#partners button{flex:1;border:1px solid #69908d;padding:11px;color:#c2f3ea}body.paired #save, body.paired #book,body.paired #notes,body.paired #result,body.paired #console footer{display:none!important}body.paired #pad button{display:flex;align-items:center;justify-content:center;gap:7px}#pad button:focus-visible,button:focus-visible{outline:3px solid #eead4d}#pairTime{font:700 14px monospace}body.paired #cue{white-space:normal}#duet[hidden],#copyCode[hidden]{display:none!important}#pilot16:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;padding:10px 0;border-top:1px solid #ffdc932e}
+#pilot16 small{color:#ffdc93;letter-spacing:.08em}
+#pilot16 button{background:#ffdc93;color:#14222a;padding:10px 14px;font-weight:bold;min-height:42px}
+</style>
 <style>body{background:radial-gradient(ellipse at top,#243a50,transparent 65%),#080f1b}main{padding-top:12px}.hero{background:linear-gradient(110deg,#131d2c,#223b4c 60%,#87624c);padding:23px 20px;border-radius:14px;margin:12px 0;border:1px solid #9d8052}.hero h1{font-size:clamp(36px,4.5vw,56px);margin:0 0 6px}.hero svg{height:auto;width:53%}.hero p{max-width:53%}#guide{background:none;border:none;color:#ffda9c;text-decoration:underline;text-underline-offset:4px;margin-top:10px;padding:4px 0;font-size:14px}#manual{background:#faf0d7;color:#2e2219;width:min(410px,90vw);padding:24px;border-radius:12px;border:2px solid #ba935b;font:18px/1.45 Georgia}#manual::backdrop{background:#040c18cc}#manual button{width:100%}#console{background:#101f2e;border:1px solid #466074;border-radius:14px}#pad button{background:linear-gradient(#293f53,#192c3e);box-shadow:0 3px #070f18;border-radius:9px}#pad button:hover{border-color:#ffc577}#pad button em{background:#ffdb99;color:#182435}#book{border-radius:12px} @media(max-width:800px){.hero{padding:15px}.hero svg{opacity:.62;right:0}.hero p{max-width:65%}}@media(max-width:560px){.hero svg{display:block;width:56%;opacity:.9}.hero h1{font-size:8vw}.hero p{font-size:14px;max-width:70%}}</style><style>#book #junction{display:block;background:#172935;color:#fff0ce;border-radius:10px;margin:16px 0 0;padding:15px;box-shadow:inset 0 0 0 2px #af925c}#junction #signals{display:flex;gap:6px;padding:0;border:0}#junction b{color:#ffd68c;font:700 12px monospace;letter-spacing:1.3px}#junction p{font:15px/1.35 Georgia;margin:9px 0;color:#fff3d9}#junction button{flex:1;font-size:14px;border-top:3px solid #fa927b;padding:9px 3px;color:white}#junction button:nth-child(2){border-color:#68cbff}#junction button:last-child{border-color:#89eab6}#junction button:disabled{opacity:.6}#prediction:empty{display:none}</style><style>
 #book #atlas[hidden]{display:none!important}#book #atlas:not([hidden]){display:block;background:#102534;color:#ffefca;border:1px solid #a48959;border-radius:12px;padding:15px;margin:14px 0}
 #book #atlas small{display:block;float:none;position:static;transform:none;border:0;padding:0;color:#ffd391;letter-spacing:1px;font:11px monospace}
@@ -130,6 +133,7 @@ body[data-wire=dawn] .hero svg{filter:sepia(.5) brightness(1.27)}
 <section><article id="console" tabindex="-1"><button id="resume" hidden>Continue saved game</button><div id="result"></div>
 <div class="row"><small id="speaker">ADA • OPERATOR</small><time id="clock">11:59 PM</time><button id="sound">Enable voice</button></div>
 <div id="reply" aria-live="polite">Connecting to the station…</div>
+<div id="pilot16" hidden><small id="count16"></small><button id="move16"></button></div>
 <div id="readback" hidden><small>CHECK THE SWITCH · NO CHANGE YET</small><button id="explain14">Check the evidence ↗</button><p id="hold14"></p><div class="row"><button id="acceptChange">Confirm</button><button id="rejectChange">Cancel</button></div></div>
 <div id="wire" hidden><small id="movement"></small><div id="stave"></div><div id="answer"></div><div class="row"><button id="listen">♫ Play signal</button><button id="share">Pass the line ↗</button></div></div>
 <div id="next"><span id="cue"></span><a id="notes" href="#book">Notes ↓</a></div><nav id="pad" aria-label="Telephone keypad"></nav>
@@ -302,7 +306,7 @@ function layout(phase,clues,plugged){
  }
 }
 document.addEventListener('keydown' ,event=>{
- if(el('lostLine').open||event.ctrlKey||event.altKey||event.metaKey||event.target.tagName==='INPUT' || event.repeat || !/^[0-9]$/.test(event.key))return;
+ if(document.querySelector('dialog[open]')||event.ctrlKey||event.altKey||event.metaKey||event.target.tagName==='INPUT' || event.repeat || !/^[0-9]$/.test(event.key))return;
  document.querySelector('[data-digit="'+event.key+'"]')?.click();
 });
 document.querySelector('form').onsubmit=e=>{e.preventDefault();send(el('words').value);el('words').value=''};
@@ -510,6 +514,22 @@ function drawLines(data){
  }
  chart.innerHTML=svg
 }
+function guideMove(data){
+ if(data.wire.mode||data.proposed||!['listen','route'].includes(data.phase))return;
+ const missing=['carriage','tower','ledger'].findIndex(k=>!data.clues[k]);
+ const route=data.phase==='route',key=data.plugged?0:missing+1;
+ const b=el('move16');
+ el('count16').textContent=Object.keys(data.clues).length+' / 3 CLUES';
+ b.textContent=route?'Compare routes ↓':key?'Call '+['May','Ellis','Iris'][missing]+' · '+key:'Rewind · 0';
+ b.dataset.move=route?'compare':String(key);
+ b.disabled=false;
+ b.onclick=()=>{
+  if(route){el('atlas').scrollIntoView({block:'center'});el('pairs13').querySelector('button')?.focus({preventScroll:true});return}
+  b.disabled=true;
+  el('pad').querySelector('[data-digit="'+key+'"]').click()
+ };
+ el('pilot16').hidden=false
+}
 function receive(e){
  if(e.target!==ws)return;
  const data=JSON.parse(e.data);
@@ -532,6 +552,7 @@ function receive(e){
  el('readback').hidden=!data.proposed;
  if(data.proposed)el('hold14').textContent='Proposed · '+data.proposed.toUpperCase()+'  /  Waiting for your decision';
  if(data.proposed)el('acceptChange').textContent='Confirm '+data.proposed;
+ el('pilot16').hidden=true;
  drawLines(data);
  if(data.beat){paintKnock(data);return}
  if(el('knockBox').open){silenceKnock();el('knockBox').close()}
@@ -587,6 +608,7 @@ function receive(e){
  el('routeTip').textContent=canCheck?'Trace a track without moving the switch.':data.phase==='listen'?Object.keys(data.clues).length+' / 3 witnesses · Collect all clues and rewind to test a route.':'Track locked · Follow Ada’s next cue.';
  el('prediction').textContent=canCheck&&!el('dispatch13').textContent&&data.reply.includes('No switch moved')?data.reply:'';
  layout(data.phase,data.clues,data.plugged);
+ guideMove(data);
  el('result').textContent=data.ending?data.ending+' · '+data.loop+' loops · '+data.mistakes+' misses':'';
  el('clock').textContent=data.ending==='The thirteenth chime'?'12:01 AM':'11:59 PM';
  if(!data.wire.mode && (data.won || data.reply.startsWith('Blackwater.')))chime(data.won);
