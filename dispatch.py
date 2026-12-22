@@ -199,3 +199,12 @@ def question21(game,guess,words):
     else:
         speech=f"Iris here. You gave the {guess[1]} the {claim} track. My ledger says {actual}."
     return speech+(" That link holds." if actual==claim else " That link breaks.")+" Your prediction stays pinned.",line
+
+def revision22(guess,words):
+    """An explicit edit never doubles as a track selection."""
+    if not re.match(r'^(?:please )?(?:change|correct|edit|replace) (?:my |the )?(?:sound|place|track)\b',words):return
+    m=re.fullmatch(r'(?:please )?(?:change|correct|edit|replace) (?:my |the )?(sound|place|track) (?:to|with) (?:the )?([a-z]+)',words)
+    if not m or not guess:return ()
+    i=['sound','place','track'].index(m[1])
+    if m[2] not in (SOUNDS,PLACES,COLORS)[i]:return ()
+    return (*guess[:i],m[2],*guess[i+1:])

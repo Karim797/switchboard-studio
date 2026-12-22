@@ -22,6 +22,10 @@ class Pin(unittest.TestCase):
    w=say('Pin bell, mill, red')
    self.assertEqual(w['watch']['matches'],4)
    self.assertEqual(w['ticket'],first['ticket'])
+   self.assertEqual(say('change place to pier')['watch']['chain'],['bell','pier','red'])
+   self.assertEqual(say('change track to green or blue')['watch']['chain'],['bell','pier','red'])
+   self.assertEqual(say('undo edit')['watch']['chain'],['bell','mill','red'])
+   self.assertEqual(say('undo edit')['ticket'],first['ticket'])
    for who in ('May','Ellis','Iris'):
     say(who);final=say('rewind')
    self.assertEqual(len(final['clues']),3)
@@ -56,3 +60,12 @@ class Pin(unittest.TestCase):
    self.assertEqual(after['proposed'],'blue')
    self.assertEqual(before['ticket'],after['ticket'])
    self.assertEqual(after['speaker'],'Ellis')
+
+class EditTests(unittest.TestCase):
+ def test_single_slot(self):
+  for row in product(SOUNDS,PLACES,COLORS):
+   for i,(name,group) in enumerate(zip(('sound','place','track'),(SOUNDS,PLACES,COLORS))):
+    for value in group:
+     expected=list(row);expected[i]=value
+     self.assertEqual(revision22(row,'change the '+name+' to '+value),tuple(expected))
+     self.assertEqual(revision22(row,'change '+name+' to '+value+' or red'),())

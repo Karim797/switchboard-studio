@@ -1,6 +1,6 @@
 from knock import Knock,PATTERNS,offsets,tone
 from twin import Pair
-from dispatch import question21, watch20, watch_words20, pin20, consistent19, deduction19, alternate_call, route_board, compare_tracks, rehearsed_route, daily, resume_text, nudge, theory
+from dispatch import revision22, question21, watch20, watch_words20, pin20, consistent19, deduction19, alternate_call, route_board, compare_tracks, rehearsed_route, daily, resume_text, nudge, theory
 import wire
 import asyncio
 import hmac
@@ -108,6 +108,7 @@ async def handle(ws, phone, key=None, previous=None):
     digits = None
     history = dict(last=(recap(game) if previous else OPENING, ""), cut=None, level=0, stage=None)
 
+    previous22=None
     watched=None
     async def deliver(reply, line=""):
         history["last"]=(reply,line)
@@ -163,9 +164,19 @@ async def handle(ws, phone, key=None, previous=None):
     watcher=asyncio.create_task(updates())
     pending_choice=None
     async def respond(text, keypad,tap_at=None):
-        nonlocal digits, game, key, pending_choice, watched
+        nonlocal digits, game, key, pending_choice, watched, previous22
         command = text.lower().strip(" .!?")
         if not keypad and digits is None and pair.room is None and pair.entry is None and knock.mode=='idle' and game.phase in ('listen','route') and game.signal is None:
+            revision=revision22(watched,command)
+            if revision is not None or command in ('undo edit','undo correction'):
+                reminder=f' Confirm {pending_choice} or cancel.' if pending_choice else ''
+                if revision is None:
+                    if not watched or not previous22:return await deliver('No edit to undo.'+reminder)
+                    watched,previous22=previous22,None
+                elif not watched:return await deliver('Pin a theory first. Say pin bell, mill, red.'+reminder)
+                elif not revision:return await deliver('Change just one clue. Say change place to pier.'+reminder)
+                elif watched!=revision:previous22,watched=watched,revision
+                return await deliver('Theory only. '+', '.join(watched)+'. '+watch_words20(watch20(game.clues,watched))+reminder)
             interview=question21(game,watched,command)
             if interview:
                 words,line=interview
@@ -178,7 +189,7 @@ async def handle(ws, phone, key=None, previous=None):
                     watched=None
                     return await deliver('Theory cleared. No switch moved.'+suffix)
                 if proposal==():return await deliver('Give one sound, one place and one track. Say pin bell, mill, red.'+suffix)
-                if proposal:watched=proposal
+                if proposal:watched,previous22=proposal,None
                 prefix=('Watching '+', '.join(watched)+'. ') if watched else ''
                 return await deliver(prefix+watch_words20(watch20(game.clues,watched))+suffix)
         proposed,pending_choice=pending_choice,None

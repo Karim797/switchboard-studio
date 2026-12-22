@@ -167,7 +167,7 @@ body[data-wire=dawn] .hero svg{filter:sepia(.5) brightness(1.27)}
 <p>Give Ada a theory. Each witness tests a link.</p>
 <div id="pick20"><select aria-label="Sound"><option>Bell</option><option>Whistle</option><option>Drum</option></select><select aria-label="Place"><option>Mill</option><option>Pier</option><option>Orchard</option></select><select aria-label="Track"><option>Red</option><option>Green</option><option>Blue</option></select></div>
 <button id="pin20">Pin this theory</button> <button id="clear20" hidden>Clear</button>
-<div id="board20" aria-live="polite"></div><small>This call only · Say “pin bell, mill, red”</small></details>
+<div id="board20" aria-live="polite"></div><small>Try “pin bell, mill, red”, “change place to pier” or “undo edit”.</small></details>
 <details id="proof19" hidden><summary id="world19"></summary>
 <p>Ask “Could it be a bell at the mill?” or test one track. Only heard testimony counts.</p>
 <div id="try19"><button>Red</button><button>Blue</button><button>Green</button></div>
@@ -628,7 +628,10 @@ function paintWatch20(data){
   }
   panel.append(line)
  });
- if(data.reply.includes('Your prediction stays pinned.')){
+ if(data.reply.startsWith('Theory only.')){
+  [...el('pick20').children].forEach((s,i)=>s.value=w.chain[i][0].toUpperCase()+w.chain[i].slice(1))
+ }
+ if(data.reply.includes('Your prediction stays pinned.')||data.reply.startsWith('Theory only.')){
   const out=document.createElement('output');out.textContent=data.reply;panel.append(out)
  }
  const detail=document.createElement('p');detail.textContent=w.changes?'Minimum edits to fit the evidence · '+w.changes:w.matches+' of '+w.total+' remaining stories fit.';panel.append(detail)

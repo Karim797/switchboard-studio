@@ -1,5 +1,9 @@
 # The Last Switchboard · Twin Lines
 
+## Fix one word mid-call
+
+Say “Pin bell, mill, red”, then “Change place to pier”. The sound and track stay pinned. Say “Undo edit” to restore the last version. An ambiguous edit asks for clarification. These commands never throw the switch.
+
 ## Which witness breaks your theory?
 
 After hearing Ellis, say “Challenge Ellis” or choose **Ask Ellis**. He compares just your sound and place with his own testimony. May checks the sound and Iris checks the track for the proposed place. A witness you have yet to hear cannot supply a shortcut. Keep the prediction pinned until you decide what to change.

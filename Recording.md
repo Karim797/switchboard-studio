@@ -1,6 +1,6 @@
 # The Last Switchboard · live recording plan
 
-0:00–0:15  Pin bell, mill, red. Call Ellis. Say “Challenge Ellis.” Let him test only the sound and place.
+0:00–0:15  Pin bell, mill, red. Ask Ellis to check it after his testimony. Say “Change place to pier” and undo the edit.
 
 0:15–0:55  Rewind and call Ellis, then Iris. Ask “My prediction” and explain how the evidence changed. Revise the theory if needed.
 
