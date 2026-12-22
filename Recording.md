@@ -6,6 +6,6 @@
 
 0:55–1:30  Ask “Compare red and blue.” Let Ada explain both tracks. If neither matches, test green. Show the highlighted map separately in browser practice.
 
-1:30–2:02  Correct a choice, confirm the matching color, then answer the final sound question.
+1:30–2:02  Say “Red, I mean blue” or another correction matching this puzzle. Ask “Why?” Listen, then confirm the right track or cancel. Answer the final sound question.
 
 2:02–2:30  Show the browser notebook separately as practice. Explain how ConversationRelay and the state machine divide the work. Keep the return ticket and credentials off screen.

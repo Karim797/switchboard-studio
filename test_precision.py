@@ -34,8 +34,13 @@ class Precision(unittest.TestCase):
     self.assertEqual(say('cancel')['ticket'],code)
     self.assertEqual(say('confirm')['ticket'],code)
     self.assertIn('confirm',say(correction)['reply'])
+    for q in ['why','compare red and blue','what if green','repeat']:
+     held=say(q)
+     self.assertEqual(held['ticket'],code)
+     self.assertEqual(held['proposed'],color)
     r=say('confirm');self.assertEqual(r['phase'],'echo')
     sound=SOUNDS[game.target];wrong=next(x for x in SOUNDS if x!=sound)
     self.assertEqual(say(wrong+' make that '+sound)['ticket'],r['ticket'])
+    self.assertEqual(say('are you sure?')['proposed'],sound)
     end=say('yes');self.assertTrue(end['won']);self.assertEqual(end['mistakes'],0)
    self.assertEqual(len(seen),108)

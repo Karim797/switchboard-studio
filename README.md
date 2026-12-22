@@ -1,6 +1,12 @@
 # The Last Switchboard · Twin Lines
 
-## RC13 · Two routes, one question
+## RC14 · Ask before committing
+
+Correct a color or a sound, then ask “Why?” Ada checks the evidence and keeps the correction pending. Say “confirm” or “cancel” when ready. A disconnect discards the proposal.
+
+![RC14 review](Focus-360.png)
+
+## Two routes, one question
 
 Ask “Compare red and blue” once all three witnesses have spoken and you have rewound. Ada traces both tracks and can reject both. In browser practice the evidence map highlights those two paths. Only a separate choice moves the switch.
 

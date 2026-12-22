@@ -17,7 +17,7 @@ from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect, HTTPExcept
 from fastapi.responses import FileResponse, Response
 from twilio.request_validator import RequestValidator
 from memory import encode, decode, recap
-from story import CAST, Story, OPENING, interpret, KEYS, crosscheck, casebook
+from story import SOUNDS, CAST, Story, OPENING, interpret, KEYS, crosscheck, casebook
 
 app = FastAPI(docs_url=None, redoc_url=None)
 domain = os.getenv("RAILWAY_PUBLIC_DOMAIN")
@@ -166,6 +166,25 @@ async def handle(ws, phone, key=None, previous=None):
         command = text.lower().strip(" .!?")
         proposed,pending_choice=pending_choice,None
         if proposed and not keypad:
+            # Reviewing evidence must never execute or discard a pending correction.
+            explanation=None
+            if command in ('why','why that one','check that','check the evidence','explain that','are you sure','why this choice'):
+                if game.phase=='route':
+                    explanation=rehearsed_route(game,'what if '+proposed).partition('No switch moved.')[0].strip()
+                else:
+                    sound=SOUNDS[game.target]
+                    explanation=f"May heard a {sound}. " + ("That matches." if sound==proposed else "That does not match.")
+            elif command in ('repeat','say that again','finish that','seven'):
+                explanation='Still waiting for your decision.'
+            elif game.phase=='route':
+                explanation=compare_tracks(game,command) or rehearsed_route(game,command)
+                if explanation:
+                    explanation=explanation.partition('No switch moved.')[0].strip()
+            if explanation:
+                pending_choice=proposed
+                return await deliver(f"{explanation} Nothing moved. Confirm {proposed}, or cancel.")
+            if command=='confirm '+proposed:
+                command='confirm' 
             if command in ('confirm','yes','yes please','yes confirm','correct'):
                 text=command=proposed
             elif command in ('no','cancel','wait','no thanks'):
@@ -229,7 +248,7 @@ async def handle(ws, phone, key=None, previous=None):
             revised=re.fullmatch(rf"(?:(?:i choose|i heard|take|pick) )?(?:the |a )?({menu})(?: track)? (?:no |sorry )?(?:i mean|make that|correction|scratch that) (?:the |a )?({menu})(?: track)?",tokens)
             if revised and revised[1]!=revised[2]:
                 pending_choice=revised[2]
-                return await deliver(f"Change {revised[1]} to {pending_choice}? Say confirm or cancel.")
+                return await deliver(f"Change {revised[1]} to {pending_choice}? Say why, confirm or cancel.")
         comparison=compare_tracks(game,command)
         if comparison:return await deliver(comparison)
         preview=rehearsed_route(game,command)

@@ -110,7 +110,7 @@ body[data-wire=dawn] .hero svg{filter:sepia(.5) brightness(1.27)}
 #book:has(#atlas:not([hidden])){display:flex;flex-direction:column}
 #book #atlas{order:-1}
 #book:has(#atlas:not([hidden])) #loop{display:none}
-</style><main>
+</style><style>#console #readback{border:1px solid #f0c083;border-radius:14px;padding:15px;background:linear-gradient(125deg,#243d47,#122332)}#readback #explain14{display:block;width:100%;margin:12px 0;background:#274953;color:#d3fbf6;border:1px solid #7bbbba;padding:12px}#hold14{font:15px/1.4 Georgia;color:#ffe4a9;margin:12px 0}#readback #acceptChange{background:#ffdb99;color:#1b2730}#readback .row button{flex:1;min-width:0}</style><main>
 <header><small>BLACKWATER • 1936 / PRACTICE</small><span id="status">Connecting…</span></header>
 <div class="hero"><h1>The Last <i>Switchboard</i></h1>
 <p>One minute. Three lines. Bring May’s train home before midnight.</p><button id="guide">How to play ↗</button>
@@ -130,7 +130,7 @@ body[data-wire=dawn] .hero svg{filter:sepia(.5) brightness(1.27)}
 <section><article id="console" tabindex="-1"><button id="resume" hidden>Continue saved game</button><div id="result"></div>
 <div class="row"><small id="speaker">ADA • OPERATOR</small><time id="clock">11:59 PM</time><button id="sound">Enable voice</button></div>
 <div id="reply" aria-live="polite">Connecting to the station…</div>
-<div id="readback" hidden><small>CHECK THE SWITCH · NO CHANGE YET</small><div class="row"><button id="acceptChange">Confirm</button><button id="rejectChange">Cancel</button></div></div>
+<div id="readback" hidden><small>CHECK THE SWITCH · NO CHANGE YET</small><button id="explain14">Check the evidence ↗</button><p id="hold14"></p><div class="row"><button id="acceptChange">Confirm</button><button id="rejectChange">Cancel</button></div></div>
 <div id="wire" hidden><small id="movement"></small><div id="stave"></div><div id="answer"></div><div class="row"><button id="listen">♫ Play signal</button><button id="share">Pass the line ↗</button></div></div>
 <div id="next"><span id="cue"></span><a id="notes" href="#book">Notes ↓</a></div><nav id="pad" aria-label="Telephone keypad"></nav>
 <button id="openKnock" type="button">♫ Secret knock · 20 seconds</button><button id="hostEcho">Echo lines · Send a rhythm to a friend ↗</button><div id="echoBar" hidden></div><div id="partners" class="row"><button id="hostPair" type="button">Play together · Host</button><button id="joinPair" type="button">Join with code</button></div><div id="tip" role="status"></div><form><button id="mic" type="button" hidden>Speak</button><input id="words" maxlength="450" placeholder="Type a command…" aria-label="Message to the current speaker" required><button>Send</button></form>
@@ -384,6 +384,7 @@ el('copyCode').onclick=async()=>{
  try{await navigator.clipboard.writeText(location.origin+location.pathname+'#duet='+inviteCode);el('copyCode').textContent='Link copied'}
  catch{el('copyCode').textContent='Share the six digits above'}
 };
+el('explain14').onclick=()=>send('why');
 el('acceptChange').onclick=()=>send('confirm');
 el('rejectChange').onclick=()=>send('cancel');
 el('hostEcho').onclick=()=>{unlockKnock();send('echo lines')};
@@ -529,6 +530,7 @@ function receive(e){
  }
  if(lost.open)lost.close();
  el('readback').hidden=!data.proposed;
+ if(data.proposed)el('hold14').textContent='Proposed · '+data.proposed.toUpperCase()+'  /  Waiting for your decision';
  if(data.proposed)el('acceptChange').textContent='Confirm '+data.proposed;
  drawLines(data);
  if(data.beat){paintKnock(data);return}

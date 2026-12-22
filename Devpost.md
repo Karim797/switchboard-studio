@@ -2,6 +2,10 @@
 
 Can you save a train using only a phone call? Ask Ada to trace a track, hear which witness contradicts it and decide whether to pull the switch.
 
+## Ask before committing
+
+Correct a color or a sound, then ask “Why?” Ada checks the evidence and keeps the correction pending. Say “confirm” or “cancel” when ready. A disconnect discards the proposal.
+
 ## Two routes, one question
 
 Ask “Compare red and blue” once all three witnesses have spoken and you have rewound. Ada traces both tracks and can reject both. In browser practice the evidence map highlights those two paths. Only a separate choice moves the switch.

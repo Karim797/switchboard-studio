@@ -18,6 +18,10 @@ with sync_playwright() as w:
    assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
    if width==1280 and os.getenv('PROOF'):
     p.evaluate('window.scrollTo(0,0)');p.screenshot(path='Readback.png')
+   p.click('#explain14')
+   p.wait_for_function("document.querySelector('#reply').textContent.includes('Confirm blue')")
+   assert p.inner_text('#code')==code and p.is_visible('#acceptChange')
+   if os.getenv('CAPTURE_RC14'):p.locator('#console').screenshot(path='Focus-'+str(width)+'.png')
    p.click('#'+action);p.wait_for_selector('#readback',state='hidden')
    if action=='rejectChange':assert p.inner_text('#code')==code
   assert 'blue points lock' in p.inner_text('#reply')
