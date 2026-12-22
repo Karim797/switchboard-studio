@@ -1,6 +1,6 @@
 # The Last Switchboard · live recording plan
 
-0:00–0:15  Open with the real call asking “What if we take red?” Let Ada finish the explanation.
+0:00–0:15  On a live call after the three witnesses, ask about a sound other than the real one. For example, “What if May heard a bell instead?” Let Ada trace both paths.
 
 0:15–0:55  Show how to get there. Call 1, rewind with 0, call 2, rewind, call 3 and rewind. Let each witness deliver their clue.
 

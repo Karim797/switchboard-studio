@@ -22,6 +22,11 @@ with sync_playwright() as w:
   if os.getenv('CAPTURE_RC17'):p.locator('#ticket17').screenshot(path='Display-'+str(width)+'.png')
   p.click('#mask17')
   assert p.is_visible('#code') and p.inner_text('#code')==saved
+  for i in range(3):
+   p.locator('#sounds18 button').nth(i).click()
+   p.wait_for_function("i=>document.querySelectorAll('#sounds18 button')[i].getAttribute('aria-pressed')==='true'",arg=i)
+   assert saved==p.inner_text('#code')
+   if p.locator('#parallel18 div').count()==2 and os.getenv('CAPTURE_RC18'):p.locator('#atlas').screenshot(path='Flagship-'+str(width)+'.png')
   p.click('#pairs13 button:first-child')
   p.wait_for_function("document.querySelector('#dispatch13').textContent.includes('Blue passes')")
   assert saved==p.inner_text('#code') and p.locator('#atlas svg path').count()==3

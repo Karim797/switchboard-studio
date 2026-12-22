@@ -81,3 +81,20 @@ def compare_tracks(game,command):
     match=next((row['track'] for row in (a,b) if row['sound']==SOUNDS[game.target]),None)
     verdict=(match.title()+' matches.' if match else 'Neither matches. Check the third track.')
     return f"May heard a {SOUNDS[game.target]}. {trace(a)} {trace(b)} {verdict} No switch moved. Say a color to commit."
+
+def alternate_call(game, command):
+    """Change one premise while holding both other witnesses fixed."""
+    if not re.match(r'^(?:what if|suppose|imagine) (?:may|she|the sound|i heard)\b', command):
+        return None
+    if not route_board(game):
+        return 'We need the three statements and an open line first. No switch moved. '+game.guide()
+    m=re.fullmatch(r'(?:what if|suppose|imagine) (?:(?:may|she) (?:had )?heard|the sound (?:was|were)|i heard) (?:a |the )?(bell|drum|whistle)(?: instead)?',command)
+    if not m:
+        return 'Change one sound. Try, what if May heard a bell? No switch moved.'
+    def trace(sound):
+        stop=game.landmarks[SOUNDS.index(sound)]
+        return f"{sound} at the {stop}, {game.routes[PLACES.index(stop)]} track"
+    actual=SOUNDS[game.target]
+    if m[1]==actual:
+        return "Same night. May actually heard that. "+trace(actual).capitalize()+". No switch moved."
+    return f"Another night. A {trace(m[1])}. Tonight, a {trace(actual)}. No switch moved."

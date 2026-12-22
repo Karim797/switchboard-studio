@@ -1,6 +1,6 @@
 from knock import Knock,PATTERNS,offsets,tone
 from twin import Pair
-from dispatch import route_board, compare_tracks, rehearsed_route, daily, resume_text, nudge, theory
+from dispatch import alternate_call, route_board, compare_tracks, rehearsed_route, daily, resume_text, nudge, theory
 import wire
 import asyncio
 import hmac
@@ -177,7 +177,7 @@ async def handle(ws, phone, key=None, previous=None):
             elif command in ('repeat','say that again','finish that','seven'):
                 explanation='Still waiting for your decision.'
             elif game.phase=='route':
-                explanation=compare_tracks(game,command) or rehearsed_route(game,command)
+                explanation=alternate_call(game,command) or compare_tracks(game,command) or rehearsed_route(game,command)
                 if explanation:
                     explanation=explanation.partition('No switch moved.')[0].strip()
             if explanation:
@@ -249,7 +249,7 @@ async def handle(ws, phone, key=None, previous=None):
             if revised and revised[1]!=revised[2]:
                 pending_choice=revised[2]
                 return await deliver(f"Change {revised[1]} to {pending_choice}? Say why, confirm or cancel.")
-        comparison=compare_tracks(game,command)
+        comparison=alternate_call(game,command) or compare_tracks(game,command)
         if comparison:return await deliver(comparison)
         preview=rehearsed_route(game,command)
         if preview:return await deliver(preview)

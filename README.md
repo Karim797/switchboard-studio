@@ -1,6 +1,14 @@
 # The Last Switchboard · Twin Lines
 
-## RC17 · Record the practice session
+## RC18 · Another night
+
+After all three witnesses, ask Ada “What if May heard a bell instead?” She follows the alternative sound through the tower and the ledger, then repeats the real chain. The ticket stays intact.
+
+[Design, evidence and limits](Design.md)
+
+![Example](Flagship-360.png)
+
+## Record the practice session
 
 Select Hide codes for recording before capturing the browser window. It hides the return ticket, invite digits, transcript and sharing controls until you reveal them or reload. Keep audio, URLs, downloads and typed inputs out of the recording.
 
