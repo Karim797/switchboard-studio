@@ -1,6 +1,6 @@
 from knock import Knock,PATTERNS,offsets,tone
 from twin import Pair
-from dispatch import watch20, watch_words20, pin20, consistent19, deduction19, alternate_call, route_board, compare_tracks, rehearsed_route, daily, resume_text, nudge, theory
+from dispatch import question21, watch20, watch_words20, pin20, consistent19, deduction19, alternate_call, route_board, compare_tracks, rehearsed_route, daily, resume_text, nudge, theory
 import wire
 import asyncio
 import hmac
@@ -166,6 +166,11 @@ async def handle(ws, phone, key=None, previous=None):
         nonlocal digits, game, key, pending_choice, watched
         command = text.lower().strip(" .!?")
         if not keypad and digits is None and pair.room is None and pair.entry is None and knock.mode=='idle' and game.phase in ('listen','route') and game.signal is None:
+            interview=question21(game,watched,command)
+            if interview:
+                words,line=interview
+                if pending_choice:words+=f' Confirm {pending_choice} or cancel.'
+                return await deliver(words,line)
             proposal=pin20(command)
             if proposal is not None or command in ('check my prediction','my prediction','clear theory','unpin'):
                 suffix=f' Still waiting. Confirm {pending_choice} or cancel.' if pending_choice else ''

@@ -24,6 +24,35 @@ class Pin(unittest.TestCase):
    self.assertEqual(w['ticket'],first['ticket'])
    for who in ('May','Ellis','Iris'):
     say(who);final=say('rewind')
+   self.assertEqual(len(final['clues']),3)
    self.assertIn(final['watch']['state'],('Proven','Contradicted'))
    self.assertEqual(say('my prediction')['ticket'],final['ticket'])
    self.assertIsNone(say('clear theory')['watch'])
+ def test_interviews(self):
+  for facts,real in CASES19:
+   g=Story()
+   for i,name in enumerate(('may','ellis','iris')):
+    q='challenge '+name
+    g.clues={}
+    self.assertEqual(question21(g,real,q)[1],'')
+    g.clues={LINES[i]:facts[LINES[i]]}
+    for value in (SOUNDS,PLACES,COLORS)[i]:
+     guess=list(real);guess[i]=value
+     text,line=question21(g,guess,q)
+     self.assertEqual(line,LINES[i])
+     self.assertIn(real[i],text)
+     self.assertEqual('link holds' in text,real[i]==value)
+ def test_pending_interview(self):
+  from fastapi.testclient import TestClient
+  import app
+  with TestClient(app.app) as client,client.websocket_connect('/practice') as ws:
+   ws.receive_json()
+   def say(x):
+    ws.send_json(dict(type='prompt',voicePrompt=x,last=True));return ws.receive_json()
+   say('pin bell mill red')
+   for n in ('May','Ellis','Iris'):say(n);say('rewind')
+   before=say('red I mean blue')
+   after=say('challenge Ellis')
+   self.assertEqual(after['proposed'],'blue')
+   self.assertEqual(before['ticket'],after['ticket'])
+   self.assertEqual(after['speaker'],'Ellis')

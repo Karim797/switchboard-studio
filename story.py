@@ -92,6 +92,8 @@ async def interpret(text, scene, line=""):
         if intent in REPLIES and not sounds and not names:
             return "talk", REPLIES[intent][0]
         return "talk", "The lines are gone. I need the sound you heard."
+    if words in ("may","mae","ellis","iris"):
+        return parse(words), ""
     if not line and re.search(r"\b(remember me|remember my voice|remember our last call|called before)\b", words):
         return "talk", REPLIES["memory"][0]
     if line and re.search(r"\b(hear|heard|sound|landmark|track|route|key|clue|noise)\b", words) and questions:

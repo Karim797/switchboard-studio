@@ -176,3 +176,26 @@ def pin20(text):
     allowed=set(SOUNDS+PLACES+COLORS+'pin track remember my theory the a at on to is takes and'.split())
     if any(len(t)!=1 for t in terms) or set(words)-allowed:return ()
     return tuple(t[0] for t in terms)
+
+def question21(game,guess,words):
+    m=re.fullmatch(r'(?:please )?(?:challenge|question|cross[ -]?examine|ask) (may|ellis|iris)(?: about (?:my|the) (?:theory|prediction))?',words)
+    if not m:return
+    name=m[1]
+    i=['may','ellis','iris'].index(name)
+    line=LINES[i]
+    if not guess:return ('Pin a theory first. Say pin bell, mill, red.', '')
+    if line not in game.clues:return (name.title()+" hasn't testified yet. "+game.guide(),'')
+    # Isolate this one statement. No hidden truth or other witness can fill a gap.
+    rows=consistent19({line:game.clues[line]})
+    if i:rows=[r for r in rows if r[i-1]==guess[i-1]]
+    values={r[i] for r in rows}
+    if len(values)!=1:return ('That line is unclear. Please repeat the clue.', '')
+    actual=next(iter(values))
+    claim=guess[i]
+    if i==0:
+        speech=f"It's May. You said {claim}. I heard a {actual} through the glass."
+    elif i==1:
+        speech=f"Ellis here. For a {guess[0]}, you marked the {claim}. My tower log puts it at the {actual}."
+    else:
+        speech=f"Iris here. You gave the {guess[1]} the {claim} track. My ledger says {actual}."
+    return speech+(" That link holds." if actual==claim else " That link breaks.")+" Your prediction stays pinned.",line

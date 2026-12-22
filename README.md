@@ -1,5 +1,11 @@
 # The Last Switchboard · Twin Lines
 
+## Which witness breaks your theory?
+
+After hearing Ellis, say “Challenge Ellis” or choose **Ask Ellis**. He compares just your sound and place with his own testimony. May checks the sound and Iris checks the track for the proposed place. A witness you have yet to hear cannot supply a shortcut. Keep the prediction pinned until you decide what to change.
+
+![Which witness breaks your theory?](Edge-360.png)
+
 A midnight train is about to vanish. Give Ada your prediction before she hears the witnesses. Each statement changes what she can prove. The final switch is yours.
 
 ## Run locally

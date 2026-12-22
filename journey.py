@@ -25,6 +25,12 @@ with sync_playwright() as w:
    btn.click()
   p.wait_for_selector('#move16[data-move="compare"]')
   assert 'Waiting' not in p.inner_text('#board20')
+  held=p.inner_text('#code')
+  for name in ['May','Ellis','Iris']:
+   p.click('#board20 button:text("Ask '+name+'")')
+   p.wait_for_function("n=>document.querySelector('#board20 output')?.textContent.includes(n)",arg=name)
+   assert held==p.inner_text('#code')
+  if os.getenv('CAPTURE_RC21'):p.locator('#watch20').screenshot(path='Edge-'+str(width)+'.png')
   if os.getenv('CAPTURE_RC20'):p.locator('#watch20').screenshot(path='Demo20-'+str(width)+'.png')
   p.click('#clear20');p.wait_for_selector('#clear20',state='hidden')
   p.click('#move16[data-move="compare"]')
