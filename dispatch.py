@@ -98,3 +98,45 @@ def alternate_call(game, command):
     if m[1]==actual:
         return "Same night. May actually heard that. "+trace(actual).capitalize()+". No switch moved."
     return f"Another night. A {trace(m[1])}. Tonight, a {trace(actual)}. No switch moved."
+
+# Each candidate stores only public facts that could be revealed by a witness.
+# The filter never reads the hidden solution, seed or unvisited lines.
+def make_cases():
+    for t in range(3):
+        for places in permutations(PLACES):
+            for colors in permutations(COLORS):
+                world=Story(target=t,landmarks=list(places),routes=list(colors))
+                yield (world.evidence(),(SOUNDS[t],places[t],world.solution))
+CASES19=tuple(make_cases())
+
+def consistent19(clues):
+    return [facts for testimony,facts in CASES19 if all(testimony.get(k)==v for k,v in clues.items())]
+
+def deduction19(game,words):
+    words=' '.join(re.findall('[a-z]+',words.lower()))
+    if not re.match(r'^(?:could (?:it|that|the train|the route) be|is it possible|can we rule out|check the clues|what can we prove|what do we know for sure)\b',words):
+        return
+    if game.phase not in ('listen','route') or game.signal is not None:return game.guide()
+    live=consistent19(game.clues)
+    if not live:return 'The statements do not line up. Repeat the last clue.'
+    groups=[SOUNDS,PLACES,COLORS]
+    terms=words.split()
+    picks=[[t for t in group if t in terms] for group in groups]
+    if any(len(p)>1 for p in picks) or set(terms)&{'not','never','except','or','without'}:
+        return 'Try one positive claim at a time. No switch moved.'
+    claims=[(i,p[0]) for i,p in enumerate(picks) if p]
+    if not claims and not words.startswith(('check the clues','what can','what do')):
+        return 'Name a sound, landmark or color. No switch moved.'
+    missing=[name for k,name in zip(LINES,['May','Ellis','Iris']) if k not in game.clues]
+    next_line=(' Rewind first.' if game.plugged else '')+(' Ask '+missing[0]+' next.' if missing else ' No switch moved.')
+    if not claims:
+        fixed=[next(iter(values)) for values in (set(r[i] for r in live) for i in range(3)) if len(values)==1]
+        return ('Proven: '+', '.join(fixed)+'.' if fixed else 'No single route is proven yet.')+f' {len(live)} possible stories.'+next_line
+    remaining=live
+    for i,term in claims:
+        keep=[r for r in remaining if r[i]==term]
+        if not keep:
+            return 'Ruled out. '+term.capitalize()+' conflicts with the evidence. That link allows only '+ ' or '.join(sorted({r[i] for r in remaining}))+'.'+next_line
+        remaining=keep
+    status='Proven.' if len(remaining)==len(live) else 'Possible, not proven.'
+    return f'{status} {len(remaining)} of {len(live)} stories fit that claim.'+next_line

@@ -12,6 +12,12 @@ with sync_playwright() as w:
   for i,k in enumerate('102030'):
    btn=p.locator('#move16[data-move="'+k+'"]')
    btn.wait_for()
+   if i==1:
+    p.click('#world19')
+    p.click('#try19 button:first-child')
+    p.wait_for_function("document.querySelector('#verdict19').textContent.includes('12 of 36')")
+    if os.getenv('CAPTURE_RC19'):p.locator('#proof19').screenshot(path='Intelligence-'+str(width)+'.png')
+    p.click('#world19')
    if i==1 and os.getenv('CAPTURE_RC16'):p.locator('#console').screenshot(path='Spotlight-'+str(width)+'.png')
    btn.click()
   p.click('#move16[data-move="compare"]')

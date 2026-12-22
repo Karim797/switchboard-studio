@@ -1,6 +1,6 @@
 from knock import Knock,PATTERNS,offsets,tone
 from twin import Pair
-from dispatch import alternate_call, route_board, compare_tracks, rehearsed_route, daily, resume_text, nudge, theory
+from dispatch import consistent19, deduction19, alternate_call, route_board, compare_tracks, rehearsed_route, daily, resume_text, nudge, theory
 import wire
 import asyncio
 import hmac
@@ -114,7 +114,7 @@ async def handle(ws, phone, key=None, previous=None):
         if phone:
             await ws.send_json({"type":"text", "token":reply, "lang":language, "last":True})
         else:
-            await ws.send_json(dict(routes=route_board(game),wire=wire.view(game), reply=reply, loop=game.loop, clues=game.clues, won=game.won,
+            await ws.send_json(dict(worlds=len(consistent19(game.clues)) if game.phase in ('listen','route') and game.signal is None else None,routes=route_board(game),wire=wire.view(game), reply=reply, loop=game.loop, clues=game.clues, won=game.won,
                                     plugged=game.plugged, phase=game.phase, speaker=name, role=role,
                                     language=language, ticket=encode(game), proposed=pending_choice,
                                     ending=game.ending, mistakes=game.mistakes))
@@ -177,7 +177,7 @@ async def handle(ws, phone, key=None, previous=None):
             elif command in ('repeat','say that again','finish that','seven'):
                 explanation='Still waiting for your decision.'
             elif game.phase=='route':
-                explanation=alternate_call(game,command) or compare_tracks(game,command) or rehearsed_route(game,command)
+                explanation=deduction19(game,command) or alternate_call(game,command) or compare_tracks(game,command) or rehearsed_route(game,command)
                 if explanation:
                     explanation=explanation.partition('No switch moved.')[0].strip()
             if explanation:
@@ -249,7 +249,7 @@ async def handle(ws, phone, key=None, previous=None):
             if revised and revised[1]!=revised[2]:
                 pending_choice=revised[2]
                 return await deliver(f"Change {revised[1]} to {pending_choice}? Say why, confirm or cancel.")
-        comparison=alternate_call(game,command) or compare_tracks(game,command)
+        comparison=deduction19(game,command) or alternate_call(game,command) or compare_tracks(game,command)
         if comparison:return await deliver(comparison)
         preview=rehearsed_route(game,command)
         if preview:return await deliver(preview)

@@ -2,6 +2,11 @@
 
 Can you save a train using only a phone call? Ask Ada to trace a track, hear which witness contradicts it and decide whether to pull the switch.
 
+## Could it be red?
+
+Ask Ada “Could it be red?” after talking to May. Twelve of the 36 remaining stories still fit. Ask again after hearing Ellis and Iris. Ada can now prove or rule out the claim, without moving the switch.
+
+
 ## Another night
 
 After all three witnesses, ask Ada “What if May heard a bell instead?” She follows the alternative sound through the tower and the ledger, then repeats the real chain. The ticket stays intact.

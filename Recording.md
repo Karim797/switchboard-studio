@@ -2,7 +2,7 @@
 
 0:00–0:15  On a live call after the three witnesses, ask about a sound other than the real one. For example, “What if May heard a bell instead?” Let Ada trace both paths.
 
-0:15–0:55  Show how to get there. Call 1, rewind with 0, call 2, rewind, call 3 and rewind. Let each witness deliver their clue.
+0:15–0:55  Call May and ask “Could it be red?” Rewind, call Ellis and Iris with a rewind after each. Ask the same question again. Show the change from possible to proven or ruled out.
 
 0:55–1:30  Ask “Compare red and blue.” Let Ada explain both tracks. If neither matches, test green. Show the highlighted map separately in browser practice.
 

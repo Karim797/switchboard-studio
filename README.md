@@ -1,6 +1,14 @@
 # The Last Switchboard · Twin Lines
 
-## RC18 · Another night
+## RC19 · Could it be red?
+
+Ask Ada “Could it be red?” after talking to May. Twelve of the 36 remaining stories still fit. Ask again after hearing Ellis and Iris. Ada can now prove or rule out the claim, without moving the switch.
+
+The engine enumerates 108 possible stories and filters on testimony already heard. It checks joint sound, location and track claims. Counts describe consistency, not odds. Use simple English questions with one positive claim, such as “Could it be a bell at the mill?” or “What can we prove?” The parser supports a limited vocabulary. Local tests cover all 108 stories and eight subsets of evidence.
+
+![Decision example](Intelligence-360.png)
+
+## Another night
 
 After all three witnesses, ask Ada “What if May heard a bell instead?” She follows the alternative sound through the tower and the ledger, then repeats the real chain. The ticket stays intact.
 
