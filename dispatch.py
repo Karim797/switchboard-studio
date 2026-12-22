@@ -229,3 +229,15 @@ def open_case(name):
     n=FIRST23.index(a)*9+LAST23.index(b)
     return Story(routes=list(list(permutations(COLORS))[n//18]),
                  landmarks=list(list(permutations(PLACES))[n//3%6]),target=n%3)
+
+def false_signal(clues):
+    """Build the challenge from testimony, never from a hidden ticket."""
+    if set(clues)!=set(LINES):return
+    rows=consistent19(clues)
+    if len(rows)!=1:return
+    truth=rows[0]
+    groups=[SOUNDS,PLACES,COLORS]
+    i=sum(g.index(x) for g,x in zip(groups,truth))%3
+    fake=list(truth)
+    fake[i]=groups[i][(groups[i].index(truth[i])+1)%3]
+    return dict(field=('sound','place','track')[i],real=truth[i],claim=', '.join(fake),witness=('May','Ellis','Iris')[i])

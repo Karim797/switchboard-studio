@@ -2,13 +2,13 @@
 
 Aim for 2 minutes 20 seconds. Record real phone audio. Hide caller IDs, credentials, return tickets and dashboard details. If you show a practice screen, label it separately. Use a fresh call and test the microphone first.
 
-0:00–0:09  Open on the actual exchange “Challenge Ellis.” Let him contradict the location. Cut to the title and one question. “Can you save a train by changing one word?”
+0:00–0:09  Open with Ada saying “One word is false. Drum, pier, green.” Cut to May saying “I hear a bell.” Ask “Would you trust the operator?”
 
 0:09–0:30  Replay the start. Say “Play case Scarlet Garden”, then “Pin bell, mill, green.” If resuming an existing call, save your progress before explicitly replacing it with “Start case Scarlet Garden”.
 
 0:30–1:05  Say “May”, “Rewind”, “Ellis”, “Challenge Ellis”. Let the bell and pier clue land. Say “Change place to pier.” The switch is still untouched.
 
-1:05–1:35  Say “Rewind”, “Iris”, “Rewind”, “My prediction”. Show that the third statement confirms the revised chain. Optional separate take for an interruption and “Finish that”.
+1:05–1:35  Say “Rewind”, “Iris”, “Rewind”, “My prediction”. Show that the third statement confirms the revised chain. Say “Spot the lie”. Let Ada finish. Say “Sound”. Let her acknowledge May before you choose green.
 
 1:35–1:55  Say “Green”. Wait for the second ticket. Say “Bell”. Leave a short pause for Ada’s ending.
 

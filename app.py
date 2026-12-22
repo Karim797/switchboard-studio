@@ -1,6 +1,6 @@
 from knock import Knock,PATTERNS,offsets,tone
 from twin import Pair
-from dispatch import case_name,open_case,revision22, question21, watch20, watch_words20, pin20, consistent19, deduction19, alternate_call, route_board, compare_tracks, rehearsed_route, daily, resume_text, nudge, theory
+from dispatch import false_signal,case_name,open_case,revision22, question21, watch20, watch_words20, pin20, consistent19, deduction19, alternate_call, route_board, compare_tracks, rehearsed_route, daily, resume_text, nudge, theory
 import wire
 import asyncio
 import hmac
@@ -93,7 +93,9 @@ async def voice(request: Request):
     root = ET.Element("Response")
     relay = ET.SubElement(ET.SubElement(root, "Connect"), "ConversationRelay",
                           url="wss://" + base[8:] + "/relay/" + token, dtmfDetection="true",
-                          interruptible="any", language="en-US", ttsProvider="Google",
+                          interruptible="any", reportInputDuringAgentSpeech="any", welcomeGreetingInterruptible="any",
+                          hints="May, Ellis, Iris, Scarlet Garden, pier, mill, orchard, rewind, spot the lie, challenge Ellis",
+                          language="en-US", ttsProvider="Google",
                           voice=CAST[""][3], welcomeGreeting=recap(previous) if previous else OPENING)
     for name, role, language, voice_name, _, _ in CAST.values():
         if language != "en-US":
@@ -108,6 +110,7 @@ async def handle(ws, phone, key=None, previous=None):
     digits = None
     history = dict(last=(recap(game) if previous else OPENING, ""), cut=None, level=0, stage=None)
 
+    quiz=None
     previous22=None
     watched=None
     async def deliver(reply, line=""):
@@ -116,7 +119,7 @@ async def handle(ws, phone, key=None, previous=None):
         if phone:
             await ws.send_json({"type":"text", "token":reply, "lang":language, "last":True})
         else:
-            await ws.send_json(dict(challenge=case_name(game) if game.signal is None and (game.clues or game.won) else None,watch=watch20(game.clues,watched) if game.phase in ('listen','route') and game.signal is None else None,worlds=len(consistent19(game.clues)) if game.phase in ('listen','route') and game.signal is None else None,routes=route_board(game),wire=wire.view(game), reply=reply, loop=game.loop, clues=game.clues, won=game.won,
+            await ws.send_json(dict(quiz=quiz["claim"] if quiz else None,challenge=case_name(game) if game.signal is None and (game.clues or game.won) else None,watch=watch20(game.clues,watched) if game.phase in ('listen','route') and game.signal is None else None,worlds=len(consistent19(game.clues)) if game.phase in ('listen','route') and game.signal is None else None,routes=route_board(game),wire=wire.view(game), reply=reply, loop=game.loop, clues=game.clues, won=game.won,
                                     plugged=game.plugged, phase=game.phase, speaker=name, role=role,
                                     language=language, ticket=encode(game), proposed=pending_choice,
                                     ending=game.ending, mistakes=game.mistakes))
@@ -164,9 +167,30 @@ async def handle(ws, phone, key=None, previous=None):
     watcher=asyncio.create_task(updates())
     pending_choice=None
     async def respond(text, keypad,tap_at=None):
-        nonlocal digits, game, key, pending_choice, watched, previous22
+        nonlocal digits, game, key, pending_choice, watched, previous22, quiz
         command = text.lower().strip(" .!?")
+        if quiz:
+            pick={'1':'sound','2':'place','3':'track','0':'cancel'}.get(command,command)
+            pick=re.sub(r"^(?:it is |it's |the )","",pick).removeprefix('the ')
+            if pick in ('cancel','stop','exit','leave','skip','zero'):
+                quiz=None
+                history['cut']=None
+                return await deliver('Test cancelled. No switch moved. Choose a track.')
+            pick={'one':'sound','two':'place','three':'track'}.get(pick,pick)
+            if pick==quiz['field']:
+                message=f"You caught it. {quiz['witness']} gives us {quiz['real']}. No switch moved. Choose a track."
+                quiz=None
+                history['cut']=None
+                return await deliver(message)
+            intro='That part matches. ' if pick in ('sound','place','track') else ''
+            return await deliver(intro+'One word is false. '+quiz['claim']+'. Say sound, place or track. Zero cancels.')
         if not keypad and digits is None and pair.room is None and pair.entry is None and knock.mode=='idle' and game.phase in ('listen','route') and game.signal is None:
+            if command in ('spot the lie','test me','catch the lie'):
+                if pending_choice:return await deliver('Confirm '+pending_choice+' or cancel before the test.')
+                quiz=false_signal(game.clues) if game.phase=='route' else None
+                if not quiz:return await deliver('Hear all three witnesses and rewind first. Then say spot the lie.')
+                history['cut']=None
+                return await deliver('One word is false. '+quiz['claim']+'. Sound, one. Place, two. Track, three. Zero cancels.')
             revision=revision22(watched,command)
             if revision is not None or command in ('undo edit','undo correction'):
                 reminder=f' Confirm {pending_choice} or cancel.' if pending_choice else ''
@@ -340,6 +364,8 @@ async def handle(ws, phone, key=None, previous=None):
             remember(key, game)
         if phone and game.won and game.signal is None and action not in ('repeat','talk'):
             reply+=' Challenge a friend. Tell them to say, play case '+case_name(game)+'.'
+        if phone and game.phase=='route' and action=='rewind':
+            reply+=' Or say spot the lie.'
         await deliver(reply, game.narrator or game.plugged)
 
     try:

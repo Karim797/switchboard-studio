@@ -26,3 +26,13 @@ class CaseTests(unittest.TestCase):
     self.assertEqual(say(cmd)['ticket'],heard['ticket'])
    self.assertFalse(say('start case silver moon')['clues'])
    self.assertEqual(say('May')['clues'],heard['clues'])
+
+class LieTests(unittest.TestCase):
+ def test_all(self):
+  from dispatch import CASES19,false_signal,LINES
+  for evidence,truth in CASES19:
+   q=false_signal(evidence)
+   self.assertEqual(sum(a!=b for a,b in zip(q['claim'].split(', '),truth)),1)
+   self.assertEqual(q['real'],truth[['sound','place','track'].index(q['field'])])
+   for missing in LINES:
+    self.assertIsNone(false_signal({k:v for k,v in evidence.items() if k!=missing}))

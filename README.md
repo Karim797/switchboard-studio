@@ -1,5 +1,9 @@
 # The Last Switchboard · Twin Lines
 
+## Can you catch the operator lying?
+
+Listen to all three witnesses and rewind. Say “Spot the lie”. Ada changes one word in her summary. Say **sound**, **place** or **track**, or press 1, 2 or 3. Zero cancels. You can challenge her without risking the switch. The call keeps your pinned theory. The optional quiz ends on cancellation, success or disconnect.
+
 ## One mystery, two words
 
 Say “Play case Scarlet Garden” to start a fresh puzzle. Ask “Share case” for a two-word invitation. A friend can call and solve the same mystery with no inherited clues. Practice also offers a fresh puzzle link after the first witness. The 108 public names identify layouts only. They are not private save codes. Use “Start case Scarlet Garden” to explicitly replace progress. Run python rehearsal.py to check the recording sequence and python case_benchmark.py for a local lookup comparison.

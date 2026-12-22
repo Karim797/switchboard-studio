@@ -60,8 +60,31 @@ class PhoneTests(unittest.TestCase):
         res = self.client.post("/voice", data=form, headers={"X-Twilio-Signature":signature})
         relay = ET.fromstring(res.content).find("Connect/ConversationRelay")
         self.assertEqual(len(relay.findall("Language")), 3)
+        self.assertEqual(relay.get("reportInputDuringAgentSpeech"),"any")
+        self.assertIn("Scarlet Garden",relay.get("hints"))
         path = relay.get("url").removeprefix("wss://example.test")
         return relay.get("welcomeGreeting"), self.client.websocket_connect(path)
+
+    def test_interruption_and_quiz(self):
+        _,session=self.dial("+12025550116")
+        with session as ws:
+            def say(text):
+                ws.send_json(dict(type="prompt",voicePrompt=text,last=True))
+                return ws.receive_json()["token"]
+            say("play case scarlet garden")
+            self.assertIn("three witnesses",say("spot the lie"))
+            for digit in "102030":
+                ws.send_json(dict(type="dtmf",digit=digit))
+                ws.receive_json()
+            ws.send_json(dict(type="prompt",voicePrompt="blue",last=False))
+            ws.send_json(dict(type="interrupt",utteranceUntilInterrupt="Your handwriting"))
+            self.assertIn("drum, pier, green",say("spot the lie"))
+            self.assertIn("One word is false",say("green"))
+            self.assertIn("matches",say("place"))
+            ws.send_json(dict(type="dtmf",digit="1"))
+            self.assertIn("May gives us bell",ws.receive_json()["token"])
+            self.assertIn("second ticket",say("green"))
+            self.assertIn("bell",say("bell").lower())
 
     def test_compare_by_phone(self):
         _, session = self.dial("+12025550118")

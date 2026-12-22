@@ -34,6 +34,12 @@ with sync_playwright() as w:
   p.wait_for_selector('#move16[data-move="compare"]')
   assert 'Waiting' not in p.inner_text('#board20')
   held=p.inner_text('#code')
+  p.click('#begin24')
+  p.wait_for_selector('#claim24[open]')
+  assert p.locator('#claim24').evaluate('e=>e.scrollWidth<=e.clientWidth')
+  p.click('[data-quiz="0"]')
+  p.wait_for_selector('#claim24',state='hidden')
+  assert held==p.inner_text('#code')
   for name in ['May','Ellis','Iris']:
    p.click('#board20 button:text("Ask '+name+'")')
    p.wait_for_function("n=>document.querySelector('#board20 output')?.textContent.includes(n)",arg=name)
