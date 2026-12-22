@@ -1,6 +1,6 @@
 from knock import Knock,PATTERNS,offsets,tone
 from twin import Pair
-from dispatch import daily, resume_text, nudge, theory
+from dispatch import route_board, compare_tracks, rehearsed_route, daily, resume_text, nudge, theory
 import wire
 import asyncio
 import hmac
@@ -114,7 +114,7 @@ async def handle(ws, phone, key=None, previous=None):
         if phone:
             await ws.send_json({"type":"text", "token":reply, "lang":language, "last":True})
         else:
-            await ws.send_json(dict(wire=wire.view(game), reply=reply, loop=game.loop, clues=game.clues, won=game.won,
+            await ws.send_json(dict(routes=route_board(game),wire=wire.view(game), reply=reply, loop=game.loop, clues=game.clues, won=game.won,
                                     plugged=game.plugged, phase=game.phase, speaker=name, role=role,
                                     language=language, ticket=encode(game), proposed=pending_choice,
                                     ending=game.ending, mistakes=game.mistakes))
@@ -230,7 +230,8 @@ async def handle(ws, phone, key=None, previous=None):
             if revised and revised[1]!=revised[2]:
                 pending_choice=revised[2]
                 return await deliver(f"Change {revised[1]} to {pending_choice}? Say confirm or cancel.")
-        from dispatch import rehearsed_route
+        comparison=compare_tracks(game,command)
+        if comparison:return await deliver(comparison)
         preview=rehearsed_route(game,command)
         if preview:return await deliver(preview)
         check=theory(game,command)

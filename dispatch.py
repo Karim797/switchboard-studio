@@ -57,3 +57,27 @@ def rehearsed_route(game, command):
     result=("That matches May's call." if sound==SOUNDS[game.target]
             else f"But May heard a {SOUNDS[game.target]}.")
     return f"The {track} track passes the {stop}. Ellis heard a {sound} there. {result} No switch moved. Say a color to commit."
+
+def route_board(game):
+    """Only draw connections after the three sources have been heard."""
+    if game.phase!='route' or game.signal is not None:
+        return []
+    return [dict(track=color,place=place,sound=SOUNDS[game.landmarks.index(place)])
+            for color,place in zip(game.routes,PLACES)]
+
+def compare_tracks(game,command):
+    words=' '.join(command.lower().strip(' .!?').split())
+    if not re.match(r'^(?:please )?(?:compare|contrast|which (?:track|route) is better)\b',words):
+        return None
+    board=route_board(game)
+    if not board:
+        return 'No switch moved. '+game.guide()
+    pair=re.fullmatch(r'(?:please )?(?:compare|contrast|which (?:track|route) is better) (?:the )?(red|blue|green)(?: track)? (?:and|with|versus|vs|or) (?:the )?(red|blue|green)(?: track)?',words)
+    if not pair or pair[1]==pair[2]:
+        return 'Name two different tracks. Try compare red and blue. No switch moved.'
+    a,b=[next(row for row in board if row['track']==c) for c in pair.groups()]
+    def trace(row):
+        return f"{row['track'].title()} passes the {row['place']}, where Ellis heard a {row['sound']}."
+    match=next((row['track'] for row in (a,b) if row['sound']==SOUNDS[game.target]),None)
+    verdict=(match.title()+' matches.' if match else 'Neither matches. Check the third track.')
+    return f"May heard a {SOUNDS[game.target]}. {trace(a)} {trace(b)} {verdict} No switch moved. Say a color to commit."

@@ -97,7 +97,20 @@ body[data-wire=dawn]{background:radial-gradient(ellipse at 75% 0,#975330,#293c47
 body[data-wire=dawn] .hero svg{filter:sepia(.5) brightness(1.27)}
 @media(max-width:450px){#stave{font-size:10px}}
 #partners[hidden],#restore[hidden],#recap[hidden],#daily[hidden],#nudge[hidden],#resume[hidden]{display:none!important}#duet{background:#f6e9ca;color:#243136;padding:24px;border-radius:12px;border-top:5px solid #d89947}#duet h2{font:32px Georgia;margin:.55em 0}#duet small{color:#655341}#duet p{color:#2e3c37;line-height:1.55}#duet #pairTime{color:#13554e}#pairNumber{letter-spacing:.16em;font:700 26px monospace}#duet button{background:#19343a;color:white;padding:12px;border-radius:8px}#partners{display:flex;gap:8px;padding:6px 0}#partners button{flex:1;border:1px solid #69908d;padding:11px;color:#c2f3ea}body.paired #save, body.paired #book,body.paired #notes,body.paired #result,body.paired #console footer{display:none!important}body.paired #pad button{display:flex;align-items:center;justify-content:center;gap:7px}#pad button:focus-visible,button:focus-visible{outline:3px solid #eead4d}#pairTime{font:700 14px monospace}body.paired #cue{white-space:normal}#duet[hidden],#copyCode[hidden]{display:none!important}</style>
-<style>body{background:radial-gradient(ellipse at top,#243a50,transparent 65%),#080f1b}main{padding-top:12px}.hero{background:linear-gradient(110deg,#131d2c,#223b4c 60%,#87624c);padding:23px 20px;border-radius:14px;margin:12px 0;border:1px solid #9d8052}.hero h1{font-size:clamp(36px,4.5vw,56px);margin:0 0 6px}.hero svg{height:auto;width:53%}.hero p{max-width:53%}#guide{background:none;border:none;color:#ffda9c;text-decoration:underline;text-underline-offset:4px;margin-top:10px;padding:4px 0;font-size:14px}#manual{background:#faf0d7;color:#2e2219;width:min(410px,90vw);padding:24px;border-radius:12px;border:2px solid #ba935b;font:18px/1.45 Georgia}#manual::backdrop{background:#040c18cc}#manual button{width:100%}#console{background:#101f2e;border:1px solid #466074;border-radius:14px}#pad button{background:linear-gradient(#293f53,#192c3e);box-shadow:0 3px #070f18;border-radius:9px}#pad button:hover{border-color:#ffc577}#pad button em{background:#ffdb99;color:#182435}#book{border-radius:12px} @media(max-width:800px){.hero{padding:15px}.hero svg{opacity:.62;right:0}.hero p{max-width:65%}}@media(max-width:560px){.hero svg{display:block;width:56%;opacity:.9}.hero h1{font-size:8vw}.hero p{font-size:14px;max-width:70%}}</style><style>#book #junction{display:block;background:#172935;color:#fff0ce;border-radius:10px;margin:16px 0 0;padding:15px;box-shadow:inset 0 0 0 2px #af925c}#junction #signals{display:flex;gap:6px;padding:0;border:0}#junction b{color:#ffd68c;font:700 12px monospace;letter-spacing:1.3px}#junction p{font:15px/1.35 Georgia;margin:9px 0;color:#fff3d9}#junction button{flex:1;font-size:14px;border-top:3px solid #fa927b;padding:9px 3px;color:white}#junction button:nth-child(2){border-color:#68cbff}#junction button:last-child{border-color:#89eab6}#junction button:disabled{opacity:.6}#prediction:empty{display:none}</style><main>
+<style>body{background:radial-gradient(ellipse at top,#243a50,transparent 65%),#080f1b}main{padding-top:12px}.hero{background:linear-gradient(110deg,#131d2c,#223b4c 60%,#87624c);padding:23px 20px;border-radius:14px;margin:12px 0;border:1px solid #9d8052}.hero h1{font-size:clamp(36px,4.5vw,56px);margin:0 0 6px}.hero svg{height:auto;width:53%}.hero p{max-width:53%}#guide{background:none;border:none;color:#ffda9c;text-decoration:underline;text-underline-offset:4px;margin-top:10px;padding:4px 0;font-size:14px}#manual{background:#faf0d7;color:#2e2219;width:min(410px,90vw);padding:24px;border-radius:12px;border:2px solid #ba935b;font:18px/1.45 Georgia}#manual::backdrop{background:#040c18cc}#manual button{width:100%}#console{background:#101f2e;border:1px solid #466074;border-radius:14px}#pad button{background:linear-gradient(#293f53,#192c3e);box-shadow:0 3px #070f18;border-radius:9px}#pad button:hover{border-color:#ffc577}#pad button em{background:#ffdb99;color:#182435}#book{border-radius:12px} @media(max-width:800px){.hero{padding:15px}.hero svg{opacity:.62;right:0}.hero p{max-width:65%}}@media(max-width:560px){.hero svg{display:block;width:56%;opacity:.9}.hero h1{font-size:8vw}.hero p{font-size:14px;max-width:70%}}</style><style>#book #junction{display:block;background:#172935;color:#fff0ce;border-radius:10px;margin:16px 0 0;padding:15px;box-shadow:inset 0 0 0 2px #af925c}#junction #signals{display:flex;gap:6px;padding:0;border:0}#junction b{color:#ffd68c;font:700 12px monospace;letter-spacing:1.3px}#junction p{font:15px/1.35 Georgia;margin:9px 0;color:#fff3d9}#junction button{flex:1;font-size:14px;border-top:3px solid #fa927b;padding:9px 3px;color:white}#junction button:nth-child(2){border-color:#68cbff}#junction button:last-child{border-color:#89eab6}#junction button:disabled{opacity:.6}#prediction:empty{display:none}</style><style>
+#book #atlas[hidden]{display:none!important}#book #atlas:not([hidden]){display:block;background:#102534;color:#ffefca;border:1px solid #a48959;border-radius:12px;padding:15px;margin:14px 0}
+#book #atlas small{display:block;float:none;position:static;transform:none;border:0;padding:0;color:#ffd391;letter-spacing:1px;font:11px monospace}
+#atlas h3{margin:7px 0 0;font:italic 24px Georgia;color:#fff2cc}
+#atlas svg{width:100%;display:block;margin:4px auto}
+#atlas p,#atlas output{color:#f1e5d2;font:15px/1.4 Georgia;margin:5px 0}
+#atlas output:not(:empty){display:block;padding-top:7px}
+#atlas #pairs13{display:flex;gap:5px;flex-wrap:wrap;padding:4px 0;border:0}
+#atlas button{width:auto;flex:auto;font:600 12px system-ui;padding:10px 5px}
+#atlas button[aria-pressed=true]{background:#ffd490;color:#0c1d28}
+#book:has(#atlas:not([hidden])){display:flex;flex-direction:column}
+#book #atlas{order:-1}
+#book:has(#atlas:not([hidden])) #loop{display:none}
+</style><main>
 <header><small>BLACKWATER • 1936 / PRACTICE</small><span id="status">Connecting…</span></header>
 <div class="hero"><h1>The Last <i>Switchboard</i></h1>
 <p>One minute. Three lines. Bring May’s train home before midnight.</p><button id="guide">How to play ↗</button>
@@ -132,6 +145,13 @@ body[data-wire=dawn] .hero svg{filter:sepia(.5) brightness(1.27)}
 <div><b>01 / CARRIAGE · SOUND</b><span>Waiting for May…</span></div>
 <div><b>02 / TOWER · LANDMARK</b><span>Signal key missing</span></div>
 <div><b>03 / LEDGER · TRACK</b><span>Route book closed</span></div>
+<section id="atlas" hidden>
+<small>NIGHT SERVICE &nbsp; / &nbsp; LINE MAP</small>
+<h3>Trace the evidence</h3>
+<svg viewBox="0 0 320 162" role="img" aria-label="Route connections from sound to landmark and track"></svg>
+<p>Compare two lines without committing.</p>
+<div id="pairs13"><button>Red + Blue</button><button>Blue + Green</button><button>Green + Red</button></div>
+<output id="dispatch13" aria-live="polite"></output></section>
 <section id="junction" aria-label="Route rehearsal"><b>ROUTE REHEARSAL</b><p id="routeTip"></p><div id="signals"><button>Red</button><button>Blue</button><button>Green</button></div><p id="prediction" role="status"></p></section><a id="back" href="#console">Back to the phone ↑</a></aside><footer><details><summary>Call transcript</summary><div id="history"></div></details></footer></div></section>
 <footer>Practice line • Browser speech recognition may send audio to your browser provider • The clock advances on rewind. Press 9 for a fresh mystery.</footer>
 </main>
@@ -470,6 +490,25 @@ el('knockBox').onkeydown=e=>{e.stopPropagation();if(!e.repeat&&/^[012379]$/.test
 
 const lamps=[...document.querySelectorAll('#signals button')];
 lamps.forEach(b=>b.onclick=()=>send('what if '+b.textContent.toLowerCase()));
+const compareKeys=[...document.querySelectorAll('#pairs13 button')];
+compareKeys.forEach(btn=>btn.onclick=()=>send('compare '+btn.textContent.toLowerCase().replace(' + ',' and ')));
+function drawLines(data){
+ const rows=data.routes||[],active=rows.length===3&&!data.pair&&!data.beat;
+ el('atlas').hidden=!active;
+ if(!active)return;
+ const reply=data.reply||'',tested=rows.filter(r=>reply.includes(r.track[0].toUpperCase()+r.track.slice(1)+' passes the '));
+ const selected=tested.map(r=>r.track);
+ compareKeys.forEach(b=>b.setAttribute('aria-pressed',String(selected.length===2&&selected.every(c=>b.textContent.toLowerCase().includes(c)))));
+ el('dispatch13').textContent=selected.length===2?reply:'';
+ const colors={red:'#ff9983',blue:'#87d6ff',green:'#91ecba'};
+ const chart=el('atlas').querySelector('svg');
+ let svg='<g font-family="system-ui" fill="#abbdc5" font-size="10" letter-spacing="1"><text x="3" y="16">SOUND</text><text x="126" y="16">PLACE</text><text x="259" y="16">TRACK</text></g>';
+ for(const [i,r] of [...rows].sort((a,b)=>a.sound.localeCompare(b.sound)).entries()){
+  const y=44+i*49,z=44+rows.indexOf(r)*49,c=colors[r.track];
+  svg+='<g opacity="'+(!selected.length||selected.includes(r.track)?1:.7)+'" stroke="'+c+'"><path d="M62 '+y+' C101 '+y+' 81 '+z+' 119 '+z+' H250" stroke-width="3" fill="none"/><circle cx="62" cy="'+y+'" r="4" fill="#122837"/><rect x="117" y="'+(z-14)+'" width="83" height="28" rx="14" fill="#102534"/><circle cx="250" cy="'+z+'" r="5" fill="'+c+'"/><g stroke="none" fill="'+c+'" font-family="system-ui" font-size="13" font-weight="600"><text x="2" y="'+(y+4)+'">'+r.sound+'</text><text x="158" text-anchor="middle" y="'+(z+4)+'">'+r.place+'</text><text x="262" y="'+(z+4)+'">'+r.track+'</text></g></g>'
+ }
+ chart.innerHTML=svg
+}
 function receive(e){
  if(e.target!==ws)return;
  const data=JSON.parse(e.data);
@@ -491,6 +530,7 @@ function receive(e){
  if(lost.open)lost.close();
  el('readback').hidden=!data.proposed;
  if(data.proposed)el('acceptChange').textContent='Confirm '+data.proposed;
+ drawLines(data);
  if(data.beat){paintKnock(data);return}
  if(el('knockBox').open){silenceKnock();el('knockBox').close()}
  el('openKnock').hidden=!!data.pair;
@@ -542,7 +582,7 @@ function receive(e){
  const canCheck=data.phase==='route';
  lamps.forEach(b=>b.disabled=!canCheck);
  el('routeTip').textContent=canCheck?'Trace a track without moving the switch.':data.phase==='listen'?Object.keys(data.clues).length+' / 3 witnesses · Collect all clues and rewind to test a route.':'Track locked · Follow Ada’s next cue.';
- el('prediction').textContent=canCheck&&data.reply.includes('No switch moved')?data.reply:'';
+ el('prediction').textContent=canCheck&&!el('dispatch13').textContent&&data.reply.includes('No switch moved')?data.reply:'';
  layout(data.phase,data.clues,data.plugged);
  el('result').textContent=data.ending?data.ending+' · '+data.loop+' loops · '+data.mistakes+' misses':'';
  el('clock').textContent=data.ending==='The thirteenth chime'?'12:01 AM':'11:59 PM';

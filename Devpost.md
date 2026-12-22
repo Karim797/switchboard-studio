@@ -2,6 +2,10 @@
 
 Can you save a train using only a phone call? Ask Ada to trace a track, hear which witness contradicts it and decide whether to pull the switch.
 
+## Two routes, one question
+
+Ask “Compare red and blue” once all three witnesses have spoken and you have rewound. Ada traces both tracks and can reject both. In browser practice the evidence map highlights those two paths. Only a separate choice moves the switch.
+
 ## Why a phone
 
 On a noisy line, a question can sound dangerously close to an instruction. In this railway mystery the caller needs to think aloud. Three witnesses each hold part of a route. A sound identifies a landmark and a ledger connects that landmark to a track.

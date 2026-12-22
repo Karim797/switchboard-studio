@@ -179,7 +179,7 @@ class Story:
         missing = [f"{name}, {i}" for i, name in enumerate(LINES, 1) if name not in self.clues]
         if missing:
             return "Try " + " or ".join(missing) + "."
-        return "Match the sound to the route. Red is four, blue five, green six. To test a track first, ask what if red?"
+        return "Match the sound to the route. Red is four, blue five, green six. Before switching, try saying compare red and blue."
 
     def evidence(self):
         sound = ["a " + name for name in SOUNDS]

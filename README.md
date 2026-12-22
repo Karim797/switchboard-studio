@@ -1,6 +1,12 @@
 # The Last Switchboard · Twin Lines
 
-## RC12 · Quick start
+## RC13 · Two routes, one question
+
+Ask “Compare red and blue” once all three witnesses have spoken and you have rewound. Ada traces both tracks and can reject both. In browser practice the evidence map highlights those two paths. Only a separate choice moves the switch.
+
+![RC13 feature](Feature-1366.png)
+
+## Quick start
 
 Can you save a train using only a phone call? Ask Ada to trace a track, hear which witness contradicts it and decide whether to pull the switch.
 

@@ -4,7 +4,7 @@
 
 0:15–0:55  Show how to get there. Call 1, rewind with 0, call 2, rewind, call 3 and rewind. Let each witness deliver their clue.
 
-0:55–1:30  Compare a second track. Explain why the call is still waiting for a decision. Use the actual clues from this call.
+0:55–1:30  Ask “Compare red and blue.” Let Ada explain both tracks. If neither matches, test green. Show the highlighted map separately in browser practice.
 
 1:30–2:02  Correct a choice, confirm the matching color, then answer the final sound question.
 

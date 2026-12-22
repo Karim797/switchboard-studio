@@ -63,6 +63,21 @@ class PhoneTests(unittest.TestCase):
         path = relay.get("url").removeprefix("wss://example.test")
         return relay.get("welcomeGreeting"), self.client.websocket_connect(path)
 
+    def test_compare_by_phone(self):
+        _, session = self.dial("+12025550118")
+        with session as ws:
+            for digit in "102030":
+                ws.send_json({"type":"dtmf","digit":digit})
+                ws.receive_json()
+            def prompt(word):
+                ws.send_json({"type":"prompt","voicePrompt":word,"last":True})
+                return ws.receive_json()["token"]
+            r=prompt("Compare red and blue.")
+            self.assertIn("Red passes", r)
+            self.assertIn("Blue passes", r)
+            self.assertIn("No switch moved", r)
+            self.assertIn("Green passes",prompt("Compare blue with green."))
+
     def test_return_and_isolation(self):
         number = "+12025550115"
         greeting, session = self.dial(number)

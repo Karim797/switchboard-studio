@@ -11,7 +11,11 @@ with sync_playwright() as w:
 
   for k in '102030':p.click('[data-digit="'+k+'"]');p.wait_for_timeout(130)
   saved=p.inner_text('#code')
-  for c in ['Red','Blue','Green']:
+  p.click('#pairs13 button:first-child')
+  p.wait_for_function("document.querySelector('#dispatch13').textContent.includes('Blue passes')")
+  assert saved==p.inner_text('#code') and p.locator('#atlas svg path').count()==3
+  if os.getenv("CAPTURE_RC13"):p.locator('#atlas').screenshot(path='Feature-'+str(width)+'.png')
+  for c in ['Red' ,'Blue','Green']:
    p.click('#signals button:text("'+c+'")')
    p.wait_for_function("c=>document.querySelector('#prediction').textContent.includes('The '+c+' track')",arg=c.lower())
    assert saved==p.inner_text('#code')
