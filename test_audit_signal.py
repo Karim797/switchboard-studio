@@ -46,9 +46,28 @@ class AuditLogic(unittest.TestCase):
                             self.assertIn(last['value']+', '+('yes' if last['answer'] else 'no'),r)
                             self.assertEqual(a.view(),before)
 
+    def test_preview_no_leak_and_risk(self):
+        from audit_signal import depth28
+        for claim in itertools.product(*VALUES):
+            candidates=[r for r in itertools.product(*VALUES) if sum(x!=y for x,y in zip(r,claim))==1]
+            views=[SignalAudit(t,claim).previews() for t in candidates]
+            self.assertTrue(all(v==views[0] for v in views))
+            self.assertEqual(depth28(tuple(candidates)),3)
+            self.assertEqual(sum(o['safe'] for o in views[0].values()),3)
+            for truth in candidates:
+                a=SignalAudit(truth,claim)
+                while not a.repair():
+                    before=a.view()
+                    self.assertIn('Within budget',a.respond('why'))
+                    for v,item in a.previews().items():
+                        self.assertEqual('Within budget' in a.respond('preview '+v),item['safe'])
+                    self.assertEqual(before,a.view())
+                    a.respond('best check')
+
     def test_budget_ambiguity_and_duplicate(self):
         a=SignalAudit(('bell','pier','green'),('drum','pier','green'))
         a.respond('check red');a.respond('check red')
+        self.assertIn('No guaranteed solution left',a.respond('why'))
         self.assertEqual(len(a.history),1)
         a.respond('check blue');a.respond('check mill')
         self.assertGreater(len(a.candidates),1)
@@ -91,6 +110,7 @@ class AuditPaths(unittest.TestCase):
                     return ws.receive_json()['token']
                 self.assertIn('Red flag audit',say('audit signal'))
                 self.assertIn('ambiguous',say('confirm repair'))
+                self.assertIn('Within budget',say('why'))
                 for _ in range(3):
                     r=say('best check')
                     ws.send_json({'type':'interrupt','utteranceUntilInterrupt':'Archive'})

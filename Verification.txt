@@ -41,3 +41,5 @@ Complete local verify.py exit 0. See Competition-Upgrade.md for measured results
 RC26 · 23 December 2026: verify.py exit 0; 63 Python tests; all 162 synthetic corruptions resolved by the best-check policy within three informative probes; 3 browser widths; 240 new audit sessions; paired loopback comparison documented in Advanced-Upgrade.md. No carrier test.
 
 RC27 · 23 December 2026 · verify.py exit 0. Chromium 158 widths 360, 768, 1366. 64 Python tests passed. Every best-check step in 162 cases preserved evidence on replay. Signed local interruption and partial prompt passed. See Field-Review.md for limitations.
+
+RC28 · 23 December 2026 · Local verify.py exit 0. Browser journeys passed at 360, 768 and 1366 px. See Evaluation.md for research limits and separate model checks.

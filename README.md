@@ -1,5 +1,13 @@
 # The Last Switchboard · Twin Lines
 
+## Can you afford that question?
+
+Choose **Find the false signal**, then preview another archive question. Say “preview bell”, “why”, or press 4 to hear the result on the voice path. The two bars show how many possibilities would survive yes and no. Only an actual check spends the budget.
+
+[Evaluation and limitations](Evaluation.md)
+
+![Local demonstration](Field-Preview.png)
+
 ## Recover a lost clue
 
 During **Investigate a corrupted signal**, interrupt the archive after a check. Say “What did I miss?”, “finish that”, or press 7. Ada reads back the last answer, its effect on the possible truths and the next available action. The same evidence and remaining checks survive. Press 2 for the complete claim.

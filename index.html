@@ -145,7 +145,7 @@ body[data-wire=dawn] .hero svg{filter:sepia(.5) brightness(1.27)}
 </style><style>#console #readback{border:1px solid #f0c083;border-radius:14px;padding:15px;background:linear-gradient(125deg,#243d47,#122332)}#readback #explain14{display:block;width:100%;margin:12px 0;background:#274953;color:#d3fbf6;border:1px solid #7bbbba;padding:12px}#hold14{font:15px/1.4 Georgia;color:#ffe4a9;margin:12px 0}#readback #acceptChange{background:#ffdb99;color:#1b2730}#readback .row button{flex:1;min-width:0}</style><style>#lostLine{max-height:92dvh;overflow:auto}#offline15{margin:14px 0;background:#193847;border-radius:12px;padding:14px;border:1px solid #496475}#cached15 p{font:16px/1.4 Georgia;border-top:1px solid #345364;padding-top:9px;margin:9px 0;color:#fff5df}#offline15 small{color:#ffdc99}#offline15 #save15{width:100%;background:#214a50;color:white;margin:6px 0 0}#lostLine #retryLine{position:sticky;bottom:0;width:100%;background:#ffde9b;color:#132536}</style><main>
 <header><small>BLACKWATER • 1936 / PRACTICE</small><span id="status">Connecting…</span></header>
 <div class="hero"><h1>The Last <i>Switchboard</i></h1>
-<p>One minute. Three lines. Bring May’s train home before midnight.</p><button id="quick25" disabled>Catch Ada lying · quick test</button><button id="audit26" disabled>Investigate a corrupted signal ↗</button><button id="guide">How to play ↗</button>
+<p>One minute. Three lines. Bring May’s train home before midnight.</p><div id="start28"><button id="audit26" disabled>Find the false signal <span>6 possibilities · 3 checks</span></button><button id="quick25" disabled>Catch Ada lying · quick test</button></div><button id="guide">How to play ↗</button>
 <svg viewBox="0 0 430 120" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="sky"><stop stop-color="#162e39" stop-opacity="0"/><stop offset="1" stop-color="#44636c"/></linearGradient>
 <path id="fir" d="M0 0l-6 15h3l-7 13h5l-8 15H13L5 28h5L3 15h3Z"/></defs>
@@ -166,7 +166,12 @@ body[data-wire=dawn] .hero svg{filter:sepia(.5) brightness(1.27)}
  <p id="auditPrompt26" role="status"></p>
  <div id="auditPanel26">
   <div id="auditCounts26"></div>
-  <h3>Remaining possible truths</h3><div id="auditWorlds26"></div>
+  <div id="forecast28" hidden>
+ <div id="risk28" role="status"></div>
+ <div id="fork28"><b></b><b></b></div>
+ <div id="cost28"></div>
+ </div>
+ <h3>Remaining possible truths</h3><div id="auditWorlds26"></div>
   <h3>Archive log</h3><div id="auditHistory26"></div>
   <div id="auditTools26">
    <button id="auditBest26">Run best check</button>
@@ -179,6 +184,27 @@ body[data-wire=dawn] .hero svg{filter:sepia(.5) brightness(1.27)}
 </dialog>
 <style>
 #audit26{position:relative;z-index:1;display:block;background:#204650;color:#fff0cb;border:1px solid #c5a46a;border-radius:9px;padding:11px 13px;font:bold 14px system-ui;margin:7px 0 0;text-align:left;max-width:100%}
+#start28{display:flex;align-items:stretch;gap:9px;flex-wrap:wrap;margin-top:16px}
+#start28 button{margin:0;padding:11px 16px;border-radius:9px;font:bold 15px system-ui;text-align:left}
+#start28 #audit26{background:#ffda93;color:#142738;border:1px solid #ffeac6}
+#start28 #quick25{background:#102634;color:#ffe0a6;border:1px solid #8b8776}
+#start28 span{display:block;font:12px system-ui;margin-top:3px}
+#forecast28{border:1px solid #507a80;background:#0a202b;color:#a3f7dd;border-radius:10px;padding:11px;margin:9px 0;font:600 14px/1.4 system-ui}
+#forecast28[data-risk=true]{border-color:#ff9a82;color:#ffb49e}
+#fork28{display:flex;gap:4px;margin:8px 0}
+#fork28 b{border-radius:5px;padding:7px 0;min-width:50px;text-align:center;background:#90e4cd;color:#0c3037;font:700 13px system-ui}
+#fork28 b+b{background:#ffd58d}
+#cost28{color:#d7e9ee;font:13px/1.4 system-ui}
+#auditDialog26 #auditTools26{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+#auditPanel26{display:flex;flex-direction:column}
+#auditPanel26 #auditTools26{order:-1}
+#auditPanel26 #auditCounts26{order:-3}
+#auditPanel26 #forecast28{order:-2}
+@media(max-width:600px){#start28{display:grid;grid-template-columns:1fr 1fr;gap:7px}#start28 button{font-size:13px;padding:9px;width:100%;white-space:normal}#start28 span{font-size:11px}}
+#auditDialog26 #auditCancel26{grid-column:1/-1;background:transparent;border:none;text-decoration:underline}
+#auditDialog26 #auditTools26 label{letter-spacing:0}
+#forecast28 #fork28 b{letter-spacing:0}
+@media(max-width:500px){#auditDialog26 #auditPrompt26{font:14px/1.3 system-ui;margin:6px 0 10px}#auditDialog26 #auditTools26{margin:5px 0}#auditDialog26 h2{font-size:25px}#auditDialog26 #auditClaim26{margin:6px 0;font-size:16px}}
 #auditDialog26{box-sizing:border-box;width:min(94vw,620px);max-height:91dvh;overflow:auto;background:#112a36;color:#fce8bb;border:1px solid #c4a46e;border-radius:15px;padding:clamp(15px,4vw,25px)}
 #auditDialog26::backdrop{background:#05121eef}
 #auditDialog26 h2{font:32px Georgia;margin:8px 0}#auditDialog26 h3{font:600 14px system-ui;color:#acd8ce;margin:12px 0 6px}
@@ -440,12 +466,12 @@ el('auditNew26').onclick=()=>send('new audit');
 el('auditCancel26').onclick=()=>send('cancel');
 el('auditDone26').onclick=()=>auditDialog.close();
 auditDialog.oncancel=e=>{if(el('auditDone26').hidden){e.preventDefault();send('cancel')}};
-auditDialog.onkeydown=e=>{e.stopPropagation();if(!e.target.matches("select")&&el('auditDone26').hidden&&/^[01237]$/.test(e.key)&&!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey){e.preventDefault();send(e.key,true)}};
+auditDialog.onkeydown=e=>{e.stopPropagation();if(!e.target.matches("select")&&el('auditDone26').hidden&&/^[012347]$/.test(e.key)&&!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey){e.preventDefault();send(e.key,true)}};
 function showAudit26(data){
  const a=data.auditSignal,active=a.status==='active';
  el('hear27').disabled=!a.history.length;
  el('auditClaim26').textContent='Claim · '+a.claim.join(' → ');
- el('auditPrompt26').textContent=data.reply;
+ el('auditPrompt26').textContent=active&&data.reply.startsWith('Red flag audit.')?'One claim is false. Preview any question, then check the archive.':data.reply;
  el('auditCounts26').textContent=a.candidates.length+' possible truth'+(a.candidates.length===1?'':'s')+' · '+a.remaining+' checks left';
  const worlds=el('auditWorlds26'),history=el('auditHistory26'),select=el('auditQuery26');
  worlds.replaceChildren();history.replaceChildren();select.replaceChildren();
@@ -458,6 +484,19 @@ function showAudit26(data){
    if(yes>0&&yes<a.candidates.length){const o=document.createElement('option');o.value=v;o.textContent=v+' · '+yes+'/'+(a.candidates.length-yes);select.append(o)}
   }
  }
+ function preview(){
+  const v=select.value,r=a.preview?.[v],panel=el('forecast28');
+  panel.hidden=!r;if(!r)return;
+  panel.dataset.risk=String(!r.safe);
+  el('risk28').textContent='Preview · '+v+' · '+(r.safe?'Solvable in budget':'Risk of running out');
+  const bars=el('fork28').children;
+  for(const [i,key] of ['yes','no'].entries()){
+   bars[i].style.flex=r[key]+' 1 0';bars[i].textContent=key.toUpperCase()+' · '+r[key];
+  }
+  el('cost28').textContent='Worst case · '+r.needed+' checks needed / '+a.remaining+' left. '+(r.safe?'':a.preview[a.best.value].safe?'Try '+a.best.value+' instead. ':'No guaranteed solution left. ')+'Preview is free.'
+ }
+ if(a.best)select.value=a.best.value;
+ select.onchange=preview;preview();
  el('auditBest26').disabled=!a.best;el('auditBest26').textContent=a.best?'Best check · '+a.best.value+' ('+a.best.yes+'/'+a.best.no+')':'Run best check';
  el('auditCheck26').disabled=!a.best||!select.options.length;select.disabled=el('auditCheck26').disabled;
  el('auditConfirm26').disabled=!a.repair;el('auditConfirm26').textContent=a.repair?'Confirm '+a.repair.after:'Confirm repair';

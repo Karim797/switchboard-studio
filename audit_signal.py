@@ -11,6 +11,20 @@ VALUES=tuple(tuple(v) for v in (SOUNDS,PLACES,COLORS))
 VALUE_FIELD={value:i for i,group in enumerate(VALUES) for value in group}
 LIMIT=3
 
+from functools import lru_cache
+
+@lru_cache(maxsize=4096)
+def depth28(rows):
+    """Minimax number of truthful archive checks to isolate one candidate."""
+    if len(rows)<=1:return 0
+    return min(1+max(depth28(y),depth28(n)) for _,y,n in partitions28(rows))
+
+def partitions28(rows):
+    for value,i in VALUE_FIELD.items():
+        y=tuple(r for r in rows if r[i]==value)
+        if y and len(y)<len(rows):
+            yield value,y,tuple(r for r in rows if r[i]!=value)
+
 @dataclass
 class SignalAudit:
     truth: tuple[str,str,str]
@@ -55,8 +69,15 @@ class SignalAudit:
         i=next(i for i in range(3) if self.claim[i]!=row[i])
         return {'field':FIELDS[i],'before':self.claim[i],'after':row[i]}
 
+    def previews(self):
+        left=LIMIT-len(self.history)
+        if self.status!='active' or left<=0:return {}
+        return {v:dict(yes=len(y),no=len(n),needed=cost,safe=cost<=left)
+                for v,y,n in partitions28(tuple(self.candidates))
+                for cost in [1+max(depth28(y),depth28(n))]}
+
     def view(self):
-        return {'claim':list(self.claim),'candidates':[list(c) for c in self.candidates],
+        return {'preview':self.previews(),'claim':list(self.claim),'candidates':[list(c) for c in self.candidates],
                 'history':[dict(r) for r in self.history],'remaining':LIMIT-len(self.history),
                 'best':self.best() if self.status=='active' else None,'repair':self.repair(),
                 'status':self.status}
@@ -69,7 +90,7 @@ class SignalAudit:
         if len(self.history)>=LIMIT:
             return f"{n} possible truths remain. The archive budget is used. No safe repair. Say cancel or new audit."
         best=self.best()
-        return f"{n} possible truths remain. {LIMIT-len(self.history)} checks left. Best check: {best['value']} splits them {best['yes']} versus {best['no']}. Say check {best['value']}, best check, or press one."
+        return f"{n} possible truths remain. {LIMIT-len(self.history)} checks left. Best check: {best['value']} splits them {best['yes']} versus {best['no']}. Say best check or press one. Ask why or press four."
 
     def opening(self):
         return "Red flag audit. One of these three claims is false: "+", ".join(self.claim)+". "+self.summary()
@@ -90,6 +111,18 @@ class SignalAudit:
             self.status='verified'
             r=self.repair()
             return f"Repair verified: {r['before']} becomes {r['after']}. All remaining evidence agrees. No switch moved."
+        trial=re.fullmatch(r'(?:preview|what if i check|simulate) (?:the )?(\w+)',words)
+        if trial or words in ('why','why that check','4','four'):
+            best=self.best()
+            if not best:return self.summary()
+            v=trial[1] if trial else best['value']
+            plan=self.previews().get(v)
+            if not plan:return 'No useful split there. No check spent. '+self.summary()
+            if plan['safe']:verdict='Within budget.'
+            elif self.previews()[best['value']]['safe']:verdict='Risk of running out. Try '+best['value']+'.'
+            else:verdict='No guaranteed solution left. Ask for a new audit or continue.'
+            return (f"Preview only. {v}: yes leaves {plan['yes']}, no leaves {plan['no']}. "
+                    f"At worst, {plan['needed']} checks including this one. {verdict} No check spent.")
         if words in ('1','one','best check','check best'):
             best=self.best()
             if not best:return self.summary()

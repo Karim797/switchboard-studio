@@ -10,6 +10,11 @@ with sync_playwright() as w:
   ticket=p.inner_text('#code')
   p.click('#audit26');p.wait_for_selector('#auditDialog26[open]')
   assert p.locator('#auditWorlds26 div').count()==6 and p.is_disabled('#auditConfirm26')
+  assert 'Solvable' in p.inner_text('#risk28')
+  risky=p.locator('#auditQuery26 option').evaluate_all("xs=>xs.find(x=>x.textContent.includes('1/5')).value")
+  p.select_option('#auditQuery26',risky)
+  assert 'Risk of running out' in p.inner_text('#risk28')
+  assert p.locator('#auditWorlds26 div').count()==6
   for _ in range(3):
    if p.is_enabled('#auditConfirm26'):break
    old=p.locator('#auditWorlds26 div').count()
