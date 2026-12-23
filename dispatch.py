@@ -220,15 +220,20 @@ def revision22(guess,words):
 # A public puzzle identifier, never a checkpoint or a bearer credential.
 FIRST23='silver amber quiet lucky velvet frozen copper golden scarlet midnight winter distant'.split()
 LAST23='moon star lantern bridge river cloud harbor garden castle'.split()
+_PUBLIC_ROUTES=tuple(permutations(COLORS))
+_PUBLIC_LANDMARKS=tuple(permutations(PLACES))
+_ROUTE_INDEX={route:i for i,route in enumerate(_PUBLIC_ROUTES)}
+_LANDMARK_INDEX={landmarks:i for i,landmarks in enumerate(_PUBLIC_LANDMARKS)}
+
 def case_name(game):
-    n=list(permutations(COLORS)).index(tuple(game.routes))*18+list(permutations(PLACES)).index(tuple(game.landmarks))*3+game.target
+    n=_ROUTE_INDEX[tuple(game.routes)]*18+_LANDMARK_INDEX[tuple(game.landmarks)]*3+game.target
     return FIRST23[n//9]+' '+LAST23[n%9]
 
 def open_case(name):
     a,b=name.split()
     n=FIRST23.index(a)*9+LAST23.index(b)
-    return Story(routes=list(list(permutations(COLORS))[n//18]),
-                 landmarks=list(list(permutations(PLACES))[n//3%6]),target=n%3)
+    return Story(routes=list(_PUBLIC_ROUTES[n//18]),
+                 landmarks=list(_PUBLIC_LANDMARKS[n//3%6]),target=n%3)
 
 def false_signal(clues):
     """Build the challenge from testimony, never from a hidden ticket."""

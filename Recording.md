@@ -2,7 +2,7 @@
 
 Aim for 2 minutes 20 seconds. Record real phone audio. Hide caller IDs, credentials, return tickets and dashboard details. If you show a practice screen, label it separately. Use a fresh call and test the microphone first.
 
-0:00–0:09  Open with Ada saying “One word is false. Drum, pier, green.” Cut to May saying “I hear a bell.” Cut straight to “Drum!” and Ada’s “You caught it.” Use the actual rehearsal dialogue as a script. Keep the rest of the instructions out of the opening cut.
+0:00–0:09  Open on the actual optional quick test, already requested with “Quick test.” Ada says “Practice signal. May heard bell. I said drum. Which is false?” Cut any keypad instructions if needed. Say “Drum.” Keep “You caught me. May heard bell.” Label the hook as an optional sample, then cut to the full mystery.
 
 0:09–0:30  Replay the start. Say “Play case Scarlet Garden”, then “Pin bell, mill, green.” If resuming an existing call, save your progress before explicitly replacing it with “Start case Scarlet Garden”.
 

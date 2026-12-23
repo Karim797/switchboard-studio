@@ -1,8 +1,12 @@
 # The Last Switchboard
 
+## Catch Ada's lie in one exchange
+
+A fresh phone greeting invites a **quick test**. May heard bell. Ada says drum. Answer “drum” or press 2; Ada confirms the evidence before returning you to the same case. On the practice screen choose **Catch Ada lying · quick test**. The sample is separate from the mystery, preserves pinned theories and tickets, and is cancellable. Then play Scarlet Garden and challenge the full three-witness readback.
+
 ## Can you catch the operator lying?
 
-Listen to all three witnesses and rewind. Say “Spot the lie”. Ada changes one word in her summary. Say **sound**, **place** or **track**, or press 1, 2 or 3. Zero cancels. You can challenge her without risking the switch. The call keeps your pinned theory. The optional quiz ends on cancellation, success or disconnect.
+Listen to all three witnesses and rewind. Say “Spot the lie”. Ada changes one word in her summary. Say the exact false word, **sound**, **place** or **track**, or press 1, 2 or 3. Zero cancels. You can challenge her without risking the switch. The call keeps your pinned theory. The optional quiz ends on cancellation, success or disconnect.
 
 ## One mystery, two words
 

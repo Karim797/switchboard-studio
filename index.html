@@ -145,7 +145,7 @@ body[data-wire=dawn] .hero svg{filter:sepia(.5) brightness(1.27)}
 </style><style>#console #readback{border:1px solid #f0c083;border-radius:14px;padding:15px;background:linear-gradient(125deg,#243d47,#122332)}#readback #explain14{display:block;width:100%;margin:12px 0;background:#274953;color:#d3fbf6;border:1px solid #7bbbba;padding:12px}#hold14{font:15px/1.4 Georgia;color:#ffe4a9;margin:12px 0}#readback #acceptChange{background:#ffdb99;color:#1b2730}#readback .row button{flex:1;min-width:0}</style><style>#lostLine{max-height:92dvh;overflow:auto}#offline15{margin:14px 0;background:#193847;border-radius:12px;padding:14px;border:1px solid #496475}#cached15 p{font:16px/1.4 Georgia;border-top:1px solid #345364;padding-top:9px;margin:9px 0;color:#fff5df}#offline15 small{color:#ffdc99}#offline15 #save15{width:100%;background:#214a50;color:white;margin:6px 0 0}#lostLine #retryLine{position:sticky;bottom:0;width:100%;background:#ffde9b;color:#132536}</style><main>
 <header><small>BLACKWATER • 1936 / PRACTICE</small><span id="status">Connecting…</span></header>
 <div class="hero"><h1>The Last <i>Switchboard</i></h1>
-<p>One minute. Three lines. Bring May’s train home before midnight.</p><button id="guide">How to play ↗</button>
+<p>One minute. Three lines. Bring May’s train home before midnight.</p><button id="quick25" disabled>Catch Ada lying · quick test</button><button id="guide">How to play ↗</button>
 <svg viewBox="0 0 430 120" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="sky"><stop stop-color="#162e39" stop-opacity="0"/><stop offset="1" stop-color="#44636c"/></linearGradient>
 <path id="fir" d="M0 0l-6 15h3l-7 13h5l-8 15H13L5 28h5L3 15h3Z"/></defs>
@@ -159,7 +159,25 @@ body[data-wire=dawn] .hero svg{filter:sepia(.5) brightness(1.27)}
 <circle cx="174" cy="98" r="6"/><circle cx="190" cy="98" r="6"/><circle cx="211" cy="98" r="6"/><circle cx="241" cy="98" r="6"/><circle cx="265" cy="98" r="6"/><circle cx="290" cy="98" r="6"/><circle cx="319" cy="98" r="6"/><circle cx="346" cy="98" r="6"/><circle cx="378" cy="98" r="6"/></g><path stroke="#ffcc79" stroke-width="6" stroke-dasharray="9 5" d="M235 84H388M204 78h14"/>
 <path fill="#ffde91" opacity=".42" d="M164 86L54 99v-23Z"/><circle fill="#ffefbb" cx="164" cy="86" r="3"/>
 <path stroke="#dda660" d="M33 105H430M62 109H430"/><path stroke="#091821" stroke-width="8" stroke-dasharray="13 6" d="M70 115H430"/></svg></div><div id="steps"><span>01 Listen</span><span>02 Route</span><span>03 Echo</span></div>
-<section><article id="console" tabindex="-1"><button id="resume" hidden>Continue saved game</button><div id="result"></div>
+<dialog id="quickDialog25" aria-labelledby="quickTitle25">
+ <small>BLACKWATER / OPTIONAL PRACTICE SIGNAL</small><h2 id="quickTitle25">Can you trust Ada?</h2>
+ <p id="quickPrompt25" role="status"></p>
+ <div id="quickAnswers25"><button data-signal25="1">1 · Bell</button><button data-signal25="2">2 · Drum</button><button data-signal25="0">Cancel</button></div>
+ <button id="quickDone25" hidden>Return to your train</button>
+ <small>Your case and ticket stay unchanged.</small>
+</dialog>
+<style>
+#quick25{display:block;position:relative;z-index:1;margin-top:12px;background:#ffda93;color:#122433;border:1px solid #ffe6b4;border-radius:9px;padding:11px 13px;font:bold 14px system-ui;max-width:100%;text-align:left}
+#quickDialog25{box-sizing:border-box;width:min(92vw,460px);background:#102733;border:1px solid #d6ac73;border-radius:14px;color:#fff0ce;padding:clamp(16px,5vw,27px)}
+#quickDialog25::backdrop{background:#05121ee6}
+#quickDialog25 small{color:#ffda93;letter-spacing:0.06em}
+#quickDialog25 h2{font:32px Georgia;margin:10px 0}
+#quickPrompt25{font:20px/1.45 Georgia;margin:16px 0}
+#quickAnswers25{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}
+#quickDialog25 [hidden]{display:none!important}
+#quickDialog25 button{flex:1;min-width:90px;background:#294650;color:#f8e8c7;padding:12px 8px;border:1px solid #6b8f90;border-radius:8px}
+#quickDone25{display:block;width:100%;background:#ffda93!important;color:#142433!important;margin:14px 0}
+</style><section><article id="console" tabindex="-1"><button id="resume" hidden>Continue saved game</button><div id="result"></div>
 <div id="test24" hidden><button id="begin24">Spot the lie · one word is false</button>
 <dialog id="claim24" aria-label="Spot the lie" style="max-width:min(92vw,460px);background:#102733;color:#ffda93;padding:14px;border-radius:14px">
 <strong id="line24" aria-live="polite"></strong><p>Which word changed? The switch stays locked.</p>
@@ -252,16 +270,16 @@ el('restore').onsubmit=event=>{
  restoreTicket(el('restore').querySelector('input').value);
 };
 el('resume').onclick=()=>restoreTicket(savedCode);
-function speak(){
+function speak(words=el('reply').textContent,lang=language,actor=speaker){
  if(!voice)return;
  speechSynthesis.cancel();
- const line=new SpeechSynthesisUtterance(el('reply').textContent);
- line.lang=language;
+ const line=new SpeechSynthesisUtterance(words);
+ line.lang=lang;
  const voices=speechSynthesis.getVoices();
- const match=voices.find(item=>item.lang.replace('_','-')===language);
+ const match=voices.find(item=>item.lang.replace('_','-')===lang);
  if(match)line.voice=match;
  const settings={Ada:[.96,1],May:[1.05,1.23],Ellis:[.91,.76],Iris:[.89,1.08]};
- [line.rate,line.pitch]=settings[speaker];
+ [line.rate,line.pitch]=settings[actor];
  speechSynthesis.speak(line);
 }
 el('sound').disabled=!('speechSynthesis' in window);
@@ -377,6 +395,17 @@ document.querySelector('form').onsubmit=e=>{e.preventDefault();send(el('words').
 el('claim24').oncancel=()=>send('0',true);
 el('claim24').onkeydown=e=>{e.stopPropagation();if(/^[0123]$/.test(e.key)&&!e.repeat)send(e.key,true)};
 el('begin24').onclick=()=>send('spot the lie');
+const quickDialog=el('quickDialog25');
+el('quick25').onclick=()=>send('quick test');
+document.querySelectorAll('[data-signal25]').forEach(b=>b.onclick=()=>send(b.dataset.signal25,true));
+el('quickDone25').onclick=()=>quickDialog.close();
+quickDialog.oncancel=e=>{
+ if(!el('quickAnswers25').hidden){e.preventDefault();send('0',true)}
+};
+quickDialog.onkeydown=e=>{
+ e.stopPropagation();
+ if(!el('quickAnswers25').hidden&&/^[012]$/.test(e.key)&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();send(e.key,true)}
+};
 document.querySelectorAll('[data-quiz]').forEach(b=>b.onclick=()=>send(b.dataset.quiz,true));
 const puzzle23=location.hash.match(/^#case=([a-z]{3,12})-([a-z]{3,12})$/)?.slice(1).join(' ');
 el('copy23').onclick=async()=>{
@@ -657,6 +686,18 @@ function paintWatch20(data){
 function receive(e){
  if(e.target!==ws)return;
  const data=JSON.parse(e.data);
+ el('quick25').disabled=!!data.proposed||!!data.pair||!!data.beat||!!data.quiz||!['listen','route'].includes(data.phase)||!!data.wire?.mode;
+ if(data.quickTest||data.quickFeedback){
+  el('quickPrompt25').textContent=data.reply;
+  el('quickAnswers25').hidden=!data.quickTest;
+  el('quickDone25').hidden=!!data.quickTest;
+  if(!quickDialog.open)quickDialog.showModal();
+  // Skip the case-rendering path so an unresumed saved ticket remains intact.
+  speak(data.reply,data.language,'Ada');
+  if(data.quickFeedback)el('quickDone25').focus();
+  return
+ }
+ if(quickDialog.open)quickDialog.close();
  el('test24').hidden=data.phase!=='route'||!!data.proposed||!!data.pair||!!data.beat;
  el('begin24').hidden=!!data.quiz;
  if(data.quiz&&!el('claim24').open)el('claim24').showModal();
@@ -785,6 +826,7 @@ function disconnected(){
  silenceKnock();el('knockBox').close();clearInterval(pairTimer);
  if(voice)speechSynthesis.cancel();
  el('copyCode').hidden=true;el('pairNumber').textContent='';el('pairTime').textContent='';
+ if(quickDialog.open)quickDialog.close();el('quick25').disabled=true;
  el('status').textContent='Line closed';el('readback').hidden=true;
  el('lostNote').textContent=retryTicket?'Last confirmed solo ticket · '+retryTicket:'No confirmed ticket on this line yet.';
  retry.disabled=false;retry.textContent=retryTicket?'Restore this ticket':'Connect again';

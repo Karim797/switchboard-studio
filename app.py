@@ -33,6 +33,10 @@ MEMORY_SECONDS = 86400
 FIRST_HELP_SECONDS = 25
 SESSION_SECONDS = 600
 
+# A separate, optional sample. It never reads or writes the caller's case.
+QUICK_INTRO = "Practice signal. May heard bell. I said drum. Which is false? Bell, one. Drum, two."
+CALL_OPENING = ("May's train vanishes at midnight. Say quick test to catch my lie, or press one for May.")
+
 
 def caller_key(number):
     if not re.fullmatch(r"\+[1-9][0-9]{6,14}", number):
@@ -94,9 +98,9 @@ async def voice(request: Request):
     relay = ET.SubElement(ET.SubElement(root, "Connect"), "ConversationRelay",
                           url="wss://" + base[8:] + "/relay/" + token, dtmfDetection="true",
                           interruptible="any", reportInputDuringAgentSpeech="any", welcomeGreetingInterruptible="any",
-                          hints="May, Ellis, Iris, Scarlet Garden, pier, mill, orchard, rewind, spot the lie, challenge Ellis",
+                          hints="May, Ellis, Iris, Scarlet Garden, pier, mill, orchard, rewind, spot the lie, challenge Ellis, quick test, bell, drum",
                           language="en-US", ttsProvider="Google",
-                          voice=CAST[""][3], welcomeGreeting=recap(previous) if previous else OPENING)
+                          voice=CAST[""][3], welcomeGreeting=recap(previous) if previous else CALL_OPENING)
     for name, role, language, voice_name, _, _ in CAST.values():
         if language != "en-US":
             ET.SubElement(relay, "Language", code=language, ttsProvider="Google", voice=voice_name)
@@ -108,9 +112,11 @@ async def handle(ws, phone, key=None, previous=None):
     game = previous or Story()
     task = None
     digits = None
-    history = dict(last=(recap(game) if previous else OPENING, ""), cut=None, level=0, stage=None)
+    history = dict(last=(recap(game) if previous else (CALL_OPENING if phone else OPENING), ""), cut=None, level=0, stage=None)
 
     quiz=None
+    quick_test=False
+    quick_feedback=None
     previous22=None
     watched=None
     async def deliver(reply, line=""):
@@ -119,10 +125,14 @@ async def handle(ws, phone, key=None, previous=None):
         if phone:
             await ws.send_json({"type":"text", "token":reply, "lang":language, "last":True})
         else:
-            await ws.send_json(dict(quiz=quiz["claim"] if quiz else None,challenge=case_name(game) if game.signal is None and (game.clues or game.won) else None,watch=watch20(game.clues,watched) if game.phase in ('listen','route') and game.signal is None else None,worlds=len(consistent19(game.clues)) if game.phase in ('listen','route') and game.signal is None else None,routes=route_board(game),wire=wire.view(game), reply=reply, loop=game.loop, clues=game.clues, won=game.won,
-                                    plugged=game.plugged, phase=game.phase, speaker=name, role=role,
-                                    language=language, ticket=encode(game), proposed=pending_choice,
-                                    ending=game.ending, mistakes=game.mistakes))
+            phase=game.phase
+            evidence=phase in ('listen','route') and game.signal is None
+            frame=dict(quiz=quiz["claim"] if quiz else None,challenge=case_name(game) if game.signal is None and (game.clues or game.won) else None,watch=watch20(game.clues,watched) if evidence else None,worlds=len(consistent19(game.clues)) if evidence else None,routes=route_board(game),wire=wire.view(game), reply=reply, loop=game.loop, clues=game.clues, won=game.won,
+                       plugged=game.plugged, phase=phase, speaker=name, role=role,
+                       language=language, ticket=encode(game), proposed=pending_choice,
+                       ending=game.ending, mistakes=game.mistakes)
+            if quick_test or quick_feedback:frame.update(quickTest=quick_test,quickFeedback=quick_feedback)
+            await ws.send_json(frame)
 
     knock=Knock()
     pair=Pair()
@@ -167,8 +177,29 @@ async def handle(ws, phone, key=None, previous=None):
     watcher=asyncio.create_task(updates())
     pending_choice=None
     async def respond(text, keypad,tap_at=None):
-        nonlocal digits, game, key, pending_choice, watched, previous22, quiz
+        nonlocal digits, game, key, pending_choice, watched, previous22, quiz, quick_test, quick_feedback
         command = text.lower().strip(" .!?")
+        quick_feedback=None
+        if quick_test and phone and command in ("private mode","forget my number","forget my progress"):
+            quick_test=False
+            history['cut']=None
+        if quick_test:
+            answer=re.sub(r"^(?:it is |it's |the )", "", command).removeprefix("the ")
+            if answer in ('repeat','7','seven','finish that','quick test'):
+                return await deliver(QUICK_INTRO)
+            if answer in ('0','zero','cancel','stop','exit','leave','skip'):
+                quick_test=False
+                quick_feedback='cancelled'
+                history['cut']=None
+                return await deliver('Practice ended. Your case is unchanged. '+game.guide())
+            if answer in ('2','two','drum','drums'):
+                quick_test=False
+                quick_feedback='correct'
+                history['cut']=None
+                return await deliver('You caught me. May heard bell. No switch moved. '+game.guide())
+            if answer in ('1','one','bell','bells'):
+                return await deliver('Bell matches May. Which word did I get wrong? '+QUICK_INTRO)
+            return await deliver(QUICK_INTRO)
         if quiz:
             pick={'1':'sound','2':'place','3':'track','0':'cancel'}.get(command,command)
             pick=re.sub(r"^(?:it is |it's |the )","",pick).removeprefix('the ')
@@ -189,6 +220,11 @@ async def handle(ws, phone, key=None, previous=None):
             intro='That part matches. ' if pick in ('sound','place','track') else ''
             return await deliver(intro+'One word is false. '+quiz['claim']+'. Name the false word or say sound, place or track. Zero cancels.')
         if not keypad and digits is None and pair.room is None and pair.entry is None and knock.mode=='idle' and game.phase in ('listen','route') and game.signal is None:
+            if command in ('quick test','practice signal','signal test'):
+                if pending_choice:return await deliver('Confirm '+pending_choice+' or cancel before the test.')
+                quick_test=True
+                history['cut']=None
+                return await deliver(QUICK_INTRO)
             if command in ('spot the lie','test me','catch the lie'):
                 if pending_choice:return await deliver('Confirm '+pending_choice+' or cancel before the test.')
                 quiz=false_signal(game.clues) if game.phase=='route' else None

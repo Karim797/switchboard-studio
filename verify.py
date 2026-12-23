@@ -31,5 +31,7 @@ with ExitStack() as stack:
     run(py,'case_benchmark.py')
     for port in (8588,8135):serve(port,'-m','uvicorn','app:app','--host','127.0.0.1','--port',str(port),'--no-access-log')
     for case in ['local_load','reconnect_check','precision_browser','echo_browser','browser_check','pair_browser','invite_browser','knock_check']:run(py,case+'.py')
+    run(py,'local_load.py','--quick')
     run(py,'journey.py')
+    run(py,'quick_browser.py')
 print('Switchboard local checks passed. Carrier testing is separate.')

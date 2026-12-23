@@ -1,0 +1,27 @@
+import os
+from playwright.sync_api import sync_playwright
+with sync_playwright() as w:
+ b=w.chromium.launch(executable_path=os.getenv('CHROME_BIN'),args=['--no-sandbox'])
+ for width,height in [(360,600),(768,900),(1366,900)]:
+  p=b.new_page(viewport=dict(width=width,height=height))
+  p.goto('http://127.0.0.1:8588/')
+  p.evaluate("localStorage.setItem('blackwater.ticket.v1','1077201008')")
+  p.reload()
+  p.wait_for_selector('#resume')
+  saved=p.evaluate("localStorage.getItem('blackwater.ticket.v1')")
+  before=p.inner_text('#code')
+  p.click('#quick25')
+  p.wait_for_selector('#quickDialog25[open]')
+  p.click('[data-signal25="1"]')
+  p.wait_for_function("document.querySelector('#quickPrompt25').textContent.includes('Bell matches')")
+  p.keyboard.press('2')
+  p.wait_for_function("document.querySelector('#quickPrompt25').textContent.includes('You caught me')")
+  p.click('#quickDone25')
+  assert before==p.inner_text('#code') and p.is_visible('#resume')
+  assert saved==p.evaluate("localStorage.getItem('blackwater.ticket.v1')")
+  p.click('#quick25');p.wait_for_selector('#quickDialog25[open]');p.keyboard.press('Escape')
+  p.wait_for_function("document.querySelector('#quickPrompt25').textContent.includes('Practice ended')")
+  p.click('#quickDone25')
+  assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+  print(width,'quick signal passed')
+  p.close()
