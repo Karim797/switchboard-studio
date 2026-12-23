@@ -2,7 +2,7 @@
 
 Aim for 2 minutes 20 seconds. Record real phone audio. Hide caller IDs, credentials, return tickets and dashboard details. If you show a practice screen, label it separately. Use a fresh call and test the microphone first.
 
-0:00–0:10  Open on an actual recorded Red Flag Audit practice run. “Six possible truths. Three checks. Which signal is corrupt?” Show the first archive check reducing the candidates and cut to the unique verified truth. Explicitly confirm repair. Label this as an independent sample, not the full case.
+0:00–0:10  Open mid-investigation. Cut off the archive answer. “Wait, what did I miss?” Let Ada recover the exact clue with the same checks remaining. Show the counter before and after. Label local practice clearly. A future live-call take requires separate permission.
 
 0:10–0:30  Replay the start. Say “Play case Scarlet Garden”, then “Pin bell, mill, green.” If resuming an existing call, save your progress before explicitly replacing it with “Start case Scarlet Garden”.
 

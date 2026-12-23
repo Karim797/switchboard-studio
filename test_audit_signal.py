@@ -31,6 +31,21 @@ class AuditLogic(unittest.TestCase):
         self.assertEqual(count,162)
         self.assertEqual(max(depth),3)
         print('Signal audit:',count,'corruptions resolved; probe counts', {k:depth.count(k) for k in set(depth)})
+    def test_replay_preserves_all_evidence(self):
+        for truth in itertools.product(*VALUES):
+            for i,values in enumerate(VALUES):
+                for v in values:
+                    if v==truth[i]:continue
+                    a=SignalAudit(truth,truth[:i]+(v,)+truth[i+1:])
+                    while not a.repair():
+                        a.respond('best check')
+                        before=a.view()
+                        for command in ('7','repeat last','finish that','what did i miss'):
+                            r=a.respond(command)
+                            last=a.history[-1]
+                            self.assertIn(last['value']+', '+('yes' if last['answer'] else 'no'),r)
+                            self.assertEqual(a.view(),before)
+
     def test_budget_ambiguity_and_duplicate(self):
         a=SignalAudit(('bell','pier','green'),('drum','pier','green'))
         a.respond('check red');a.respond('check red')
@@ -78,6 +93,10 @@ class AuditPaths(unittest.TestCase):
                 self.assertIn('ambiguous',say('confirm repair'))
                 for _ in range(3):
                     r=say('best check')
+                    ws.send_json({'type':'interrupt','utteranceUntilInterrupt':'Archive'})
+                    ws.send_json({'type':'prompt','last':False,'voicePrompt':'best check'})
+                    replay=say('finish that')
+                    self.assertIn(r.split('. ')[0].replace('Archive:', 'Last check:'),replay)
                     if 'One possible truth' in r:break
                 self.assertIn('Repair verified',say('confirm repair'))
                 self.assertIn('I hear',say('May'))

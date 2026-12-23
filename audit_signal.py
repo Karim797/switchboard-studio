@@ -78,7 +78,12 @@ class SignalAudit:
         words=words.lower().strip(' .!?')
         if words in ('0','zero','cancel','exit','stop','leave'):
             self.status='cancelled';return 'Audit cancelled. Your train is unchanged.'
-        if words in ('2','two','report','audit report','suggest check','repeat','7','seven'):
+        if words in ('repeat','repeat last','say that again','finish that','what did i miss','last check','7','seven'):
+            if not self.history:return self.opening()
+            last=self.history[-1]
+            answer='yes' if last['answer'] else 'no'
+            return f"Last check: {last['value']}, {answer}. From {last['before']} to {last['after']} possibilities. No check spent. "+self.summary()
+        if words in ('2','two','report','audit report','suggest check'):
             return self.opening()
         if words in ('3','three','confirm','confirm repair'):
             if not self.repair():return 'Cannot confirm while the evidence is ambiguous. '+self.summary()
@@ -102,4 +107,5 @@ class SignalAudit:
         answer=self.truth[i]==v
         self.candidates=[c for c in self.candidates if (c[i]==v)==answer]
         self.history.append({'field':FIELDS[i],'value':v,'answer':answer,'before':before,'after':len(self.candidates)})
-        return f"Archive: {v}, {'yes' if answer else 'no'}. "+self.summary()
+        hint=' Press seven to hear that again.' if len(self.history)==1 else ''
+        return f"Archive: {v}, {'yes' if answer else 'no'}."+hint+' '+self.summary()

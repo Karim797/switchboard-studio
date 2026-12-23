@@ -171,7 +171,7 @@ body[data-wire=dawn] .hero svg{filter:sepia(.5) brightness(1.27)}
   <div id="auditTools26">
    <button id="auditBest26">Run best check</button>
    <label>Choose another check<select id="auditQuery26"></select></label><button id="auditCheck26">Check archive</button>
-   <button id="auditConfirm26">Confirm repair</button><button id="auditNew26">New audit</button><button id="auditCancel26">Cancel</button>
+   <button id="auditConfirm26">Confirm repair</button><button id="hear27" disabled>Missed it? Replay · 7</button><button id="auditNew26">New audit</button><button id="auditCancel26">Cancel</button>
   </div>
  </div>
  <button id="auditDone26" hidden>Return to your train</button>
@@ -435,13 +435,15 @@ el('audit26').onclick=()=>send('audit signal');
 el('auditBest26').onclick=()=>send('best check');
 el('auditCheck26').onclick=()=>send('check '+el('auditQuery26').value);
 el('auditConfirm26').onclick=()=>send('confirm repair');
+el('hear27').onclick=()=>send('repeat last');
 el('auditNew26').onclick=()=>send('new audit');
 el('auditCancel26').onclick=()=>send('cancel');
 el('auditDone26').onclick=()=>auditDialog.close();
 auditDialog.oncancel=e=>{if(el('auditDone26').hidden){e.preventDefault();send('cancel')}};
-auditDialog.onkeydown=e=>{e.stopPropagation();if(el('auditDone26').hidden&&/^[0123]$/.test(e.key)&&!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey){e.preventDefault();send(e.key,true)}};
+auditDialog.onkeydown=e=>{e.stopPropagation();if(!e.target.matches("select")&&el('auditDone26').hidden&&/^[01237]$/.test(e.key)&&!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey){e.preventDefault();send(e.key,true)}};
 function showAudit26(data){
  const a=data.auditSignal,active=a.status==='active';
+ el('hear27').disabled=!a.history.length;
  el('auditClaim26').textContent='Claim · '+a.claim.join(' → ');
  el('auditPrompt26').textContent=data.reply;
  el('auditCounts26').textContent=a.candidates.length+' possible truth'+(a.candidates.length===1?'':'s')+' · '+a.remaining+' checks left';

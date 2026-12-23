@@ -1,5 +1,11 @@
 # The Last Switchboard · Twin Lines
 
+## Recover a lost clue
+
+During **Investigate a corrupted signal**, interrupt the archive after a check. Say “What did I miss?”, “finish that”, or press 7. Ada reads back the last answer, its effect on the possible truths and the next available action. The same evidence and remaining checks survive. Press 2 for the complete claim.
+
+[Research and test scope](Field-Review.md)
+
 ## Red Flag Audit · active evidence interrogation
 
 One of three archived claims is corrupt. **Investigate a corrupted signal** starts with six possible truths and only three informative archive checks. The operator recommends the question with maximum expected information gain, eliminates inconsistent worlds, and requires a unique explanation before repair. Say “audit signal”, “best check”, “check pier”, “report”, or “confirm repair” in the local voice protocol. This independent sample leaves the real case and saved ticket intact.
