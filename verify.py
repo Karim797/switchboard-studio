@@ -34,4 +34,5 @@ with ExitStack() as stack:
     run(py,'local_load.py','--quick')
     run(py,'journey.py')
     run(py,'quick_browser.py')
+    run(py,'audit_browser.py')
 print('Switchboard local checks passed. Carrier testing is separate.')

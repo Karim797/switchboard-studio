@@ -37,3 +37,5 @@ Scarlet Garden rehearsal passed
 Competition candidate · 23 December 2026
 Complete local verify.py exit 0. See Competition-Upgrade.md for measured results and limits.
 59 Python tests passed. Quick signal: signed local WebSocket, ticket/privacy preservation, 20 concurrent sessions, browser sizes 360, 768, 1366. Scarlet Garden rehearsal passed.
+
+RC26 · 23 December 2026: verify.py exit 0; 63 Python tests; all 162 synthetic corruptions resolved by the best-check policy within three informative probes; 3 browser widths; 240 new audit sessions; paired loopback comparison documented in Advanced-Upgrade.md. No carrier test.

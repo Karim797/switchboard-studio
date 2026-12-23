@@ -1,5 +1,11 @@
 # The Last Switchboard
 
+## Red Flag Audit · active evidence interrogation
+
+One of three archived claims is corrupt. **Investigate a corrupted signal** starts with six possible truths and only three informative archive checks. The operator recommends the question with maximum expected information gain, eliminates inconsistent worlds, and requires a unique explanation before repair. Say “audit signal”, “best check”, “check pier”, “report”, or “confirm repair” in the local voice protocol. This independent sample leaves the real case and saved ticket intact.
+
+[RC26 measurements, tests and limitations](Advanced-Upgrade.md).
+
 ## Catch Ada's lie in one exchange
 
 A fresh phone greeting invites a **quick test**. May heard bell. Ada says drum. Answer “drum” or press 2; Ada confirms the evidence before returning you to the same case. On the practice screen choose **Catch Ada lying · quick test**. The sample is separate from the mystery, preserves pinned theories and tickets, and is cancellable. Then play Scarlet Garden and challenge the full three-witness readback.

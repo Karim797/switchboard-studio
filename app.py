@@ -1,4 +1,5 @@
 from knock import Knock,PATTERNS,offsets,tone
+from audit_signal import SignalAudit
 from twin import Pair
 from dispatch import false_signal,case_name,open_case,revision22, question21, watch20, watch_words20, pin20, consistent19, deduction19, alternate_call, route_board, compare_tracks, rehearsed_route, daily, resume_text, nudge, theory
 import wire
@@ -98,7 +99,7 @@ async def voice(request: Request):
     relay = ET.SubElement(ET.SubElement(root, "Connect"), "ConversationRelay",
                           url="wss://" + base[8:] + "/relay/" + token, dtmfDetection="true",
                           interruptible="any", reportInputDuringAgentSpeech="any", welcomeGreetingInterruptible="any",
-                          hints="May, Ellis, Iris, Scarlet Garden, pier, mill, orchard, rewind, spot the lie, challenge Ellis, quick test, bell, drum",
+                          hints="May, Ellis, Iris, Scarlet Garden, pier, mill, orchard, rewind, spot the lie, challenge Ellis, quick test, audit signal, best check, confirm repair, bell, drum",
                           language="en-US", ttsProvider="Google",
                           voice=CAST[""][3], welcomeGreeting=recap(previous) if previous else CALL_OPENING)
     for name, role, language, voice_name, _, _ in CAST.values():
@@ -117,6 +118,8 @@ async def handle(ws, phone, key=None, previous=None):
     quiz=None
     quick_test=False
     quick_feedback=None
+    audit=None
+    audit_result=None
     previous22=None
     watched=None
     async def deliver(reply, line=""):
@@ -132,6 +135,7 @@ async def handle(ws, phone, key=None, previous=None):
                        language=language, ticket=encode(game), proposed=pending_choice,
                        ending=game.ending, mistakes=game.mistakes)
             if quick_test or quick_feedback:frame.update(quickTest=quick_test,quickFeedback=quick_feedback)
+            if audit or audit_result:frame["auditSignal"]=audit.view() if audit else audit_result
             await ws.send_json(frame)
 
     knock=Knock()
@@ -177,9 +181,25 @@ async def handle(ws, phone, key=None, previous=None):
     watcher=asyncio.create_task(updates())
     pending_choice=None
     async def respond(text, keypad,tap_at=None):
-        nonlocal digits, game, key, pending_choice, watched, previous22, quiz, quick_test, quick_feedback
+        nonlocal digits, game, key, pending_choice, watched, previous22, quiz, quick_test, quick_feedback, audit, audit_result
         command = text.lower().strip(" .!?")
         quick_feedback=None
+        audit_result=None
+        if audit:
+            if phone and command in ("private mode","forget my number","forget my progress"):
+                audit=None
+                history['cut']=None
+            else:
+                if command in ('new audit','restart audit'):
+                    audit=SignalAudit.fresh()
+                    return await deliver(audit.opening())
+                reply=audit.respond(command)
+                if audit.status!='active':
+                    audit_result=audit.view()
+                    audit=None
+                    history['cut']=None
+                    reply+=' '+game.guide()
+                return await deliver(reply)
         if quick_test and phone and command in ("private mode","forget my number","forget my progress"):
             quick_test=False
             history['cut']=None
@@ -196,7 +216,7 @@ async def handle(ws, phone, key=None, previous=None):
                 quick_test=False
                 quick_feedback='correct'
                 history['cut']=None
-                return await deliver('You caught me. May heard bell. No switch moved. '+game.guide())
+                return await deliver('You caught me. May heard bell. No switch moved. Say audit signal for a harder investigation. '+game.guide())
             if answer in ('1','one','bell','bells'):
                 return await deliver('Bell matches May. Which word did I get wrong? '+QUICK_INTRO)
             return await deliver(QUICK_INTRO)
@@ -220,6 +240,11 @@ async def handle(ws, phone, key=None, previous=None):
             intro='That part matches. ' if pick in ('sound','place','track') else ''
             return await deliver(intro+'One word is false. '+quiz['claim']+'. Name the false word or say sound, place or track. Zero cancels.')
         if not keypad and digits is None and pair.room is None and pair.entry is None and knock.mode=='idle' and game.phase in ('listen','route') and game.signal is None:
+            if command in ('audit signal','red flag audit','start audit'):
+                if pending_choice:return await deliver('Confirm '+pending_choice+' or cancel first.')
+                audit=SignalAudit.fresh()
+                history['cut']=None
+                return await deliver(audit.opening())
             if command in ('quick test','practice signal','signal test'):
                 if pending_choice:return await deliver('Confirm '+pending_choice+' or cancel before the test.')
                 quick_test=True

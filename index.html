@@ -145,7 +145,7 @@ body[data-wire=dawn] .hero svg{filter:sepia(.5) brightness(1.27)}
 </style><style>#console #readback{border:1px solid #f0c083;border-radius:14px;padding:15px;background:linear-gradient(125deg,#243d47,#122332)}#readback #explain14{display:block;width:100%;margin:12px 0;background:#274953;color:#d3fbf6;border:1px solid #7bbbba;padding:12px}#hold14{font:15px/1.4 Georgia;color:#ffe4a9;margin:12px 0}#readback #acceptChange{background:#ffdb99;color:#1b2730}#readback .row button{flex:1;min-width:0}</style><style>#lostLine{max-height:92dvh;overflow:auto}#offline15{margin:14px 0;background:#193847;border-radius:12px;padding:14px;border:1px solid #496475}#cached15 p{font:16px/1.4 Georgia;border-top:1px solid #345364;padding-top:9px;margin:9px 0;color:#fff5df}#offline15 small{color:#ffdc99}#offline15 #save15{width:100%;background:#214a50;color:white;margin:6px 0 0}#lostLine #retryLine{position:sticky;bottom:0;width:100%;background:#ffde9b;color:#132536}</style><main>
 <header><small>BLACKWATER • 1936 / PRACTICE</small><span id="status">Connecting…</span></header>
 <div class="hero"><h1>The Last <i>Switchboard</i></h1>
-<p>One minute. Three lines. Bring May’s train home before midnight.</p><button id="quick25" disabled>Catch Ada lying · quick test</button><button id="guide">How to play ↗</button>
+<p>One minute. Three lines. Bring May’s train home before midnight.</p><button id="quick25" disabled>Catch Ada lying · quick test</button><button id="audit26" disabled>Investigate a corrupted signal ↗</button><button id="guide">How to play ↗</button>
 <svg viewBox="0 0 430 120" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="sky"><stop stop-color="#162e39" stop-opacity="0"/><stop offset="1" stop-color="#44636c"/></linearGradient>
 <path id="fir" d="M0 0l-6 15h3l-7 13h5l-8 15H13L5 28h5L3 15h3Z"/></defs>
@@ -159,6 +159,41 @@ body[data-wire=dawn] .hero svg{filter:sepia(.5) brightness(1.27)}
 <circle cx="174" cy="98" r="6"/><circle cx="190" cy="98" r="6"/><circle cx="211" cy="98" r="6"/><circle cx="241" cy="98" r="6"/><circle cx="265" cy="98" r="6"/><circle cx="290" cy="98" r="6"/><circle cx="319" cy="98" r="6"/><circle cx="346" cy="98" r="6"/><circle cx="378" cy="98" r="6"/></g><path stroke="#ffcc79" stroke-width="6" stroke-dasharray="9 5" d="M235 84H388M204 78h14"/>
 <path fill="#ffde91" opacity=".42" d="M164 86L54 99v-23Z"/><circle fill="#ffefbb" cx="164" cy="86" r="3"/>
 <path stroke="#dda660" d="M33 105H430M62 109H430"/><path stroke="#091821" stroke-width="8" stroke-dasharray="13 6" d="M70 115H430"/></svg></div><div id="steps"><span>01 Listen</span><span>02 Route</span><span>03 Echo</span></div>
+<dialog id="auditDialog26" aria-labelledby="auditTitle26">
+ <small>BLACKWATER / RED FLAG AUDIT</small>
+ <h2 id="auditTitle26">One corrupted signal</h2>
+ <p id="auditClaim26"></p>
+ <p id="auditPrompt26" role="status"></p>
+ <div id="auditPanel26">
+  <div id="auditCounts26"></div>
+  <h3>Remaining possible truths</h3><div id="auditWorlds26"></div>
+  <h3>Archive log</h3><div id="auditHistory26"></div>
+  <div id="auditTools26">
+   <button id="auditBest26">Run best check</button>
+   <label>Choose another check<select id="auditQuery26"></select></label><button id="auditCheck26">Check archive</button>
+   <button id="auditConfirm26">Confirm repair</button><button id="auditNew26">New audit</button><button id="auditCancel26">Cancel</button>
+  </div>
+ </div>
+ <button id="auditDone26" hidden>Return to your train</button>
+ <small>Independent sample. No change to your case, score or ticket.</small>
+</dialog>
+<style>
+#audit26{position:relative;z-index:1;display:block;background:#204650;color:#fff0cb;border:1px solid #c5a46a;border-radius:9px;padding:11px 13px;font:bold 14px system-ui;margin:7px 0 0;text-align:left;max-width:100%}
+#auditDialog26{box-sizing:border-box;width:min(94vw,620px);max-height:91dvh;overflow:auto;background:#112a36;color:#fce8bb;border:1px solid #c4a46e;border-radius:15px;padding:clamp(15px,4vw,25px)}
+#auditDialog26::backdrop{background:#05121eef}
+#auditDialog26 h2{font:32px Georgia;margin:8px 0}#auditDialog26 h3{font:600 14px system-ui;color:#acd8ce;margin:12px 0 6px}
+#auditDialog26 small{color:#e6c487;font:12px system-ui}#auditClaim26{color:#ffd894;font:bold 19px Georgia}
+#auditPrompt26{font:16px/1.4 Georgia;color:#e4e9df}
+#auditCounts26{padding:10px;background:#0b1f29;border-radius:8px;color:#d9ffac;font:600 14px system-ui}
+#auditWorlds26{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:5px}
+#auditWorlds26 div{border:1px solid #446873;background:#172f3c;border-radius:6px;padding:8px;color:#e4f6ec;font:13px system-ui}
+#auditHistory26 div{border-bottom:1px solid #426471;padding:6px;color:#c4e4dc;font:13px/1.4 system-ui}
+#auditTools26{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:12px 0}
+#auditTools26 label{font:12px system-ui;color:#d6dcd2;min-width:0}
+#auditTools26 select,#auditDialog26 button{box-sizing:border-box;width:100%;padding:10px 5px;border:1px solid #557b82;border-radius:7px;background:#254b56;color:#fff0c9;font:600 14px system-ui}
+#auditDialog26 button:disabled{opacity:.45}#auditBest26,#auditConfirm26,#auditDone26{background:#ffda93!important;color:#122433!important}
+#auditDialog26 [hidden]{display:none!important}
+</style>
 <dialog id="quickDialog25" aria-labelledby="quickTitle25">
  <small>BLACKWATER / OPTIONAL PRACTICE SIGNAL</small><h2 id="quickTitle25">Can you trust Ada?</h2>
  <p id="quickPrompt25" role="status"></p>
@@ -395,6 +430,40 @@ document.querySelector('form').onsubmit=e=>{e.preventDefault();send(el('words').
 el('claim24').oncancel=()=>send('0',true);
 el('claim24').onkeydown=e=>{e.stopPropagation();if(/^[0123]$/.test(e.key)&&!e.repeat)send(e.key,true)};
 el('begin24').onclick=()=>send('spot the lie');
+const auditDialog=el('auditDialog26');
+el('audit26').onclick=()=>send('audit signal');
+el('auditBest26').onclick=()=>send('best check');
+el('auditCheck26').onclick=()=>send('check '+el('auditQuery26').value);
+el('auditConfirm26').onclick=()=>send('confirm repair');
+el('auditNew26').onclick=()=>send('new audit');
+el('auditCancel26').onclick=()=>send('cancel');
+el('auditDone26').onclick=()=>auditDialog.close();
+auditDialog.oncancel=e=>{if(el('auditDone26').hidden){e.preventDefault();send('cancel')}};
+auditDialog.onkeydown=e=>{e.stopPropagation();if(el('auditDone26').hidden&&/^[0123]$/.test(e.key)&&!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey){e.preventDefault();send(e.key,true)}};
+function showAudit26(data){
+ const a=data.auditSignal,active=a.status==='active';
+ el('auditClaim26').textContent='Claim · '+a.claim.join(' → ');
+ el('auditPrompt26').textContent=data.reply;
+ el('auditCounts26').textContent=a.candidates.length+' possible truth'+(a.candidates.length===1?'':'s')+' · '+a.remaining+' checks left';
+ const worlds=el('auditWorlds26'),history=el('auditHistory26'),select=el('auditQuery26');
+ worlds.replaceChildren();history.replaceChildren();select.replaceChildren();
+ for(const c of a.candidates){const d=document.createElement('div');d.textContent=c.join(' · ');worlds.append(d)}
+ for(const r of a.history){const d=document.createElement('div');d.textContent=r.value+' · '+(r.answer?'YES':'NO')+' · '+r.before+' → '+r.after+' truths';history.append(d)}
+ if(!a.history.length)history.textContent='No checks yet.';
+ for(const [i,group] of [['whistle','bell','drum'],['mill','pier','orchard'],['red','blue','green']].entries()){
+  for(const v of group){
+   const yes=a.candidates.filter(c=>c[i]===v).length;
+   if(yes>0&&yes<a.candidates.length){const o=document.createElement('option');o.value=v;o.textContent=v+' · '+yes+'/'+(a.candidates.length-yes);select.append(o)}
+  }
+ }
+ el('auditBest26').disabled=!a.best;el('auditBest26').textContent=a.best?'Best check · '+a.best.value+' ('+a.best.yes+'/'+a.best.no+')':'Run best check';
+ el('auditCheck26').disabled=!a.best||!select.options.length;select.disabled=el('auditCheck26').disabled;
+ el('auditConfirm26').disabled=!a.repair;el('auditConfirm26').textContent=a.repair?'Confirm '+a.repair.after:'Confirm repair';
+ el('auditTools26').hidden=!active;el('auditDone26').hidden=active;
+ if(!auditDialog.open)auditDialog.showModal();
+ speak(data.reply,data.language,'Ada');
+ if(!active)el('auditDone26').focus();
+}
 const quickDialog=el('quickDialog25');
 el('quick25').onclick=()=>send('quick test');
 document.querySelectorAll('[data-signal25]').forEach(b=>b.onclick=()=>send(b.dataset.signal25,true));
@@ -686,7 +755,9 @@ function paintWatch20(data){
 function receive(e){
  if(e.target!==ws)return;
  const data=JSON.parse(e.data);
- el('quick25').disabled=!!data.proposed||!!data.pair||!!data.beat||!!data.quiz||!['listen','route'].includes(data.phase)||!!data.wire?.mode;
+ el('quick25').disabled=el('audit26').disabled=!!data.proposed||!!data.pair||!!data.beat||!!data.quiz||!['listen','route'].includes(data.phase)||!!data.wire?.mode;
+ if(data.auditSignal){showAudit26(data);return}
+ if(auditDialog.open)auditDialog.close();
  if(data.quickTest||data.quickFeedback){
   el('quickPrompt25').textContent=data.reply;
   el('quickAnswers25').hidden=!data.quickTest;
@@ -826,7 +897,7 @@ function disconnected(){
  silenceKnock();el('knockBox').close();clearInterval(pairTimer);
  if(voice)speechSynthesis.cancel();
  el('copyCode').hidden=true;el('pairNumber').textContent='';el('pairTime').textContent='';
- if(quickDialog.open)quickDialog.close();el('quick25').disabled=true;
+ if(quickDialog.open)quickDialog.close();if(auditDialog.open)auditDialog.close();el('quick25').disabled=el('audit26').disabled=true;
  el('status').textContent='Line closed';el('readback').hidden=true;
  el('lostNote').textContent=retryTicket?'Last confirmed solo ticket · '+retryTicket:'No confirmed ticket on this line yet.';
  retry.disabled=false;retry.textContent=retryTicket?'Restore this ticket':'Connect again';

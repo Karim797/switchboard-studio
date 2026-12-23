@@ -2,9 +2,9 @@
 
 Aim for 2 minutes 20 seconds. Record real phone audio. Hide caller IDs, credentials, return tickets and dashboard details. If you show a practice screen, label it separately. Use a fresh call and test the microphone first.
 
-0:00–0:09  Open on the actual optional quick test, already requested with “Quick test.” Ada says “Practice signal. May heard bell. I said drum. Which is false?” Cut any keypad instructions if needed. Say “Drum.” Keep “You caught me. May heard bell.” Label the hook as an optional sample, then cut to the full mystery.
+0:00–0:10  Open on an actual recorded Red Flag Audit practice run. “Six possible truths. Three checks. Which signal is corrupt?” Show the first archive check reducing the candidates and cut to the unique verified truth. Explicitly confirm repair. Label this as an independent sample, not the full case.
 
-0:09–0:30  Replay the start. Say “Play case Scarlet Garden”, then “Pin bell, mill, green.” If resuming an existing call, save your progress before explicitly replacing it with “Start case Scarlet Garden”.
+0:10–0:30  Replay the start. Say “Play case Scarlet Garden”, then “Pin bell, mill, green.” If resuming an existing call, save your progress before explicitly replacing it with “Start case Scarlet Garden”.
 
 0:30–1:05  Say “May”, “Rewind”, “Ellis”, “Challenge Ellis”. Let the bell and pier clue land. Say “Change place to pier.” The switch is still untouched.
 
