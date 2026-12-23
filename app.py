@@ -177,13 +177,17 @@ async def handle(ws, phone, key=None, previous=None):
                 history['cut']=None
                 return await deliver('Test cancelled. No switch moved. Choose a track.')
             pick={'one':'sound','two':'place','three':'track'}.get(pick,pick)
+            # Only the exact words Ada spoke count. Never route a quiz answer.
+            claim=quiz['claim'].split(', ')
+            if pick in claim:
+                pick=('sound','place','track')[claim.index(pick)]
             if pick==quiz['field']:
                 message=f"You caught it. {quiz['witness']} gives us {quiz['real']}. No switch moved. Choose a track."
                 quiz=None
                 history['cut']=None
                 return await deliver(message)
             intro='That part matches. ' if pick in ('sound','place','track') else ''
-            return await deliver(intro+'One word is false. '+quiz['claim']+'. Say sound, place or track. Zero cancels.')
+            return await deliver(intro+'One word is false. '+quiz['claim']+'. Name the false word or say sound, place or track. Zero cancels.')
         if not keypad and digits is None and pair.room is None and pair.entry is None and knock.mode=='idle' and game.phase in ('listen','route') and game.signal is None:
             if command in ('spot the lie','test me','catch the lie'):
                 if pending_choice:return await deliver('Confirm '+pending_choice+' or cancel before the test.')
