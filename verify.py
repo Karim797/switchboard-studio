@@ -5,7 +5,7 @@ from contextlib import ExitStack
 os.chdir(Path(__file__).resolve().parent)
 if not __debug__:raise SystemExit("Run without -O so assertions are enabled")
 env=dict(os.environ, BIND_ADDRESS="127.0.0.1", PYTHONUTF8="1")
-for name in ('PYTHONOPTIMIZE','TWILIO_AUTH_TOKEN','PUBLIC_URL','RAILWAY_PUBLIC_DOMAIN','CHECKPOINT_DB','CONFORMANCE_OTARI_API_KEY'):env.pop(name,None)
+for name in ('RENDER_EXTERNAL_URL','LLM_API_KEY','LLM_MODEL','LLM_BASE_URL','PYTHONOPTIMIZE','TWILIO_AUTH_TOKEN','PUBLIC_URL','RAILWAY_PUBLIC_DOMAIN','CHECKPOINT_DB','CONFORMANCE_OTARI_API_KEY'):env.pop(name,None)
 def run(*args):
     print('Checking',*args[1:],flush=True)
     sp.run(args,env=env,check=True,timeout=150)

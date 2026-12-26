@@ -18,11 +18,12 @@ from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect, HTTPExcept
 from fastapi.responses import FileResponse, Response
 from twilio.request_validator import RequestValidator
 from memory import encode, decode, recap
+from ai import assist
 from story import SOUNDS, CAST, Story, OPENING, interpret, KEYS, crosscheck, casebook
 
 app = FastAPI(docs_url=None, redoc_url=None)
 domain = os.getenv("RAILWAY_PUBLIC_DOMAIN")
-base = (os.getenv("PUBLIC_URL") or (f"https://{domain}" if domain else "")).rstrip("/")
+base = (os.getenv("PUBLIC_URL") or os.getenv("RENDER_EXTERNAL_URL") or (f"https://{domain}" if domain else "")).rstrip("/")
 auth = os.getenv("TWILIO_AUTH_TOKEN", "")
 tickets = {}
 calls = Checkpoints(os.getenv("CHECKPOINT_DB") or ":memory:")
@@ -84,6 +85,7 @@ def index():
 async def voice(request: Request):
     if not auth or not base.startswith("https://"):
         raise HTTPException(503, "Configure phone credentials")
+    if not request.headers.get("x-twilio-signature"):raise HTTPException(403)
     data = await request.form()
     if not RequestValidator(auth).validate(base + "/voice", data, request.headers.get("x-twilio-signature","")):
         raise HTTPException(403)
@@ -415,6 +417,7 @@ async def handle(ws, phone, key=None, previous=None):
         else:
             fact = crosscheck(game, text)
             action, aside = ("talk", fact) if fact else await interpret(text, game.phase, game.plugged)
+            if phone and not fact:action,aside=await assist(text,action,aside,game.phase.partition(':')[0],game.plugged)
         before=encode(game)
         old_clues=set(game.clues)
         reply = game.advance(action, aside)

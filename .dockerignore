@@ -1,0 +1,7 @@
+.git
+.env*
+*.sqlite*
+__pycache__
+*.mp4
+previews
+*.png
