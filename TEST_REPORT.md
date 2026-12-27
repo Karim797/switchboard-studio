@@ -1,0 +1,2 @@
+# Release review
+python verify.py passed 78 tests plus local browser scenarios. python check_public.py passed three checks on the Railway host, covering HTTPS health, cross-origin rejection and a distinct help response over the practice WebSocket. The earlier synthetic preflight returned 403 unsigned and 200 signed and verified the relay target. A separate synthetic relay session rejected reuse of a one-time ticket. These checks never initiated a phone call. Model tests used a mock service. See LIVE.md before enabling actual calls.

@@ -1,5 +1,10 @@
 # The Last Switchboard · Twin Lines
 
+[Play in your browser](https://voice-rc30-production.up.railway.app/) · [Phone setup](LIVE.md) · [Verification](TEST_REPORT.md) · [Submission guide](SUBMISSION.md)
+
+Choose **Catch Ada lying** and listen for the changed sound. Browser practice does not need a key. The phone track still needs a real Twilio number and provider validation.
+
+
 ## Can you afford that question?
 
 Choose **Find the false signal**, then preview another archive question. Say “preview bell”, “why”, or press 4 to hear the result on the voice path. The two bars show how many possibilities would survive yes and no. Only an actual check spends the budget.
